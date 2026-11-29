@@ -60,7 +60,7 @@ test("quick call", () => {
   assert(recruiting.hc_visit_week(st, ME, pid) === week - 1);
   refused(() => recruiting.act(st, ME, pid, "hc_visit"), "One in-home visit a month");
   // a planned quick action is sent at the week step and stays ticked for the next week (the player's ask), with its
-  // energy held again; a recruit who commits is let go
+  // energy held again; a recruit who hard-commits is let go
   [st, pid] = fresh();
   assert(ME in st["recruiting"]["hours"]);                 // the key must be there for the delete below to mean anything
   delete st["recruiting"]["hours"][ME];
@@ -73,11 +73,17 @@ test("quick call", () => {
   recruiting._carry_planned(st);
   equal([...recruiting.planned(st)[pid]].sort(), ["call", "message"], JSON.stringify(recruiting.planned(st)));
   assert(recruiting.hours_free(st, ME) === free, "the carried plans hold the new week's energy");
+  // a verbal commit elsewhere keeps the carry (he can still flip: the player's ask); a hard commit ends it
   recruiting._run_planned(st);
   st["recruiting"]["status"][pid]["committed"] = "texas";
   st["recruiting"]["hours"] = {};
   recruiting._carry_planned(st);
-  assert(!(pid in recruiting.planned(st)), "a commit ends the carry");
+  assert(pid in recruiting.planned(st), "a verbal commit elsewhere keeps the carry");
+  recruiting._run_planned(st);
+  st["recruiting"]["status"][pid]["hard"] = true;
+  st["recruiting"]["hours"] = {};
+  recruiting._carry_planned(st);
+  assert(!(pid in recruiting.planned(st)), "a hard commit ends the carry");
   console.log("quick call ok: after a first call, Call spends the hours for a slight boost with no conversation; the head coach visits once a month");
 });
 

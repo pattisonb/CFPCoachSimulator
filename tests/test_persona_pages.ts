@@ -86,6 +86,11 @@ test("why he cooled on you reaches the board, his profile and the visit's refusa
   force(st, low, "business");
   rc["board"] = [quiet, low];
   R(sid, { pid: low, action: "offer", nil: 0 });
+  // he reads the offer at the week step (the player: "a recruit read my offer immediately"): until then the board
+  // says nothing of the lowball, and once he has read it, it shows why he cooled
+  b = G(sid, "recruiting")["board"].find((x) => x["id"] === low);
+  equal([Boolean(b["cooled"]), b["cooled_why"]], [false, null]);
+  rc["offer_landing"][low] = recruiting.contact_week(st) - 1;     // (the week step: he has read it)
   b = G(sid, "recruiting")["board"].find((x) => x["id"] === low);
   equal([Boolean(b["cooled"]), b["cooled_why"]], [true, "lowball"]);
   // not cooled: no reason
