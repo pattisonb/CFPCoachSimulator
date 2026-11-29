@@ -349,14 +349,15 @@ export const TEAM_COLORS = {
 };
 
 export const CONFERENCES = {
-    "American Athletic Conference": "National Athletic Conference", "Atlantic Coast Conference": "Lighthouse Conference",
-    "Southeastern Conference": "Kudzu Conference", "Mid-American Conference": "Snowbelt Conference",
-    "ACC": "Lighthouse", "Big Ten": "Lakeshore", "Big 12": "High Plains", "Conference USA": "Crossroads Conference",
-    "C-USA": "Crossroads", "CUSA": "XRC", "MAC": "Snowbelt", "Mountain West": "Timberline", "Pac-12": "Sundown",
-    "SEC": "Kudzu", "Sun Belt": "Sandbar",
+    // plain names by region (the player: "why can't the conference just be simple like Atlantic, South, North")   *tune*
+    "American Athletic Conference": "East Conference", "Atlantic Coast Conference": "Atlantic Conference",
+    "Southeastern Conference": "South Conference", "Mid-American Conference": "Lakes Conference",
+    "ACC": "Atlantic", "AAC": "East", "Big Ten": "North", "Big 12": "Plains", "Conference USA": "Central Conference",
+    "C-USA": "Central", "CUSA": "Central", "MAC": "Lakes", "Mountain West": "Mountain", "Pac-12": "Pacific",
+    "SEC": "South", "Sun Belt": "Gulf",
 };
 // Conference short forms the app shows that are ordinary words: swapped only where they stand alone.
-export const CONFERENCES_EXACT = {"American": "National"};
+export const CONFERENCES_EXACT = {"American": "East"};
 
 export const BOWLS = {
     "College Football Playoff National Championship": "National Title Game",
