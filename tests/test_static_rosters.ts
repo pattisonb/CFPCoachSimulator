@@ -29,7 +29,7 @@ test("git keeps them: neither is ignored, and both are tracked", () => {
 });
 
 test("nothing makes them: no build step, no host command, and the files that fed their making are gone", () => {
-  const site = read("tools/build_site.ts"), host = read("tools/game_host.ts"), worker = read("ui/public/worker.js");
+  const site = read("tools/build_site.ts"), host = read("tools/game_host.ts"), worker = read("ui/workers/worker.ts");
   assert(!/\[HOST, root, "teams"/.test(site), "the site build runs the roster builder");
   assert(!/build_teams\.main\(/.test(host) && !/build_teams\.main\(/.test(worker), "a host still calls the roster builder");
   const r = spawnSync(process.execPath, [path.join(ROOT, "tools", "game_host.ts"), ROOT, "teams"], { cwd: ROOT, encoding: "utf8" });

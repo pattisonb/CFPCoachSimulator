@@ -163,6 +163,23 @@ export function bundle_game(ui, outfile, minify = true) {
     logLevel: "warning", outfile, absWorkingDir: ui });
 }
 
+/**
+ * The browser's own scripts (ui/workers/*.ts): the game's worker, its helpers and the skin reader, each a plain script
+ * the browser loads by name (worker.js, sim-worker.js, skin.js). Their types are taken off and nothing else changes:
+ * each stays a script, not a module, with the globals it sets (`Skin`) and the importScripts it makes.
+ */
+export const BROWSER_SCRIPTS = ["worker", "sim-worker", "skin"];
+
+export function browser_script(ui, name) {
+  const esbuild = createRequire(path.join(ui, "package.json"))("esbuild");
+  const file = path.join(ui, "workers", `${name}.ts`);
+  return esbuild.transformSync(fs.readFileSync(file, "utf8"), { loader: "ts", sourcefile: file, target: "es2022" }).code;
+}
+
+export function write_browser_scripts(ui, out) {
+  for (const name of BROWSER_SCRIPTS) fs.writeFileSync(path.join(out, `${name}.js`), browser_script(ui, name));
+}
+
 /** The team picker's answers, asked of the staged game once and written as plain files. Returns how many teams. */
 export function write_boot(root, dest) {
   run(process.execPath, [HOST, root, "boot", dest], root);
@@ -232,6 +249,7 @@ export async function build({ out = path.join(ROOT, "ui", "dist"), generic = fal
     fs.rmSync(out, { recursive: true, force: true });
     copy_tree(path.join(ui, "dist"), out);
     bundle_game(ui, path.join(out, GAME_SCRIPT));
+    write_browser_scripts(ui, out);
     const skins = generic ? await write_names(tmp, out, env) : null;
     const pack = write_pack(root, out);
     const teams = write_boot(root, path.join(out, "boot"));

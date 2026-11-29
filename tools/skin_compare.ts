@@ -258,7 +258,7 @@ function count_all(text, words) {
 
 /** The skin with every name of the site's scripts turned into an attack that carries the right mark. */
 async function hostile_skin(skin_json) {
-  await import("../ui/public/skin.js");
+  await import("../ui/workers/skin.ts");
   const Skin = globalThis.Skin;
   const skin = JSON.parse(skin_json);
   const page = fs.readFileSync(path.join(SITES.generic, "index.html"), "utf8");

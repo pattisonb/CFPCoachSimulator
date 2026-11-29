@@ -9,8 +9,14 @@ const GAME_CACHE = `${UI_ROOT}node_modules/.cache/cfp-game`; // the dev server's
 const GAME_DIRS = ["engine_js", "sim_js", "teamdata_js", "career_js", "app_js"]; // the game's code (tools/build_site.ts JS_DIRS)
 // what lets the game share a week's games with its helper workers over shared memory (vercel.json sends the same two)
 const ISOLATION = { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp" };
+// the browser's own scripts by the name it loads them by (ui/workers/*.ts; tools/build_site.ts BROWSER_SCRIPTS)
+const SCRIPTS = new Map([
+  ["/worker.js", "worker"],
+  ["/sim-worker.js", "sim-worker"],
+  ["/skin.js", "skin"],
+]);
 
-// `npm run dev` serves the game the worker loads (public/worker.js), as the published site has it but with the real
+// `npm run dev` serves the game the worker loads (ui/workers/worker.ts), as the published site has it but with the real
 // rosters: `game.js`, the whole game as one script, made again when a file of the game changes (the page reloads),
 // and the data pack, the repository's data files put in one file when one has changed since the last time
 // (tools/build_site.ts dev_pack: nothing is made from them). Nothing is written outside node_modules/.cache.
@@ -18,6 +24,7 @@ function gameFiles(): Plugin {
   type Tools = {
     bundle_game: (ui: string, outfile: string, minify?: boolean) => void;
     dev_pack: (cache: string) => string;
+    browser_script: (ui: string, name: string) => string;
   };
   const script = `${GAME_CACHE}/game.js`;
   let stale = true;
@@ -32,10 +39,14 @@ function gameFiles(): Plugin {
       // (forward slashes throughout: on Windows REPO_ROOT has backslashes, and a changed file is compared with these
       // after its own are turned, so a game file's change was never seen and the page kept the old game)
       const dirs = GAME_DIRS.map((d) => `${REPO_ROOT}${d}/`.replaceAll("\\", "/"));
-      server.watcher.add([...dirs, `${UI_ROOT}game.entry.ts`]);
+      server.watcher.add([...dirs, `${UI_ROOT}game.entry.ts`, `${UI_ROOT}workers/`]);
       server.watcher.on("all", (_event, file) => {
         const f = file.replaceAll("\\", "/");
-        if (!f.endsWith(".ts") || !(f.endsWith("ui/game.entry.ts") || dirs.some((d) => f.startsWith(d)))) return;
+        if (
+          !f.endsWith(".ts") ||
+          !(f.endsWith("ui/game.entry.ts") || f.includes("ui/workers/") || dirs.some((d) => f.startsWith(d)))
+        )
+          return;
         stale = true;
         server.ws.send({ type: "full-reload" });
       });
@@ -57,6 +68,11 @@ function gameFiles(): Plugin {
               build.bundle_game(UI_ROOT, script, false);
             }
             send(res, script, "text/javascript");
+          } else if (SCRIPTS.has(path)) {
+            // the browser's own scripts (ui/workers/*.ts): types taken off, served as the plain scripts it loads
+            const text = build.browser_script(UI_ROOT, SCRIPTS.get(path)!);
+            res.writeHead(200, { "Content-Type": "text/javascript", "Cache-Control": "no-store", ...ISOLATION });
+            res.end(text);
           } else if (path === "/game-data.br") {
             send(res, pack, "application/octet-stream"); // (not packed: it never leaves this computer)
           } else next();

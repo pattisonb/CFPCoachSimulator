@@ -127,7 +127,7 @@ async function round_trip() {
     assert(info.skins && Object.values(info.skins).every((v) => v.complete && v.spots > 50), () => `the build's lists of names: ${JSON.stringify(info.skins)}`);
     const page = fs.readFileSync(path.join(site, "index.html"), "utf8");
     assert(page.includes("Skin.boot(") && page.includes('<script src="./skin.js">') && !/<script type="module"/.test(page), "index.html does not start the app through Skin.boot");
-    assert(fs.readFileSync(path.join(site, "skin.js"), "utf8") === fs.readFileSync(path.join(ROOT, "ui", "public", "skin.js"), "utf8"), "the swap changed skin.js");
+    assert(fs.readFileSync(path.join(site, "skin.js"), "utf8") === build.browser_script(path.join(ROOT, "ui"), "skin"), "the swap changed skin.js");
     // no skin in the build, and no real name in what lets it take one
     const all = [];
     const walk = (dir, rel = "") => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) e.isDirectory() ? walk(path.join(dir, e.name), `${rel}${e.name}/`) : all.push(`${rel}${e.name}`); };

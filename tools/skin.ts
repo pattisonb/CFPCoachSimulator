@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 
-import "../ui/public/skin.js";
+import "../ui/workers/skin.ts";
 
 export const Skin = globalThis.Skin;
 

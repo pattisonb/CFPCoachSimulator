@@ -140,8 +140,9 @@ test("a short roster is topped up to the position floors, the file's players fir
   const added = Object.values(offseason.FLOOR).reduce((a, b) => a + b, 0) - 2;
   assert(lines.includes(`Alder Tech: ${added} players added to reach the position floors (1 QB, 3 RB, 6 WR, 3 TE, 10 OL, 9 DL, 5 LB, 5 CB, 4 S, 2 K, 2 P).`), show(lines));
   [roster, lines] = fill(alder({ roster: names(POSITIONS_85.filter((p) => p !== "K")) }), 76.0);
-  assert(lines.includes("Alder Tech: 1 player added to reach the position floors (1 K)."), show(lines));
-  equal(group_counts(roster)["K"], 1);
+  // (the floors are two kickers and two punters: a roster with no kicker and one punter gets both kickers and a punter)
+  assert(lines.includes("Alder Tech: 3 players added to reach the position floors (2 K, 1 P)."), show(lines));
+  equal(group_counts(roster)["K"], 2);
 });
 
 test("a player's id is made from his team and name, a given id is kept, and none is used twice", () => {
