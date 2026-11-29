@@ -294,8 +294,12 @@
   background-image: none;
 }
 
-/* the section window: a white card, framed heavy in the second color */
+/* the section window: the page in a team color its ink reads on (the player: the page always mostly team colored; the
+   cards on it stay white, easier to read), framed heavy in the second color */
 :root[data-theme="school"] .game__body {
+  --pin-bg: var(--team-page, var(--paper-hi)); /* a pinned head on the page is painted with the page */
+
+  background: var(--team-page, var(--paper-hi));
   border: 6px solid var(--team-2, var(--ink));
   border-top-width: 14px;
   box-shadow: 10px 10px 0 color-mix(in srgb, #000 40%, var(--team, var(--ink)));

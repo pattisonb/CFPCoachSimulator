@@ -76,6 +76,39 @@ const SHADOW_TINT = 34;
 /** *tune* How far apart (contrast ratio) a team's second color must stand from its first to be written on it. */
 const POP_CONTRAST = 2.6;
 
+/** The light page's ink (globals.css --ink): what words on a School page are written in. */
+const PAGE_INK = "#37352f";
+/** *tune* How far apart (contrast ratio) the page's ink must stand from the School page's team color. */
+const PAGE_READ = 4.5;
+/** *tune* A color nearer white than this (contrast ratio) is no team color for a page (white, cream, silver). */
+const PAGE_TINT = 1.25;
+
+/** a "#rrggbb" color mixed with white: `keep` of the color, the rest white */
+function towardWhite(hex: string, keep: number): string {
+  const [r, g, b] = hexToRgb(hex);
+  const ch = (c: number) =>
+    Math.min(255, Math.max(0, Math.floor(c * keep + 255 * (1 - keep) + 0.5)))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${ch(r)}${ch(g)}${ch(b)}`;
+}
+
+/**
+ * The School theme's page (the player: the page always mostly team colored, the cards white): the first of the team's
+ * colors that its ink reads on (its first, else its second, else its third), else its first color as deep as the ink
+ * still reads on, mixed with white.
+ */
+export function teamPage(colors: { primary: string; secondary: string; accent?: string }): string {
+  const ok = (c?: string): c is string =>
+    isHex(c) && contrast(c, "#ffffff") >= PAGE_TINT && contrast(c, PAGE_INK) >= PAGE_READ;
+  for (const c of [colors.primary, colors.secondary, colors.accent]) if (ok(c)) return c;
+  for (let keep = 0.95; keep > 0; keep -= 0.05) {
+    const c = towardWhite(colors.primary, keep);
+    if (contrast(c, PAGE_INK) >= PAGE_READ) return c;
+  }
+  return "#ffffff";
+}
+
 export function teamVars(
   colors: { primary: string; secondary: string; accent?: string } | null | undefined,
   theme: "light" | "dark",
@@ -96,6 +129,8 @@ export function teamVars(
     "--team-pop": contrast(accent, second) >= POP_CONTRAST ? second : inkOn(accent),
     // the three colors as one stripe: mostly the first, then the second, a touch of the third
     "--team-stripe": `linear-gradient(90deg, ${accent} 0 64%, ${second} 64% 88%, ${third} 88%)`,
+    // the School theme's page: a team color the ink reads on (the cards on it stay white)
+    "--team-page": teamPage(colors),
     // the hard pixel shadows lean toward the color
     "--shadow": `color-mix(in srgb, ${accent} ${SHADOW_TINT}%, ${theme === "dark" ? "#0f0f0f" : "#37352f"})`,
   };
