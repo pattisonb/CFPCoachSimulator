@@ -681,3 +681,38 @@
   display: inline-block;
   vertical-align: -1px;
 }
+
+/* ---- the School theme (the player: the cards here green or gold): the left column on the page's team color, and
+   the game, the stats and the to-dos as cards in your first color, written in its ink (the tokens swapped on the card,
+   so all it holds follows) ---- */
+:root[data-theme="school"] .office__left {
+  background: transparent;
+}
+
+:root[data-theme="school"] :is(.office__game, .office__todo-card, .office__stats[style] > div) {
+  --paper-hi: var(--team, #fff);
+  --paper: var(--team, #fff);
+  --ink: var(--team-on, #37352f);
+  --ink-soft: color-mix(in srgb, var(--team-on, #37352f) 78%, var(--team, #fff));
+  --line-soft: color-mix(in srgb, var(--team-on, #37352f) 22%, var(--team, #fff));
+  --tile: color-mix(in srgb, var(--team-on, #37352f) 12%, var(--team, #fff));
+
+  color: var(--ink);
+}
+
+:root[data-theme="school"] .office__game {
+  border-color: var(--team-2, var(--ink));
+}
+
+:root[data-theme="school"] .office__stats[style] > div {
+  border-color: var(--team, var(--ink));
+}
+
+/* (the step you are on: your first color deepened, written in your second; never white on white) */
+:root[data-theme="school"] .office__todo.is-now .office__todo-card {
+  --ink: color-mix(in srgb, #000 40%, var(--team, #37352f));
+  --paper-hi: var(--team-pop, #fff);
+
+  color: var(--paper-hi);
+  border-color: var(--team-pop, var(--ink));
+}
