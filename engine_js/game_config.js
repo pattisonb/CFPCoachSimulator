@@ -375,7 +375,8 @@ cfg.FUMBLE_RETURN_TD_CHANCE = 0.05;   // of fumbles lost beyond midfield
 // ----- Kicking -----
 cfg.FG_MAX_DISTANCE = 52;             // yards, average kicker; + (kick_power - 50) / 8
 cfg.FG_LONG_ATTEMPT_CHANCE = 0.6;     // chance to attempt (rather than punt) from 50+ yards (was 0.45: 1.4 tries a game, real 1.6)
-cfg.FG_MAKE = [[30, 0.95], [39, 0.86], [46, 0.74], [52, 0.58], [999, 0.40]];    // average kicker, by distance
+cfg.FG_RANGE_CAP = 64;                // *tune* no kicker tries one longer, whatever his leg or the kicking slider (real tries past ~62 are end-of-half heaves)
+cfg.FG_MAKE = [[30, 0.95], [39, 0.86], [46, 0.74], [52, 0.58], [59, 0.40], [999, 0.25]];    // *tune* average kicker, by distance (60+ yards made about a quarter of the time)
 cfg.FG_PER_ACCURACY_POINT = 0.01;     // make chance per point of kick accuracy over the average kicker
 cfg.TRAILING_LATE_SECONDS = 420;      // trailing in the 2nd half with this much left: go for it
 cfg.TYING_KICK_MAX_DISTANCE = 50;     // down 1-3 late: kick from this distance or closer instead of going for it
@@ -383,6 +384,7 @@ cfg.TRAILING_DESPERATE_SECONDS = 240;   // down one score: desperation fourth do
 cfg.TRAILING_ONE_SCORE_BOLDNESS = 1.4;   // down one score with more time: this much likelier to go than usual
 // Punts, tuned so gross and net match real FBS (about 43 and 39.5 yards).
 cfg.PUNT_DISTANCE = [44.2, 5.0];      // full kick in the air (mean, sd), + half a yard a card point of punt power over the average punter
+cfg.PUNT_MAX_AIR = 75;                // *tune* the longest a punt carries in the air, whatever the punter's leg or the kicking slider
 cfg.PUNT_PIN_CHANCE = 0.75;           // would carry inside the 10: chance to stop it short of the goal line ...
 cfg.PUNT_PIN_PER_POINT = 0.025;       // ... and this more a point of punt accuracy over the average punter
 // else a touchback (real: about 7% of punts)

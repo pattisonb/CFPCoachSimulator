@@ -798,8 +798,16 @@ export function sim_drive(offense, defense, down, first_down_yardage, yardline, 
       return _hail_mary(offense, defense, yardline, seconds_remaining);
     }
     const lead_now = getattr(offense, "lead", 0);
-    const _mode = get(situation, "mode");
-    const must_go = (_mode === "hurry" || _mode === "desperate") && lead_now < -3 && seconds_remaining <= cfg.HURRY_SECONDS_TRAILING / 2;
+    const overtime = truthy(getattr(offense, "in_overtime", false));
+    const kick_distance = (100 - yardline) + 17;
+    const kick_reaches = kick_distance <= game_functions.fg_max_distance(kicker);
+    // The last two minutes of the game, trailing: a punt ends it, so go for it unless a kick in range ties or wins
+    // (down 1-3). Second half only: a team behind at the end of the first half kicks the field goal (this once
+    // forced first-half tries too, from the hurry mode, and let a team down 1-3 punt out of range with seconds left).
+    const end_game = !overtime && getattr(offense, "half", 1) === 2 && lead_now < 0
+      && seconds_remaining <= cfg.HURRY_SECONDS_TRAILING / 2;
+    // In overtime a punt gives the ball back for nothing: kick when in range, else go for it.
+    const must_go = (end_game && !(lead_now >= -3 && kick_reaches)) || (overtime && !kick_reaches);
     // down 1-3 late with a makeable kick: take the points to tie or go ahead
     const tying_kick = (truthy(trailing_late) && (-3 <= lead_now && lead_now < 0)
       && (100 - yardline) + 17 <= Math.min(game_functions.fg_max_distance(kicker), cfg.TYING_KICK_MAX_DISTANCE));
@@ -829,9 +837,10 @@ export function sim_drive(offense, defense, down, first_down_yardage, yardline, 
         return sim_drive(offense, defense, down, first_down_yardage, yardline, seconds_remaining, hurrying, verbose, in_red_zone, trailing_late);
       }
     } else {
-      const fg_distance = (100 - yardline) + 17;
-      let in_range = fg_distance <= game_functions.fg_max_distance(kicker);
-      if (in_range && fg_distance >= 50 && random.random() > cfg.FG_LONG_ATTEMPT_CHANCE) {
+      const fg_distance = kick_distance;
+      let in_range = kick_reaches;
+      // (never the punt instead of the long one when it is the last chance to tie or win, or in overtime)
+      if (in_range && fg_distance >= 50 && !end_game && !overtime && random.random() > cfg.FG_LONG_ATTEMPT_CHANCE) {
         in_range = false;   // coach punts rather than try the long one
       }
       if (in_range) {

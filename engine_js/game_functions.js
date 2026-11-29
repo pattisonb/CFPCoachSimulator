@@ -156,7 +156,9 @@ export function fg_max_distance(kicker) {
   let long_range = get(getattr(kicker, "traits", null) || {}, "long_range", 0) * cfg.TRAIT_FX["long_range"];
   // a cannon leg kicks from farther
   long_range += get(getattr(kicker, "traits", null) || {}, "cannon_leg", 0) * cfg.TRAIT_FX["cannon_leg"];
-  return round(cfg.FG_MAX_DISTANCE * power_mult + ((kicker.kick_power || 0) * power_mult + cfg.REF_POINTS * (power_mult - 1) + 2) / 3.2 + long_range);
+  // capped: the slider scales the whole range (52 yards becomes 78 at full power), and nothing else bounded it
+  return Math.min(cfg.FG_RANGE_CAP,
+    round(cfg.FG_MAX_DISTANCE * power_mult + ((kicker.kick_power || 0) * power_mult + cfg.REF_POINTS * (power_mult - 1) + 2) / 3.2 + long_range));
 }
 
 
@@ -166,7 +168,8 @@ export function get_punt_distance(punter) {
   let punt_distance = int(random.gauss(mean * punt_power_mult, sd));
   // a cannon leg punts farther
   punt_distance += get(getattr(punter, "traits", null) || {}, "cannon_leg", 0) * cfg.TRAIT_FX["cannon_leg"];
-  return round(punt_distance + ((punter.punt_power || 0) * punt_power_mult + cfg.REF_POINTS * (punt_power_mult - 1) + 2) / 2);
+  // capped, as the field-goal range is: the slider scales the mean itself (44 yards becomes 66 at full power)
+  return Math.min(cfg.PUNT_MAX_AIR, round(punt_distance + ((punter.punt_power || 0) * punt_power_mult + cfg.REF_POINTS * (punt_power_mult - 1) + 2) / 2));
 }
 
 
