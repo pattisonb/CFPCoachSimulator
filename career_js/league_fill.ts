@@ -194,7 +194,7 @@ export function fit_overall(card, pos, target, keys) {
   // common one-point shift moves the overall more than a point, so the shift is searched in steps of one point
   // on one skill at a time (the heaviest in the overall first): every key moves by the same amount, or
   // by one more. The smallest such shift that reaches the target.
-  keys = Array.from(keys).filter((k) => card[k] !== undefined);
+  keys = Array.from<string>(keys).filter((k) => card[k] !== undefined);
   const have = game_scale.overall(card, pos);
   if (have === target || !keys.length) return { ...card };
   const w = game_scale.skill_weights(pos);
@@ -914,7 +914,7 @@ export function to_league(merged, seed) {
   const work = sorted(Array.from(new Set(_slugs(merged["added"]).concat(_slugs(merged["changed"])))))
     .filter((s) => merged["teams"][s] !== undefined);
 
-  const refill = new Set(work.filter((s) => added.has(s) || !_eq(get(merged["teams"][s], "roster"), get(docs[s], "roster"))));
+  const refill = new Set<string>(work.filter((s) => added.has(s) || !_eq(get(merged["teams"][s], "roster"), get(docs[s], "roster"))));
   const taken = new Set();
   for (const [s, t] of Object.entries(lgd["teams"])) {                // every kept player's id and name, and every id the file gives
     if (!refill.has(s)) {
@@ -1039,7 +1039,7 @@ export function league_seed(blob, seed) {
   return parseInt(_sha256_hex(bytes).slice(0, 8), 16);
 }
 
-export const league_fill = {
+export const league_fill: Record<string, any> = {
   STRENGTH_GRADE, SLOT_STEP, CLASS_STEP, STAR_STEP, PLAYER_SD, OVERALL_RANGE, NUDGE_RANGE, NUDGE_STEPS, NUDGE_CLOSE,
   CLASS_MIX, CLASS_LEAD, ROOM_BY_CLASS, _TEMPLATE_POS, _LB,
   _base_tables, base_strengths, _percentile, strength_target, fit_overall, starter_level, _slugify, _unique_id, _starters_at,

@@ -3,6 +3,7 @@ import { cfg } from "./game_config.ts";
 import { game_functions } from "./game_functions.ts";
 import { personnel } from "./personnel.ts";
 import { roster } from "./roster.ts";
+import type { Player } from "./roster.ts";
 
 // The namespace (PORTING.md, "Modules"): the module's variables and constants live here and are always
 // read and written through it. Filled in at the end of the file.
@@ -165,7 +166,7 @@ export function assign_tackles(defense, base_yards, verbose = false) {
 }
 
 
-export function assign_sack(defense, guessed_play = false, rushers = null, blitz_rate = 50) {
+export function assign_sack(defense, guessed_play = false, rushers = null, blitz_rate = 50): [Player[], boolean] {
   // Sack candidates: the pass rushers (linemen, plus linebackers in a three-man front), and any
   // linebacker when the defense guessed the play
   let candidates;

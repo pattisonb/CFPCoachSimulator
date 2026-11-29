@@ -9,7 +9,7 @@
 import { round, int, get, truthy } from "../engine_js/pyrt.ts";
 import { modules } from "../engine_js/modules.ts";
 
-const BANDS = [["A", 90], ["B", 80], ["C", 70], ["D", 60], ["F", 0]];   // *tune* a letter and the lowest shown potential that earns it
+const BANDS: [string, number][] = [["A", 90], ["B", 80], ["C", 70], ["D", 60], ["F", 0]];   // *tune* a letter and the lowest shown potential that earns it
 const PLUS_FROM = 7, MINUS_UNDER = 3;      // *tune* inside a band's 10 points: this far up is a plus, under this a minus
 const NO_FINE = ["F"];                     // *tune* letters that take no plus or minus
 const PLUS_MINUS_EYE = 82;                 // *tune* your best evaluator (staff or you) at this or better reads plus and minus
@@ -20,7 +20,7 @@ const PLUS_MINUS_EYE = 82;                 // *tune* your best evaluator (staff 
 // from every program's grades (tools: the spread is F 11%, the D's 26%, the C's 32%, the B's 22%, the A's 10%, A+ 2.5%)
 // so that recruiting's two cut-offs sit on letter lines: a case from B- up is a strong one (recruiting.STRONG_CASE, 0.6)
 // and an F is a case that backfires (recruiting.BACKFIRE, 0.25).
-const SCHOOL_LINES = [["A+", 94], ["A", 87], ["A-", 80], ["B+", 74], ["B", 67], ["B-", 60], ["C+", 54], ["C", 47], ["C-", 40],
+const SCHOOL_LINES: [string, number][] = [["A+", 94], ["A", 87], ["A-", 80], ["B+", 74], ["B", 67], ["B-", 60], ["C+", 54], ["C", 47], ["C-", 40],
   ["D+", 35], ["D", 30], ["D-", 25], ["F", 0]];   // *tune* a school grade and the lowest value (0-100) that earns it
 const LETTER_STEPS = 3;                    // the grades in a full letter (B- to A-): what "a letter better" means
 

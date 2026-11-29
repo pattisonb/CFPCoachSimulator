@@ -885,7 +885,7 @@ function _player_next(state, slug) {
   }
   const k = ev["kind"];
   // the portal has shut and he is on no roster: he is not "in the transfer portal" any more
-  const STAGES = Array.from(offseason.STAGES);
+  const STAGES = Array.from<string>(offseason.STAGES);
   const shut = k === "portal" && _index(STAGES, get(state["offseason"], "stage") || STAGES[0]) >= _index(STAGES, "portal_recap");
   const sentence = get({ graduated: "Graduated.", portal: shut ? "Went unsigned in the portal and left FBS." : "In the transfer portal.", quit: "Left the team.",
     declared: "Declared for the NFL Draft.", undrafted: "Declared for the NFL Draft and went undrafted.",
@@ -1071,7 +1071,7 @@ function _portal_recap(state) {
       have[g] = get(have, g, 0) + 1;
     }
   }
-  const short = Array.from(_rec.SPOT_ORDER).filter((g) => has(target, g) && get(have, g, 0) < target[g])
+  const short = Array.from<string>(_rec.SPOT_ORDER).filter((g) => has(target, g) && get(have, g, 0) < target[g])
     .map((g) => ({ group: g, have: get(have, g, 0), target: target[g] }));
   return { signed, lost, away: offseason.portal_away(state), entrants: Object.keys(players).length,
     signed_league: sum(Object.values(players).map((e) => (truthy(get(e, "signed")) ? 1 : 0))), moves, short };
@@ -1155,7 +1155,7 @@ function _view(state, position = null, status = null) {
   }
   const staff = get(off, "staff");
   const cur = get(offseason.OLD_PORTAL, off["stage"], off["stage"]);
-  const STAGES = Array.from(offseason.STAGES);
+  const STAGES = Array.from<string>(offseason.STAGES);
   const report = get(off, "report");
   const review: Record<string, any> = {};
   for (const [k, v] of Object.entries(get(off, "review") || {})) if (k !== "verdict") review[k] = v;

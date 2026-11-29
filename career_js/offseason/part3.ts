@@ -597,14 +597,14 @@ function _develop_all(state) {
         why.push(`Started as a ${get(offseason.STARTED_AS, get(p, "cls"), int(get(p, "yrs") || 0) === 0 ? "freshman" : "sophomore")}`);
       }
       const was = slug === state["team"] ? Array.from(p["r"]) : null;          // your players' ratings before, for the report
-      const r0 = Array.from(p["r"]), g0 = Array.from(p["g"]), o0 = p["o"];     // ... and everyone's, for a step back (below)
+      const r0 = Array.from<number>(p["r"]), g0 = Array.from<number>(p["g"]), o0 = p["o"];     // ... and everyone's, for a step back (below)
       const d0 = [get(p, "dmv"), get(p, "dmg")];
       const factor = offseason.coach_factor(t["coaches"], p["pos"]) * mult * offseason.program_factor(state, slug);
       let g = offseason.develop(p, attrs, factor, rng, starter, year);
       // ... and a step back for some (regress: its own stream, after every other draw). The report's gain is the net
       const g2_ = GROUP[p["pos"]];
       const buried = depth !== null && sum(depth[g2_].map((v) => (v > p["o"] ? 1 : 0))) >= STARTERS[g2_] + 2;
-      const grown = Array.from(p["r"]);
+      const grown = Array.from<number>(p["r"]);
       const slipped = offseason.regress(p, attrs, get(perf, p["id"]), buried, year);
       if (truthy(slipped)) {
         // a step back is the whole year (the player's ask): his skill and football IQ do not grow at all, and
@@ -896,7 +896,7 @@ function _staff_marks(state) {
     const n = pts.length;
     const at_o = pts.findIndex(([_, s]) => s === me), at_d = allowed.findIndex(([_, s]) => s === me);
     const rank_o = at_o === -1 ? null : at_o, rank_d = at_d === -1 ? null : at_d;
-    for (const [role, rank] of [["OC", rank_o], ["DC", rank_d]]) {
+    for (const [role, rank] of [["OC", rank_o], ["DC", rank_d]] as [string, number | null][]) {
       if (rank !== null) out[role] = rank < n / 3 ? offseason.STAFF_MARK : rank >= 2 * n / 3 ? -offseason.STAFF_MARK : 0;
     }
   }

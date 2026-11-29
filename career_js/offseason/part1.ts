@@ -725,7 +725,7 @@ function _resolve_retention(state) {
   const rng = offseason._rng(state, "retention");
   const auto = truthy(get(off, "auto"));
   const team = lgd["teams"][me];
-  const by_id = new Map(team["roster"].map((p) => [p["id"], p]));
+  const by_id = new Map<string, Record<string, any>>(team["roster"].map((p) => [p["id"], p]));
   const results = [], leaving = new Set();
   let spent = 0;
   for (const e of ret["players"]) {

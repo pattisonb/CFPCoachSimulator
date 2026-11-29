@@ -3,7 +3,7 @@
 // (`modules.polls = polls`), and a call across a cycle is written `modules.season.load_teams()`: the module is
 // looked up when the call runs, by which time app_js/game.ts has loaded every one. A call into a module that has not
 // been loaded throws a plain error at the call, not at load.
-const registered: Record<string, any> = {};
+const registered: Record<string | symbol, any> = {};
 
 export const modules = new Proxy(registered, {
   get(target, name) {

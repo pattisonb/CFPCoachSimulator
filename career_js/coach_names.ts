@@ -68,7 +68,7 @@ export function base_names() {
 }
 
 
-export function own_name(slug, role, reserved = new Set()) {
+export function own_name(slug, role, reserved: Set<string> = new Set()) {
   // The coordinator at `slug` in `role` when the data's coordinator is the head coach himself:
   // a generated name, fixed per program and role (`reserved`, lowercase, are names it must avoid
   // besides the real coaches').

@@ -495,7 +495,7 @@ function _fill_open_dates(games, teams) {
   const short = sorted(Object.keys(teams).filter((t) => !truthy(teams[t]["fictional"]) && get(count, t, 0) < 12));
 
   const open_weeks = (team) => {
-    const out = new Set();
+    const out = new Set<number>();
     for (const w of range(1, season.LAST_REGULAR_WEEK + 1)) {
       if (!Object.values(games).some((g) => g["week"] === w && (team === g["home"] || team === g["away"]))) out.add(w);
     }
@@ -803,7 +803,7 @@ function _order_rows(rows, conf_rows, opp, rank_pos) {
   // (The group's slugs come in the group's order. Nothing depends on it: every step answers with a value per slug,
   // or with null whoever is asked first.)
   const metric = (step, group) => {
-    const slugs = new Set(group.map((r) => r["slug"]));
+    const slugs = new Set<string>(group.map((r) => r["slug"]));
     if (step === 0) {
       const vals: Record<string, any> = {};
       for (const sl of slugs) {

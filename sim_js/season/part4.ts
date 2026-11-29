@@ -452,6 +452,7 @@ function week_dates(state) {
 // ----- your schedule: trading non-conference games before the season ----------------------------
 
 season.ScheduleError = class ScheduleError extends Error {
+  declare code: number;
   constructor(code, message) {
     super(message);
     this.name = "ScheduleError";

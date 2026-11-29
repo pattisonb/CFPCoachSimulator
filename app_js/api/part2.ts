@@ -51,7 +51,7 @@ function list_seasons(p) {
   // a folder that is not there lists no files
   const files = list_dir(season.SEASONS_DIR).filter((n) => n.endsWith(".json"))
     .map((n) => ({ stem: n.slice(0, -5), path: `${season.SEASONS_DIR}/${n}` }));
-  const when = new Map(files.map((f) => [f, mtime(f.path)]));
+  const when = new Map<{ stem: string, path: string }, number>(files.map((f) => [f, mtime(f.path)]));
   const newest = files.slice().sort((a, b) => when.get(b) - when.get(a)).slice(0, 30);
   for (const f of newest) {
     const mt = mtime(f.path);
@@ -504,8 +504,8 @@ function programs_view(p) {
   const me = rows.find((r) => r["team"] === st["team"]) ?? null;
   return {
     "you": me, "rows": rows, "tiers": programs.TIER_NAMES, "weights": programs.WEIGHTS,
-    "lines": Array.from(modules.grades.SCHOOL_LINES, (w) => [...w]),     // the letter lines (each row carries its letters: the page never works one out)
-    "words": Array.from(programs.WORD_FLOORS, (w) => [...w]), "group_order": [...programs.PRO_GROUP_ORDER],
+    "lines": Array.from(modules.grades.SCHOOL_LINES, (w: [string, number]) => [...w]),     // the letter lines (each row carries its letters: the page never works one out)
+    "words": Array.from(programs.WORD_FLOORS, (w: [string, number]) => [...w]), "group_order": [...programs.PRO_GROUP_ORDER],
   };
 }
 api.route("GET", "/api/season/{season_id}/programs", programs_view);

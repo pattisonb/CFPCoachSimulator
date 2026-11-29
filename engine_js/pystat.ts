@@ -5,7 +5,7 @@
 const _buf = new DataView(new ArrayBuffer(8));
 
 /** A finite double as [mantissa, exponent] with value = mantissa * 2^exponent exactly (BigInt mantissa). */
-function exact(x) {
+function exact(x): [bigint, number] {
   if (!Number.isFinite(x)) throw new Error(`statistics: ${x} is not a finite number`);
   if (Number.isInteger(x) && Math.abs(x) <= Number.MAX_SAFE_INTEGER) return [BigInt(x), 0];
   _buf.setFloat64(0, x);
@@ -84,7 +84,7 @@ export function fmean(xs): any {
 
 /** statistics.median(data). */
 export function median(xs): any {
-  const data = Array.from(xs).sort((a, b) => a - b);
+  const data = Array.from<number>(xs).sort((a, b) => a - b);
   const n = data.length;
   if (!n) throw new Error("no median for empty data");
   return n % 2 === 1 ? data[n >> 1] : (data[n / 2 - 1] + data[n / 2]) / 2;

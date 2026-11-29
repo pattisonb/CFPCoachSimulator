@@ -200,7 +200,7 @@ function _fit_all(slug, prospects, pool, only = null, out = null) {
   const [lat0, lon0] = truthy(loc) ? [_radians(loc[0]), _radians(loc[1])] : [null, null];
   const cos0 = truthy(loc) ? Math.cos(lat0) : 0.0;
   if (out === null || out === undefined) out = odict();
-  const todo = only === null || only === undefined ? Object.entries(prospects) : Array.from(only, (pid) => [pid, prospects[pid]]);
+  const todo = only === null || only === undefined ? Object.entries(prospects) : Array.from(only, (pid: string) => [pid, prospects[pid]]);
   for (const [pid, p] of todo) {
     const home = p["hometown"]["state"];
     let w;
@@ -380,7 +380,7 @@ function auto_recruit(state, slug, rng = null, commits = null, yours = false) {
     } finally {                                // everyone your staff recruited this week shows on your board
       const worked = Object.entries(rc["contacts"]).filter(([pid, by]) => has(by, slug) && by[slug]["n"] !== (before.has(pid) ? before.get(pid) : null))
         .map(([pid, by]) => pid);
-      for (const pid of Array.from(get(rc["offers"], slug, [])).concat(worked)) {
+      for (const pid of Array.from<string>(get(rc["offers"], slug, [])).concat(worked)) {
         if (!rc["board"].includes(pid) && !dropped.has(pid) && !truthy(rc["status"][pid]["signed"]) && rc["board"].length < recruiting.BOARD_CAP) rc["board"].push(pid);   // (never past the board's cap)
       }
     }
@@ -420,7 +420,7 @@ function _auto_week(state, slug, rng, board, spots_left, week) {
   // your scouting knows (known_ask: the number at a complete report, else the middle of the range you are shown)
   const ask_of = (q) => (slug === get(state, "team") ? recruiting.known_ask(state, slug, q) : recruiting.ask_from(state, slug, q, win));
   const need = recruiting.needs(state, slug), commits = recruiting.commits_by_group(state, slug);
-  for (const pid of Array.from(offers)) {                   // a group at its cap: the open offers there are pulled (no more chasing flips), yours by hand kept
+  for (const pid of Array.from<string>(offers)) {                   // a group at its cap: the open offers there are pulled (no more chasing flips), yours by hand kept
     if (!_in(pid, kept) && rc["status"][pid]["committed"] !== slug && !truthy(rc["status"][pid]["signed"])
         && !truthy(recruiting.is_generational(state, pid))
         && commits[recruiting._group_of(rc["prospects"][pid])] >= recruiting.group_cap(need, recruiting._group_of(rc["prospects"][pid]))) {   // a generational talent is never pulled for a full group

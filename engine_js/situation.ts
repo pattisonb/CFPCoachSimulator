@@ -174,9 +174,9 @@ export function play_clock(result, oob, first_down, seconds, situation, posture,
     if ((oob || first_down) && last_two) {
         stops_until_snap = true;
     }
-    let play_seconds = random.randint(...cfg.PLAY_SECONDS_SNAP_RANGE);
+    let play_seconds = random.randint(...(cfg.PLAY_SECONDS_SNAP_RANGE as [number, number]));
     if (["incomplete", "spike"].includes(result)) {
-        play_seconds = random.randint(...cfg.INCOMPLETE_SECONDS);
+        play_seconds = random.randint(...(cfg.INCOMPLETE_SECONDS as [number, number]));
     }
     if (stops_until_snap) {
         return [play_seconds, true];

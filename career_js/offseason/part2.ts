@@ -107,7 +107,7 @@ function portal_odds(p, use, ctx) {
   if (band === "kept" || (kept && !broken && !(band === "bent" || band === "broken"))) {
     base *= offseason.KEPT_STAY;
   }
-  let parts = [["role", base]];
+  let parts: [string, number][] = [["role", base]];
   if (broken) {
     parts.push(["promised", base * (offseason.PROMISE_BROKEN - 1)]);   // its own segment: when the draw lands here the promise is why he goes
   } else if (band === "bent") {
@@ -1018,7 +1018,7 @@ function resolve_round(state) {
   const rng = offseason._rng(state, `portal-${portal["round"]}`);
   const me = state["team"];
   // (a Set, walked below in the order you made the offers)
-  let mine = new Set(get(portal["offers"], me, []));
+  let mine: Set<string> = new Set(get(portal["offers"], me, []));
   const auto_recruit = get(get(get(state, "career") || {}, "settings", {}), "auto_recruit");
   // off is null, false, 0 or "off"
   if (!(auto_recruit === null || auto_recruit === false || auto_recruit === 0 || auto_recruit === "off") && !mine.size) {

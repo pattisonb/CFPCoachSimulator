@@ -16,7 +16,7 @@ const own = (o, k, d = null) => (typeof k === "string" && Object.hasOwn(o, k) ? 
 
 // confidence is judged on the range the page shows (the read plus WORD_SLACK each side), not the word read's own
 // width: half-widths under these are High, then Medium, else Low; a complete report is High *tune*
-const CLEAR_CONFIDENCE = [[6.0, "High"], [10.0, "Medium"]];   // a read's half-width in steps (recruiting.read_scale)
+const CLEAR_CONFIDENCE: [number, string][] = [[6.0, "High"], [10.0, "Medium"]];   // a read's half-width in steps (recruiting.read_scale)
 
 // each position group's key player-card ratings, most important first (up to eight); the card's own labels name them
 const KEYS = {

@@ -24,7 +24,7 @@ const MODEL_FILE = "data/recruiting_model.json";
 const STAR_BANDS = ["5", "4", "3", "2"];
 const QUANTILE_AT = [0, .1, .25, .5, .75, .9, 1];
 // (label, share of the gap to potential closed per offseason, share of players)
-const COACHABILITY = [
+const COACHABILITY: [string, number, number][] = [
   ["Coach's Dream", 0.55, 0.02],
   ["Film Junkie", 0.45, 0.08],
   ["Quick Study", 0.35, 0.20],

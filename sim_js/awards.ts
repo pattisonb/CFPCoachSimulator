@@ -712,7 +712,7 @@ export function broyles_table(pool) {
     const coaches = truthy(dict_get(teams[slug], "coaches")) ? teams[slug]["coaches"] : {};
     const wins = pool.records[slug]["wins"];
     for (const [role, key, rank, rrank] of [["Offensive Coordinator", "offensive_coordinator", off_rank, off_rating],
-      ["Defensive Coordinator", "defensive_coordinator", def_rank, def_rating]]) {
+      ["Defensive Coordinator", "defensive_coordinator", def_rank, def_rating]] as [string, string, Record<string, any>, Record<string, any>][]) {
       const c = truthy(dict_get(coaches, key)) ? coaches[key] : {};
       if (!truthy(dict_get(c, "name"))) continue;
       const gain = (rrank[slug] - rank[slug]) / Math.max(1, fbs.length) * 6;

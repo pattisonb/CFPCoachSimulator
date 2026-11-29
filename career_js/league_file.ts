@@ -82,7 +82,7 @@ const strip = (s) => s.replace(_STRIP, "");
 const pylen = (s) => { let n = 0; for (const _ of s) n++; return n; };
 
 // str.casefold(): each character's lowercase, but for the ones below ([code point, fold] or [first, last, offset]).
-const _FOLD_ROWS = [
+const _FOLD_ROWS: ([number, string] | [number, number, number])[] = [
   [181,"\u03bc"],[223,"\u0073\u0073"],[329,"\u02bc\u006e"],[383,"\u0073"],[496,"\u006a\u030c"],[837,"\u03b9"],
   [912,"\u03b9\u0308\u0301"],[944,"\u03c5\u0308\u0301"],[962,"\u03c3"],[976,"\u03b2"],[977,"\u03b8"],[981,"\u03c6"],
   [982,"\u03c0"],[1008,"\u03ba"],[1009,"\u03c1"],[1013,"\u03b5"],[1415,"\u0565\u0582"],[5024,5109,0],[5112,5117,-8],
@@ -613,12 +613,12 @@ function _say(v) {
 
 // ---- the field table: every key the export writes, at team, coach and player level ---------------
 
-const HOME_FIELD_RANGE = [0, 100];          // a team's home_field, as the engine reads home_field_advantage (50 is neutral)
+const HOME_FIELD_RANGE: [number, number] = [0, 100];          // a team's home_field, as the engine reads home_field_advantage (50 is neutral)
 const STADIUM_CAPACITY_MAX = 200000;        // *tune* the largest stadium a file may give
 const SURFACES = ["grass", "turf"];
-const YEARS_RANGE = [0, 6];                 // *tune* a player's years in college football (the export runs 0 to 4)
+const YEARS_RANGE: [number, number] = [0, 6];                 // *tune* a player's years in college football (the export runs 0 to 4)
 const TARGET_SHARE_MIN = 0.3;               // *tune* a receiver's smallest real-usage target weight (the floor the real-usage tuning used)
-const JERSEY_RANGE = [0, 99];
+const JERSEY_RANGE: [number, number] = [0, 99];
 const MAX_HOMETOWN = 40;                    // *tune* the longest hometown text (the export writes a state code)
 const UNIT_PLAYERS = 11;                    // the players on the field for the offense and for the defense
 const FORMATION_ROLES = { offense: ["QB", "HB", "FB", "WR", "TE", "LT", "LG", "C", "RG", "RT"],
