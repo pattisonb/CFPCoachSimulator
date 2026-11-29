@@ -156,7 +156,7 @@ test("every kind of game has a line: a lineman's own, returns never lost, a quie
 });
 
 test("the real rows carry them: a lineman who played has his own line, a returner his returns, a reserve reads that he did not play", () => {
-  const kinds = {};
+  const kinds: Record<string, any> = {};
   for (const p of roster_then) {
     for (const r of then[p["slug"]]) {
       const box = first["my_boxes"][r["event_id"]];

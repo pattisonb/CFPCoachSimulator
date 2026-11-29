@@ -23,7 +23,7 @@ function rank_band(rank) {
 
 test("poll behavior", () => {
   const real = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "history", "poll_stats.json"), "utf8"))["loss_drop"];
-  const drops = {};
+  const drops: Record<string, any> = {};
   const turnover = [];
   for (const seed of [3, 4]) {
     const st_ = season.new_season("ohio-state", "full", seed);

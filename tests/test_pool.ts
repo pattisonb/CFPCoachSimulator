@@ -12,7 +12,7 @@ const game = await start({ env: { SIM_WORKERS: "2" } });
 const { season } = game;
 
 const held = net.createServer();                 // stands in for a browser's keep-alive connection
-await new Promise((done) => held.listen(0, "127.0.0.1", done));
+await new Promise((done: any) => held.listen(0, "127.0.0.1", done));
 let failed = false;
 try {
   const pool = season._make_pool();

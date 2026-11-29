@@ -19,7 +19,7 @@ const approx = (a, b, tol = 1e-9) => Math.abs(a - b) < tol;
 const teams = season.load_teams();
 
 /** A new career on `seed`, shared by the tests that ask for the same one (each takes its own prospects). */
-const careers = {};
+const careers: Record<string, any> = {};
 function fresh(seed) {
   if (!careers[seed]) {
     careers[seed] = season.new_season(ME, "full", seed, undefined, undefined, true);

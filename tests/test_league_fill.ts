@@ -46,7 +46,7 @@ function team_overall(roster) {
 }
 const fill = (team, target, rng = null) => league_fill.fill_roster(team, target, rng || new Random("league-1-alder-tech"), ATTRS, new Set());
 function group_counts(roster) {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const g of Object.keys(offseason.TARGET)) out[g] = 0;
   for (const c of roster) out[offseason.GROUP[c["pos"]]] += 1;
   return out;
@@ -202,7 +202,7 @@ test("generated rosters have the game's class mix, and freshmen are at most a qu
   const share = built_in_by_class()[0];
   const starters = [], mix = Object.fromEntries(CLASSES.map((k) => [k, 0]));
   for (const roster of empty_rosters()) {
-    const by_pos = {};
+    const by_pos: Record<string, any> = {};
     for (const c of roster) { (by_pos[c["pos"]] ||= []).push(c); mix[c["cls"]] += 1; }
     for (const [pos, ps] of Object.entries(by_pos)) starters.push(...sorted(ps, (c) => -c["o"]).slice(0, league_fill._starters_at(F, pos)));
   }

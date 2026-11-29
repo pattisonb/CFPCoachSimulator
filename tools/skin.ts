@@ -28,7 +28,7 @@ export function pairs_of(maps) {
     }
   };
   add(maps.exact); add(maps.team_exact); add(maps.fcs_state_places); add(maps.slug); add(maps.source_phrases); add(maps.phrases);
-  const out = {};
+  const out: Record<string, any> = {};
   for (const made of [...by.keys()].sort()) out[made] = [...by.get(made)].sort();
   return out;
 }

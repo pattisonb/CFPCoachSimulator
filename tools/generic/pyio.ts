@@ -98,6 +98,7 @@ export function truthy(v) {
 /** A number of a JSON file that JavaScript cannot hold as Python does (a float, or a whole number too big): its
  * value for arithmetic and comparisons, and the text json.dumps writes for it ("4.0", "58.3" for a file's "58.30"). */
 export class JsonNumber {
+  [key: string]: any;   // (fields set in the constructor, as the port sets them)
   constructor(text, value) {
     this.text = text;
     this.value = value;

@@ -64,7 +64,7 @@ test("morale", () => {
   // moods move with the result against expectation (a favorite's loss costs more than its
   // wins add), so one team's sign need not follow its record; across the league they do
   const recs = season._records(st);
-  const by = {};
+  const by: Record<string, any> = {};
   for (const [slug, r] of Object.entries(recs)) {
     if (r["wins"] + r["losses"]) (by[record_trend(r)] ??= []).push(get(m["teams"], slug, 0.0));
   }

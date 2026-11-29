@@ -24,6 +24,8 @@ const NEW_TEN_TEAM_CONFERENCE = { format: "cfp-league/1", name: "My League",
     ...(s === "alder-tech" ? { rivals: ["oregon-state"], prestige: 40 } : {}) })) };
 
 class Refused extends Error {
+
+  [key: string]: any;   // (fields set in the constructor, as the port sets them)
   constructor(status, message) { super(`${status}: ${message}`); this.status = status; this.reason = message; }
 }
 /** One call the way the page's worker makes it (api.call_js): the result, or Refused. */

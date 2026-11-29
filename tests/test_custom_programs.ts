@@ -89,7 +89,7 @@ test("a rivalry played only some years is known by name but not scheduled every 
 });
 
 test("a rival marked for rivalry week is played in the season's last week, every year; a team has only one", () => {
-  const team = { ...ALDER, rivals: [{ slug: "oregon-state", name: "Cascade Clash", rivalry_week: true }] };
+  const team: Record<string, any> = { ...ALDER, rivals: [{ slug: "oregon-state", name: "Cascade Clash", rivalry_week: true }] };
   const r = checked(team);
   const games = Object.values(r["games"]).filter((g) => [g["home"], g["away"]].sort().join() === "alder-tech,oregon-state");
   assert(games.length && games.every((g) => g["week"] === schedule_gen.FINALE_WEEK), show(games.map((g) => g["week"])));

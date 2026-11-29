@@ -56,7 +56,7 @@ function check_recap(sid, v) {
   const rec = v["portal_recap"];
   assert(rec !== null && rec !== undefined, v["stage"]);
   // who you got: every portal entrant now on your roster, marked with the school he came from
-  const signed_ids = new Set(roster.filter((p) => truthy(p["transfer"]) && p["id"] in players).map((p) => p["id"]));
+  const signed_ids = new Set<any>(roster.filter((p) => truthy(p["transfer"]) && p["id"] in players).map((p) => p["id"]));
   assert(signed_ids.size, "seed 11 on Auto lands at least one portal signing");
   // (the recap lists every transfer you signed; one the roster limit then let go is no longer on the roster)
   const listed = new Set(rec["signed"].map((r) => r["id"]));

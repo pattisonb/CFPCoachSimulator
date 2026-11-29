@@ -20,7 +20,7 @@ const used = new Set();
 recruiting.LOCKOUT_AT = 99;        // nobody shuts the door here: the lockout has its own test (tests/test_standards.ts)
 
 /** A visible, uncommitted prospect your school has not touched (and would not pester), passing `want`. */
-function cold(want = () => true) {
+function cold(want: (...args: any[]) => any = () => true) {
   for (const pid of recruiting.prospect_list(st)) {
     if (used.has(pid) || ME in (rc["contacts"][pid] || {}) || rc["status"][pid]["committed"] || rc["prospects"][pid]["hidden"]) continue;
     if (persona.story(st, pid)[0] !== null || recruiting.would_pester(st, ME, pid)) continue;

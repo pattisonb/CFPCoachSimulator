@@ -19,7 +19,7 @@ const sha256 = (text) => crypto.createHash("sha256").update(text, "utf8").digest
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 function digest(state) {
-  const scores = {};
+  const scores: Record<string, any> = {};
   for (const e of Object.keys(state["games"]).sort()) {
     const g = state["games"][e];
     if (g["played"]) scores[e] = [g["home_score"], g["away_score"], g["overtime"] || 0];

@@ -41,7 +41,7 @@ const HC = DATA[TEAM]["coaches"]["head_coach"]["name"];
 const [FIRST, LAST] = [HC.slice(0, HC.indexOf(" ")), HC.slice(HC.lastIndexOf(" ") + 1)];
 /** A name two FBS programs' coaches share in the data: [name, [slug, role], [slug, role]]. */
 const SHARED = (() => {
-  const seen = {};
+  const seen: Record<string, any> = {};
   for (const [slug, t] of Object.entries(DATA)) {
     if (t["fictional"]) continue;
     for (const [role, c] of Object.entries(t["coaches"] || {})) {
@@ -60,7 +60,7 @@ function league_names(st) {
   return [...names, ...((lgd["market"] || {})["coaches"] || []).map((e) => e["name"])];
 }
 function dupes(names) {
-  const n = {};
+  const n: Record<string, any> = {};
   for (const x of names) n[x.toLowerCase()] = (n[x.toLowerCase()] || 0) + 1;
   return Object.keys(n).filter((k) => n[k] > 1);
 }

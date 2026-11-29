@@ -28,7 +28,7 @@ test("program history", () => {
   assert(d["ohio-state"]["tier"] === 1 && d["alabama"]["tier"] === 1 && d["akron"]["tier"] === 5 && d["ohio-state"]["history"] >= 90);
   const hist = fbs.map((s) => d[s]["history"]);
   assert(100 >= Math.max(...hist) && 32 <= median(hist) && median(hist) <= 48, J([Math.max(...hist), median(hist)]));
-  const counts = {};
+  const counts: Record<string, any> = {};
   for (let k = 1; k < 6; k++) counts[k] = fbs.filter((s) => d[s]["tier"] === k).length;
   assert(6 <= counts[1] && counts[1] <= 16 && counts[2] >= 10 && counts[5] >= 15, J(counts));
   // the base loader and the z the old readers expect (about -2 to +2, in step with the recruiting baseline)

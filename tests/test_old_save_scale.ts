@@ -15,7 +15,7 @@ test("a save from when recruits were kept in the recruiting model's numbers: car
   const cls = recruits.generate_class(2027, 3);
   const attrs = Object.keys(cls[0]["ratings"]).sort();
   const old = { id: "old-save", recruiting: { attrs, prospects: {}, reads: {} } };
-  const want = {};
+  const want: Record<string, any> = {};
   for (const q of cls.slice(0, 5)) {
     want[q["id"]] = attrs.map((k) => game_scale.whole(q["ratings"][k]));
     q["ratings_ea"] = attrs.map((k) => q["ratings"][k]);

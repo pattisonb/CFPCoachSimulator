@@ -51,7 +51,7 @@ export async function host(root, { overlay = null, env = {} } = {}) {
 
 const compact = (v) => JSON.stringify(v);
 
-async function main([root, step, ...rest]) {
+async function main([root, step, ...rest]: string[]) {
   if (!root || !step) throw new Error("usage: node tools/game_host.ts ROOT boot DEST [OVERLAY]");
   root = path.resolve(root);
   if (step === "teams" || step === "base") {

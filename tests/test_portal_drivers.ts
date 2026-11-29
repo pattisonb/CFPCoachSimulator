@@ -20,7 +20,7 @@ const N = 300;                                      // seeded offseasons per cas
 /** Two schools of sophomores (no draft, no graduation): a lineup of mid-rated players and one QB rated like a
  * five-star (the player under test) on each, with a bench behind them. */
 function mini_league({ tier_top = 1, tier_low = 5, dev = 82, since = 2019 } = {}) {
-  const teams = {};
+  const teams: Record<string, any> = {};
   for (const [slug, tier] of [[TOP, tier_top], [LOW, tier_low]]) {
     const roster = [];
     POSITIONS.forEach((pos, i) => roster.push({ id: `${slug}-${i}`, n: `Player ${i}`, pos, cls: "SO", o: pos === "QB" ? 90 : 74, s: 3, r: [] }));
@@ -35,7 +35,7 @@ const usage_for = (lgd) => Object.fromEntries(Object.entries(lgd["teams"]).map((
   [slug, Object.fromEntries(t["roster"].map((p, i) => [p["id"], i < POSITIONS.length ? "starter" : "bench"]))]));
 
 function mini_state(seed, losing = []) {
-  const games = {};
+  const games: Record<string, any> = {};
   for (let i = 0; i < 6; i++) {
     for (const slug of losing) {
       games[`${slug}-${i}`] = { home: slug, away: "rutgers", played: true, home_score: 3, away_score: 24, week: i + 1, kind: "regular", conference_game: false };
@@ -45,7 +45,7 @@ function mini_state(seed, losing = []) {
 }
 
 /** Over N seeded offseasons: how often each school's test QB enters the portal, by what drove him. */
-function entries({ shifts = {}, losing = [], kept = false, ...league } = {}) {
+function entries({ shifts = {}, losing = [], kept = false, ...league }: Record<string, any> = {}) {
   const out = { [TOP]: {}, [LOW]: {} };
   for (let seed = 0; seed < N; seed++) {
     const lgd = mini_league(league);
@@ -156,7 +156,7 @@ const with_cls = (p, cls) => { p["cls"] = cls; return p; };
 test("across a real league the portal takes six to nine percent of returning players, and every driver shows up", () => {
   const share = Object.keys(entrants).length / returning;
   assert(share >= 0.06 && share <= 0.09, () => String(share));
-  const drivers = {};
+  const drivers: Record<string, any> = {};
   for (const e of Object.values(entrants)) drivers[e["driver"] || "role"] = (drivers[e["driver"] || "role"] || 0) + 1;
   assert(drivers["deal"] > 0 && (drivers["slipping"] || 0) + (drivers["better_coach"] || 0) > 0, () => show(drivers));
   // the bottom tier loses more starters a school than the top

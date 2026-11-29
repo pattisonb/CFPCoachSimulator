@@ -122,7 +122,7 @@ export function measure(state) {
 }
 
 
-export const LOOK_BINS = [["0", (n) => n === 0], ["0.5-1.5", (n) => 0 < n && n < 2], ["2", (n) => n === 2], ["2.5", (n) => n === 2.5], ["3", (n) => n >= 3]];
+export const LOOK_BINS: [string, (n: any) => boolean][] = [["0", (n) => n === 0], ["0.5-1.5", (n) => 0 < n && n < 2], ["2", (n) => n === 2], ["2.5", (n) => n === 2.5], ["3", (n) => n >= 3]];
 
 /** The share of the class at each look count on signing day (looks in trip units: an area week is half a
  * look up to two, a Send one, a report complete at three): the bins 0 / 0.5-1.5 / 2 / 2.5 / 3. */
@@ -154,7 +154,7 @@ export function report(m) {
 export const PRESENT_WITH = ["winning", "playing_time", "coach"];      // the scripted calls' opening: three things, the same every call
 
 // recruiting.act(state, slug, pid, action, pitch, nil, scene, answer, topics): the arguments in order
-const act = (state, team, pid, action, { pitch, scene, answer, topics } = {}) => game.recruiting.act(state, team, pid, action, pitch, undefined, scene, answer, topics);
+const act = (state, team, pid, action, { pitch, scene, answer, topics }: Record<string, any> = {}) => game.recruiting.act(state, team, pid, action, pitch, undefined, scene, answer, topics);
 
 /** What a player's call is worth a go, and how often its opening tells you something: a fresh career, the first
  * 100 prospects you can see, each a call, presenting PRESENT_WITH and pitching his first Yes (the first of the three

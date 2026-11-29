@@ -173,7 +173,7 @@ test("reactions spend the school's own hours and NIL, once a week and once a mon
   for (let w = 4; w <= 9; w++) {
     for (const [i, [pid, school]] of contested(st, { n: 8 }).entries()) offer_and_lead(st, pid, school, 2 + i);
     step(st, w);
-    const racers = {};
+    const racers: Record<string, any> = {};
     for (const [slug, pids] of Object.entries(rc["races"] || {})) {
       assert(pids.length > 0 && slug !== me);
       for (const pid of pids) {

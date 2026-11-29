@@ -12,7 +12,7 @@ const recruits = game.modules.recruits;
 const LEVELS = recruits.COACHABILITY.map(([n]) => n);
 const N = 6000;
 
-function rate(level, chances, drop = 0.0, seed = 7) {
+function rate(level, chances, drop = 0.0, seed = 7): [number, number, Set<any>] {
   const rng = new Random(seed);
   let up = 0, down = 0;
   const reasons = new Set();

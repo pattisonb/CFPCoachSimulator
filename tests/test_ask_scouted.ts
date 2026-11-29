@@ -32,7 +32,7 @@ function ranked(st) {
   return Object.keys(rc["prospects"]).sort((a, b) => rc["prospects"][a]["rank"] - rc["prospects"][b]["rank"])
     .filter((q) => !rc["prospects"][q]["hidden"] && !rc["status"][q]["committed"]);
 }
-const act = (st, pid, action, o = {}) => recruiting.act(st, ME, pid, action, o.pitch ?? null, o.nil ?? 0, o.scene ?? null, o.answer ?? null, o.topics ?? null);
+const act = (st, pid, action, o: Record<string, any> = {}) => recruiting.act(st, ME, pid, action, o.pitch ?? null, o.nil ?? 0, o.scene ?? null, o.answer ?? null, o.topics ?? null);
 /** Your staff's looks at him: `n` scouting trips' worth (three complete his report). */
 function scout(st, pid, n) {
   for (let i = 0; i < n; i++) recruiting.look(st, pid, 80, new Random(`test-look-${pid}-${i}`));

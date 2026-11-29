@@ -45,7 +45,7 @@ function finished(state) {
 }
 
 function seniors(lgd) {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const t of Object.values(lgd["teams"])) {
     for (const p of t["roster"]) {
       if (SENIORS.includes(p["cls"])) (out[offseason.DRAFT_GROUP[p["pos"]]] ??= []).push(p["o"]);

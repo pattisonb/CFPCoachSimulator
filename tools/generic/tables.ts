@@ -164,7 +164,7 @@ export const PLACES = new Set([
 
 // A place-named school's slug is its place name too (memphis, not a nickname for the city), so the page's address
 // matches the name on it. This table is for a slug that must differ from its name's own; none does today.
-export const SLUGS = {};
+export const SLUGS: Record<string, any> = {};
 
 // Real short names that are not also a place: swapped wherever they stand as whole words. A place name ("Texas",
 // "Houston", "North Carolina") is swapped only in the fields that name a team, so states and cities keep theirs.

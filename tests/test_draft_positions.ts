@@ -38,7 +38,7 @@ function finished(st) {
 
 /** A league's draft-eligible players only (what the draft reads), as copies. */
 function pool_of(lgd) {
-  const teams = {};
+  const teams: Record<string, any> = {};
   for (const [slug, t] of Object.entries(lgd["teams"])) teams[slug] = { roster: t["roster"].filter((p) => ELIGIBLE.has(p["cls"])).map((p) => structuredClone(p)) };
   return { teams };
 }
@@ -59,9 +59,9 @@ function career_pools(seed, seasons) {
 /** One draft of a pool: [round one's picks by position group, id -> pick, id -> player, who declared early]. */
 function first_round(pool, rng) {
   const [declared, drafted] = offseason.draft_board(pool, rng);
-  const by_id = {};
+  const by_id: Record<string, any> = {};
   for (const t of Object.values(pool["teams"])) for (const p of t["roster"]) by_id[p["id"]] = p;
-  const r1 = {};
+  const r1: Record<string, any> = {};
   for (const [id, pick] of Object.entries(drafted)) if (pick <= 32) { const g = offseason.DRAFT_GROUP[by_id[id]["pos"]]; r1[g] = (r1[g] || 0) + 1; }
   return [r1, drafted, by_id, declared];
 }
@@ -92,7 +92,7 @@ function top_pick(drafted, by_id, where) {
 
 test("round one has a real draft's spread of positions, in a career's first three offseasons, and its first pick is a top player", () => {
   const pools = [...career_pools(5, 3), ...career_pools(9, 3).slice(1)];
-  const totals = {};
+  const totals: Record<string, any> = {};
   let rounds = 0;
   pools.forEach((pool, i) => {
     for (const rep of [0, 1]) {
@@ -129,7 +129,7 @@ test("a position whose ratings drift up gains a few first-round picks, not the r
 
 test("early entrants in the first two rounds come from both lines and the secondary, not mostly quarterbacks and receivers", () => {
   const base = league.from_base(2027);
-  const counts = {};
+  const counts: Record<string, any> = {};
   for (let seed = 0; seed < 4; seed++) {
     const [, drafted, by_id, declared] = first_round(pool_of(base), new Random(`declare-${seed}`));
     for (const id of declared) if ((drafted[id] ?? 999) <= 64) { const g = offseason.DRAFT_GROUP[by_id[id]["pos"]]; counts[g] = (counts[g] || 0) + 1; }

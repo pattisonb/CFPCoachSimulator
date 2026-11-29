@@ -31,7 +31,7 @@ const G = (p) => api.call("GET", `/api/season/${sid}/${p}`);
 const R = (p, body) => api.call("POST", `/api/season/${sid}/${p}`, body);
 let st = api.loaded_state(), rc = st["recruiting"];
 const week = st["current_week"];
-const used = new Set();
+const used = new Set<any>();
 const misses = (pid) => recruiting.PITCHES.filter((t) => !persona.counts_as_priority(st, pid, t)).slice(0, 3);   // his decider's topic counts as his
 
 /** A call or visit, presented with three topics that are not his: the opening earns nothing, so the points under test
@@ -46,7 +46,7 @@ function talk(pid, action = "call") {
 }
 const answer = (pid, sc, how) => R("recruit", { pid, action: "answer", scene: sc["id"], answer: how });
 /** A visible prospect nobody has touched, with (or without) playing time among his priorities. */
-function cold(want_pt, group = null, also = () => true) {
+function cold(want_pt, group = null, also: (...args: any[]) => any = () => true) {
   const pid = recruiting.prospect_list(st).find((q) => !used.has(q) && !(q in rc["contacts"]) && !rc["status"][q]["committed"]
     && rc["prospects"][q]["priorities"].includes("playing_time") === want_pt && (!group || recruiting._group_of(rc["prospects"][q]) === group)
     && persona.of(st, q)["story"] !== "package" && also(q));
@@ -366,7 +366,7 @@ test("a roster promise follows him onto your roster when he signs, from high sch
 test("a starting role promised and not given multiplies his chance to enter the portal; a season as the starter costs nothing", () => {
   const YEAR = 2027;
   const ctx = (more = {}) => ({ losing: false, p4: true, year: YEAR, tier: 1, slipping: null, rising: false, ...more });
-  const odds = (p, use, more) => offseason.portal_odds(p, use, ctx(more)).reduce((a, [, v]) => a + v, 0);
+  const odds = (p, use, more?) => offseason.portal_odds(p, use, ctx(more)).reduce((a, [, v]) => a + v, 0);
   const plain = { id: "x", n: "Khalil Telfair", pos: "WR", cls: "SO", o: 60, s: 4, r: [] };
   const promised = { ...plain, promised: YEAR - 1 };
   assert(offseason.PROMISE_BROKEN === 3.0);

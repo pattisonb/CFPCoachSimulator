@@ -17,7 +17,7 @@ const ME = "iowa";
 const J = (v) => () => JSON.stringify(v);
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
-const bases = {};
+const bases: Record<string, any> = {};
 /** A career in Week 1 with hours to burn (each test gets a copy of its own). */
 function fresh(team = ME) {
   if (!bases[team]) {
@@ -35,7 +35,7 @@ function ranked(st) {
     .filter((q) => !rc["prospects"][q]["hidden"] && !rc["status"][q]["committed"]);
 }
 const room = (st, slug, pid) => recruiting.nil_left(st, slug) + get(get(get(st["recruiting"]["nil"], slug, {}), "held", {}), pid, 0);
-const act = (st, slug, pid, action, o = {}) => recruiting.act(st, slug, pid, action, o.pitch ?? null, o.nil ?? 0, o.scene ?? null, o.answer ?? null, o.topics ?? null);
+const act = (st, slug, pid, action, o: Record<string, any> = {}) => recruiting.act(st, slug, pid, action, o.pitch ?? null, o.nil ?? 0, o.scene ?? null, o.answer ?? null, o.topics ?? null);
 
 // ----- the NIL strength --------------------------------------------------------------------------------------------------
 
@@ -80,7 +80,7 @@ test("reading a strength opens no contact and no NIL record for a school that ne
 
 test("the page's NIL grade reads his ask as you know it: two recruits in the same range read the same", () => {
   const st = fresh();
-  const by_range = {};
+  const by_range: Record<string, any> = {};
   for (const pid of ranked(st).slice(0, 400)) {
     const v = recruiting.ask_view(st, ME, pid);
     (by_range[`${get(v, "lo")}-${get(v, "hi")}`] ||= []).push(pid);
@@ -247,7 +247,7 @@ test("a kind kid at a small school can let a broken money promise go; at a big s
   const saved = chances["shy"];
   chances["shy"] = 1.0;                                   // a sure thing, so the test reads the rule, not the draw
   try {
-    for (const [school, forgives] of [["tulane", true], [ME, false]]) {
+    for (const [school, forgives] of [["tulane", true], [ME, false]] as [string, boolean][]) {
       const st = fresh(school), pid = with_ask(st, school), week = st["current_week"];
       cares(st, pid, true, "shy");
       act(st, school, pid, "offer");

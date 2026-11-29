@@ -39,7 +39,7 @@ export const GROUP = { QB: "QB", RB: "RB", WR: "WR", TE: "TE", OL: "OL", DL: "DL
 
 // collections.Counter(items) as a plain object, in the order each was first met
 function counter(items) {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const k of items) out[k] = (out[k] ?? 0) + 1;
   return out;
 }
@@ -68,7 +68,7 @@ export function season_metrics(state) {
   }
   // by tier: the 25 best programs by 2026 team rating, the rest of the Power 4, the Group of 5
   const tier_of = (s_, t) => (top25.has(s_) ? "top25" : season._is_p4(s_, t) ? "p4" : "g5");
-  const tiers = {};
+  const tiers: Record<string, any> = {};
   for (const [s_, t] of fbs) {
     const tier = tier_of(s_, t);
     const st_ = lineup(t).filter((p) => p["in_game"] && have(p, "ovr")).map((p) => p["ovr"]);
@@ -78,7 +78,7 @@ export function season_metrics(state) {
   }
   // who starts, by tier: young players, transfers, players from FCS or junior college (the league's own records)
   const lg = state["league"] || {};
-  const info = {};
+  const info: Record<string, any> = {};
   for (const t of Object.values(lg["teams"] || {})) for (const c of t["roster"]) info[c["id"]] = c;
   for (const [s_, t] of fbs) {
     const tier = tier_of(s_, t);
@@ -100,7 +100,7 @@ export function season_metrics(state) {
       tiers[tier_of(school, fbs_by[school])]["recruits"].push(rc["prospects"][pid]["composite"]);
     }
   }
-  const tier_out = {};
+  const tier_out: Record<string, any> = {};
   for (const [k, v] of Object.entries(tiers)) {
     tier_out[k] = { starters: round(st.mean(v["starters"]), 2), rating: round(st.mean(v["rating"]), 2),
       recruit_composite: v["recruits"].length ? round(st.mean(v["recruits"]), 4) : null,
@@ -109,7 +109,7 @@ export function season_metrics(state) {
   }
   const final = state["polls"][String(Math.max(...Object.entries(state["polls"]).filter(([, v]) => v["ap"] && v["ap"].length).map(([w]) => Number.parseInt(w, 10))))];   // the final poll
   const rec = season._records(state, null, true)[state["team"]];
-  const data = {};
+  const data: Record<string, any> = {};
   realism.report([state["season_stats"]], [], teams, data);
   return {
     "year": season.season_year(state), "record": [rec["wins"], rec["losses"]], "champion": state["champion"] ?? null,
@@ -130,7 +130,7 @@ function _program_drift(state) {
   const { programs } = game.modules;
   const d = JSON.parse(game.files.read_text(programs.HISTORY))["teams"];
   const start_top = new Set(sorted(Object.keys(d), (s) => -d[s]["rating"]).slice(0, 25));
-  const now = {};
+  const now: Record<string, any> = {};
   for (const [s, t] of Object.entries(state["league"]["teams"])) if (t["program"]) now[s] = t["program"];
   const top = sorted(Object.keys(now), (s) => -now[s]["rating"]).slice(0, 25);
   return { top25_kept: top.filter((s) => start_top.has(s)).length,
@@ -276,7 +276,7 @@ export function report(paths) {
     ["HC fired", (o) => at(o, "hc_departures", "fired")],
     ["HC retired", (o) => at(o, "hc_departures", "retired")],
     ["HC to NFL", (o) => at(o, "hc_departures", "left for the NFL")],
-    ["HC to other jobs", (o) => at(o, "hc_departures", "left for another job")]]) {
+    ["HC to other jobs", (o) => at(o, "hc_departures", "left for another job")]] as [string, (o: any) => any][]) {
     const vals = off.map(fn);
     lines.push(`    ${left(label, 20)} mean ${right(f(st.mean(vals), 2), 8)}  min ${right(f(Math.min(...vals), 2), 8)}  max ${right(f(Math.max(...vals), 2), 8)}`);
   }
@@ -292,7 +292,7 @@ export function report(paths) {
   lines.push(`  champions: ${Object.keys(champs).length} different in ${Object.values(champs).reduce((a, b) => a + b, 0)} seasons; most: `
     + sorted(Object.entries(champs), (kv) => -kv[1]).slice(0, 5).map(([k, v]) => `${k === "null" ? "None" : k} ${v}`).join(", "));
   lines.push(`  new teams in the final top ten a year: mean ${f(st.mean(turnover), 1)} (real 2015-2025: about 4)`);
-  const cls = {};
+  const cls: Record<string, any> = {};
   for (const s of later) for (const [k, v] of Object.entries(s["offseason"]["classes"])) (cls[k] ??= []).push(v);
   lines.push("  roster class make-up (later): " + sorted(Object.entries(cls), (kv) => kv[0]).map(([k, v]) => `${k} ${f(st.mean(v), 3)}`).join(", ")
     + "   (2026 real: FR .151 FRRS .122 SO .086 SORS .149 JR .086 JRRS .153 SR .069 SRRS .185)");

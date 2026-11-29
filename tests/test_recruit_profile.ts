@@ -33,7 +33,7 @@ test("positions are shown the game's way: both ends EDGE, both tackles OT, both 
 });
 
 test("a row carries his shown position, his rank at it by national order, height and weight as text, and his class", () => {
-  const seen = {};
+  const seen: Record<string, any> = {};
   for (const pid of order.slice(0, 400)) {
     const p = rc["prospects"][pid], shown = prospects.display_pos(p["ea_position"]);
     seen[shown] = (seen[shown] || 0) + 1;

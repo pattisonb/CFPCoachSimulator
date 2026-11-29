@@ -45,7 +45,7 @@ test("moving the card-overall constants moves the overalls shown and nothing els
 });
 
 test("every built player's overall is his card's, scored at the position his skills were made for", () => {
-  const position = {};
+  const position: Record<string, any> = {};
   for (const t of sources) for (const p of t["roster"]) position[`${t["slug"]}/${p["slug"]}`] = p["position"];
   const keys = game_scale.keys();
   let n = 0;

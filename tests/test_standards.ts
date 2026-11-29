@@ -48,7 +48,7 @@ function held(pid, wants, strengths, fn, slug = ME) {
 
 /** A visible recruit nobody has touched, with no story, as a plain recruit (All Business, decides himself). */
 const used = new Set();
-function plain(want = () => true) {
+function plain(want: (...args: any[]) => any = () => true) {
   for (const pid of recruiting.prospect_list(st)) {
     if (used.has(pid) || P[pid]["hidden"] || pid in rc["contacts"] || rc["status"][pid]["committed"] || persona.story(st, pid)[0] !== null || !want(pid)) continue;
     used.add(pid);
@@ -258,7 +258,7 @@ test("a pitch on one of his priorities is taken five ways: your letter there aga
 
 test("each reaction lands end to end: the points, his line with your letter, and your History", () => {
   const cases = [["sold", "C", 0.9, "A"], ["hit", "B", 0.7, "B"], ["fair", "B", 0.62, "B-"], ["lukewarm", "B", 0.45, "C-"], ["quiet", "A", 0.3, "D"]];
-  const seen = {};
+  const seen: Record<string, any> = {};
   for (const [want, wants, strength, letter] of cases) {
     const pid = plain((q) => !top3(q).includes("nil"));
     const t = top3(pid)[0];

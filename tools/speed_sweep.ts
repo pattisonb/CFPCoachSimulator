@@ -18,7 +18,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const args = process.argv.slice(2);
-const arg = (name, fallback) => { const i = args.indexOf(`--${name}`); return i === -1 ? fallback : args[i + 1]; };
+const arg = (name, fallback?) => { const i = args.indexOf(`--${name}`); return i === -1 ? fallback : args[i + 1]; };
 const PORT = Number(arg("port", 4173));
 const DIST = path.resolve(arg("dist", path.join(__dirname, "..", "ui", "dist")));
 const URL_ = arg("url", `http://localhost:${PORT}/`);
@@ -31,11 +31,11 @@ const SKIP_NAV = /^(Dark Mode|Light Mode|Back to Main Menu|Settings.*|Minimize S
 // ---- in the page: every message to and from the game's worker is logged -------------------------------------------
 function instrument() {
   const W = window.Worker;
-  const S = (window.__sweep = { calls: [], open: new Map(), steps: [], loading: [], long: [], worker: null, next: 1e6, waiters: new Map(), t0: performance.now() });
+  const S: Record<string, any> = (window.__sweep = { calls: [], open: new Map(), steps: [], loading: [], long: [], worker: null, next: 1e6, waiters: new Map(), t0: performance.now() });
   try {
     new PerformanceObserver((list) => { for (const e of list.getEntries()) S.long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ entryTypes: ["longtask"] });
   } catch (e) { /* no long task timing in this browser */ }
-  window.Worker = function (url, opts) {
+  (window as any).Worker = function (url, opts) {
     const w = new W(url, opts);
     S.worker = w;
     w.addEventListener("message", (e) => {
@@ -113,7 +113,7 @@ async function action(label, work) {
   });
 }
 
-const texts = (sel) => page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.offsetParent !== null && !e.disabled).map((e) => (e.textContent || e.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ")), sel);
+const texts = (sel) => page.evaluate((s) => [...document.querySelectorAll<HTMLButtonElement>(s)].filter((e) => e.offsetParent !== null && !e.disabled).map((e) => (e.textContent || e.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ")), sel);
 
 /** Every tab on the page, and the tabs each one shows (two levels down). */
 async function tabs(pageName, seen = new Set(), depth = 0, trail = "") {
@@ -164,7 +164,7 @@ async function boot(label) {
   await take();
 }
 
-const call = (method, path, body) => page.evaluate(([m, p, b]) => window.__call(m, p, b), [method, path, body]);
+const call = (method, path, body?) => page.evaluate(([m, p, b]) => window.__call(m, p, b), [method, path, body]);
 
 /** Sim to `week` through the game's own advance, each week's step timed. */
 async function simTo(id, week, label) {
@@ -202,7 +202,7 @@ async function offseason(id, each) {
 }
 
 /** ui/dist served the way the site is: a path that is no file is the app's own page. */
-function serve() {
+function serve(): Promise<any> {
   const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".ico": "image/x-icon" };
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {

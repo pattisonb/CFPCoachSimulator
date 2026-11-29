@@ -47,7 +47,7 @@ function to_stage(st, stage) {
 
 /** Over n seeded offseasons: how often a recruiter signed through `until` leaves, and the
  *  Staff-step records (for the re-sign checks). The carousel's wants are `poached`. */
-function leave_rate(st, until, n = 200, poached = []) {
+function leave_rate(st, until, n = 200, poached = []): [number, any[]] {
   let gone = 0;
   const outs = [];
   const base = deepcopy(st["career"]["staff"]);

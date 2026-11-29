@@ -126,7 +126,7 @@ function play(st, slug, opp_week, margin) {
 }
 
 function test_at_game(base, used) {
-  for (const [margin, want] of [[7, "beat"], [28, "blow out"], [-3, "lose to"]]) {
+  for (const [margin, want] of [[7, "beat"], [28, "blow out"], [-3, "lose to"]] as [number, string][]) {
     const st = deepcopy(base);
     const w = home_week(st, ME);
     st["current_week"] = w - 1;
@@ -218,12 +218,12 @@ function test_family_move(st, used) {
   const rc = st["recruiting"];
   const p = rc["prospects"][pid];
   const home = p["hometown"]["state"];
-  const prox = {};
+  const prox: Record<string, any> = {};
   for (const s of ["michigan", "texas", "usc", "georgia"]) prox[s] = recruiting.pull(st, s, pid)["proximity"];
   const tw = setup(st, pid, "family_move");
   const m = rc["moved"][pid];
   assert(m["state"] !== home && tw["s"] === null);
-  const after = {};
+  const after: Record<string, any> = {};
   for (const s of Object.keys(prox)) after[s] = recruiting.pull(st, s, pid)["proximity"];
   assert(!same(after, prox), "his proximity moved with his family");
   const near = minBy(Object.keys(after), (s) => recruiting._miles([...m["home"]], [...recruiting._team_model(s)["location"]]));
@@ -341,7 +341,7 @@ function test_determinism_and_rate() {
   season.advance_to(st, season.SELECTION_WEEK);
   const rc = st["recruiting"];
   const starts = rc["log"].filter((e) => e["kind"] === "twist" && !get(e, "end"));      // a twist's start (not its game or a knock-back)
-  const kinds = {};
+  const kinds: Record<string, any> = {};
   for (const k of Object.keys(persona.TWISTS)) kinds[k] = starts.filter((e) => e["twist"] === k).length;
   assert(Object.keys(persona.TWISTS).every((k) => k === "hot_seat" || kinds[k]), show(kinds));          // a first season has no coach on the hot seat
   const top = new Set(Object.entries(rc["prospects"]).filter(([, p]) => p["rank"] <= 1000).map(([q]) => q));

@@ -20,7 +20,7 @@ test("the exported league reads back into exactly the league the game builds", (
   const doc = league_file.export_document();
   const attrs = game_scale.keys();
   const base = league.from_base(2027);
-  const rebuilt = {};
+  const rebuilt: Record<string, any> = {};
   for (const d of doc["teams"]) rebuilt[d["slug"]] = league_file.to_league_team(d, attrs);
   const part = (t) => json_dumps({ roster: t["roster"], coaches: t["coaches"], formation: t["formation"] }, { sort_keys: true });
   for (const [slug, entry] of Object.entries(base["teams"])) assert(part(rebuilt[slug]) === part(entry), slug);
@@ -46,7 +46,7 @@ test("the export's shape: conferences with their games, teams with coaches and f
   const doc = league_file.export_document();
   assert(doc["name"] === "Built-in League" && doc["year"] === 2026);
   equal(league_file.conference_id("American Athletic Conference"), "american-athletic-conference");
-  const ids = {};
+  const ids: Record<string, any> = {};
   for (const c of doc["conferences"]) ids[c["id"]] = c;
   assert(ids["sec"]["games"] === 9 && ids["fbs-independent"]["games"] === 0);
   assert(doc["teams"].every((t) => t["conference"] in ids));
@@ -78,7 +78,7 @@ function base_file(over = {}) {
 }
 
 /** The problems of the valid file with Alder Tech changed (`roster` replaces its roster, `pos` its first player's position). */
-function errs(team_over = {}) {
+function errs(team_over: Record<string, any> = {}) {
   const doc = base_file();
   const { roster, pos, ...rest } = team_over;
   if (roster !== undefined) doc["teams"][0]["roster"] = roster;
@@ -340,7 +340,7 @@ function set_at(d, path, value) {
 
 // [path into the exported Rice, a wrong value, the start of the sentence that must come back]; "P1" is its first
 // player (the top of a target share's range is read from the rosters, so that sentence is held only to its start)
-const FIELD_CASES = [
+const FIELD_CASES: [string, any, string][] = [
   ["home_field", "70", "Rice: home field must be a number from 0 to 100."],
   ["home_field", 150, "Rice: home field must be a number from 0 to 100."],
   ["stadium", "Rice Stadium", "Rice: the stadium must list its name, capacity and surface."],

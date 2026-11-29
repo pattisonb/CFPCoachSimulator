@@ -58,6 +58,7 @@ export function _write(file, data) {
 
 /** Draws a lookalike for a real person's name: same initials, seeded by the real name, never a real name. */
 export class Names {
+  [key: string]: any;   // (fields set in the constructor, as the port sets them)
   constructor(root, real, blocked) {
     const pools = _read(path.join(root, "data", "recruiting_model.json"))["players"]["names"];
     this.pool = { first: dict(), last: dict() };
@@ -126,6 +127,9 @@ const _QUOTED = /(["'`])((?:(?!\1)[^\\\n]){1,80})\1/gu;
 
 /** Every swap a build makes, read from the staged project before anything is changed. */
 export class Maps {
+  [key: string]: any;   // (fields set in the constructor, as the port sets them)
+  declare static _STATE_VALUE: any;   // (both set below the class)
+  declare static _QUOTED: any;
   constructor(root) {
     this.root = root;
     // every team as it is known (data/base_meta.json: its identity) with its people from the roster file (its
@@ -159,7 +163,7 @@ export class Maps {
 
     // people
     const players = dict();         // real slug -> real name
-    let coaches = new Set();
+    let coaches = new Set<any>();
     for (const t of real_teams) {
       for (const p of get(t, "roster", [])) players[p["slug"]] = p["name"];
       for (const c of Object.values(get(t, "coaches") || {})) {

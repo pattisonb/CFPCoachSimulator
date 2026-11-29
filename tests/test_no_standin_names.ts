@@ -34,7 +34,7 @@ test("no tracked file of the repository holds one of the stand-ins' old names", 
   const listed = spawnSync("git", ["ls-files", "-z"], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
   equal(listed.status, 0, "git ls-files failed");
   const names = listed.stdout.toString("utf8").split("\0").filter((f) => f);
-  const hits = {};
+  const hits: Record<string, any> = {};
   let read = 0;
   for (const f of names) {
     let text;
@@ -119,7 +119,7 @@ test("no stand-in's name, mascot or abbreviation is a real team's, and a league 
 /** Today's save text as it read before a rename: each stand-in's slug and name back to its first slug and short name
  * (`era` "first"), or its name and stadium back to its region label, "FCS Plains" and "FCS Plains Stadium" (`era` "region"). */
 function old_style(text, era) {
-  const back = {};
+  const back: Record<string, any> = {};
   for (const [region, [slug, names]] of Object.entries(fcs_names._OLD)) {
     const b = fcs_names.TEAMS[region];
     if (era === "first") back[fcs_names.new_slug(region)] = fcs_names._r(slug);

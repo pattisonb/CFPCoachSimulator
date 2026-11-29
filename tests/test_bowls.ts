@@ -30,7 +30,7 @@ test("bowl season", () => {
       console.log(`  wk${g["week"]} ${g["title"]} @ ${g["site"] ?? null}: ${g["away_display"]} ${g["away_score"]} - ${g["home_display"]} ${g["home_score"]}`);
     }
   }
-  const weeks = {};
+  const weeks: Record<string, any> = {};
   for (const b of bowls) weeks[b["week"]] = (weeks[b["week"]] || 0) + 1;
   console.log("bowl weeks:", JSON.stringify(weeks));
 

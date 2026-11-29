@@ -44,7 +44,7 @@ function nearest(role, height_in, weight, lo, hi) {
 const attrs_of = (p) => Object.fromEntries(gs.keys().map((k, i) => [k, p["skills"][i]]));
 /** His projected overall at every position but kicker and punter. */
 function table(p) {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const pos of Object.keys(league.GROUP_OF)) if (pos !== "K" && pos !== "P") out[pos] = pf.project(attrs_of(p), p["height_in"], p["weight"], p["role"], pos);
   return out;
 }

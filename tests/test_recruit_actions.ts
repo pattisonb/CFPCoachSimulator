@@ -31,10 +31,10 @@ function refused(fn, code, words = "") {
 const st = season.new_season(ME, "full", 4, undefined, undefined, true);
 const rc = st["recruiting"];
 const P = rc["prospects"];
-const act = (pid, action, o = {}) => recruiting.act(st, ME, pid, action, o.pitch ?? null, o.nil ?? 0, o.scene ?? null, o.answer ?? null, o.topics ?? null, o.week ?? null);
+const act = (pid, action, o: Record<string, any> = {}) => recruiting.act(st, ME, pid, action, o.pitch ?? null, o.nil ?? 0, o.scene ?? null, o.answer ?? null, o.topics ?? null, o.week ?? null);
 const used = new Set();
 /** An uncommitted prospect nobody at your school has touched, whom a contact will not pester; each is handed out once. */
-function fresh(want = () => true) {
+function fresh(want: (...args: any[]) => any = () => true) {
   const pid = recruiting.prospect_list(st).find((q) => !used.has(q) && !get(get(rc["contacts"], q, {}), ME) && !rc["status"][q]["committed"]
     && !rc["offers"][ME]?.includes(q) && !recruiting.would_pester(st, ME, q) && recruiting.blocked(st, ME, q) === null && want(P[q], q));
   assert(pid !== undefined, "no prospect fits");

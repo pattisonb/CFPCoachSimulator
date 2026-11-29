@@ -41,15 +41,15 @@ test("schedule gen", () => {
   const power = new Set(R["power"]);
   const is_power = (o) => power.has(get(conf_of, o)) || R["power_independents"].includes(o);
   let hist = sg.seed_history(teams);
-  const met_site = {};            // pair -> (year, home) of the last meeting, to check sites alternate
-  const met_year = {};
-  const home_count = {};
+  const met_site: Record<string, any> = {};            // pair -> (year, home) of the last meeting, to check sites alternate
+  const met_year: Record<string, any> = {};
+  const home_count: Record<string, any> = {};
   const rng = new Random(7);
   for (let year = 2027; year < 2033; year++) {
     let games;
     [games, hist] = sg.generate(year, teams, hist, rng);
     const all = Object.values(games);
-    const by_team = {};
+    const by_team: Record<string, any> = {};
     for (const g of all) for (const s of [g["home"], g["away"]]) (by_team[s] ??= []).push(g);
     // twelve games, one a week, every FBS team
     for (const s of fbs) {

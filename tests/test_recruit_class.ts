@@ -42,7 +42,7 @@ test("the same year and seed give the same class, another seed a different one",
 });
 
 test("a class holds the real star counts and ranks every prospect once, best first", () => {
-  const counts = {};
+  const counts: Record<string, any> = {};
   for (const p of cls) counts[String(p["stars"])] = (counts[String(p["stars"])] || 0) + 1;
   equal(counts, { ...recruits.model()["generation"]["prospects_per_class"] });
   equal(cls.map((p) => p["rank"]), cls.map((_, i) => i + 1));
@@ -71,7 +71,7 @@ test("athleticism is mostly set by high school: speed has little room to grow, a
 });
 
 test("more stars start higher", () => {
-  const by = {};
+  const by: Record<string, any> = {};
   for (const s of [5, 4, 3, 2]) by[s] = mean(cls.filter((p) => p["stars"] === s).map((p) => p["overall"]));
   assert(by[5] > by[4] && by[4] > by[3] && by[3] > by[2], J(by));
 });

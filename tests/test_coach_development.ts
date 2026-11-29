@@ -67,7 +67,7 @@ test("coach development", () => {
     }
   }
   pool.sort((a, b) => a - b);
-  const cells = {};
+  const cells: Record<string, any> = {};
   for (const [lo, hi] of [[30, 39], [40, 54], [55, 62], [63, 70]]) {
     const coaches = [];
     for (let i = 0; i < 400; i++) {
@@ -99,7 +99,7 @@ test("coach development", () => {
   assert(between(-1.2, old, -0.6) && cell(63, top) <= 0.0, () => `${old} ${shown()}`);
   // the climb cap: a young coach with room and a top-third year every year never passes where he started + COACH_CLIMB
   let r = fill(60);
-  let c = {};
+  let c: Record<string, any> = {};
   const pot = offseason._pot(c, r, new Random(1), 30);
   assert(Object.values(pot).every((p) => between(60, p, 60 + offseason.COACH_CLIMB)), () => JSON.stringify(pot));
   for (let i = 0; i < 30; i++) {

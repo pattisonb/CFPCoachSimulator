@@ -25,7 +25,7 @@ function force(st, pid, personality, decider = "self", topic = null) {
 }
 
 /** A visible prospect your school has not touched, passing `ok`. */
-function cold(st, used, ok = () => true) {
+function cold(st, used, ok: (...args: any[]) => any = () => true) {
   const rc = st["recruiting"], me = st["team"];
   const seen = recruiting.visible(st);
   const by_rank = Object.keys(rc["prospects"]).sort((a, b) => rc["prospects"][a]["rank"] - rc["prospects"][b]["rank"]);

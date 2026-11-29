@@ -17,7 +17,7 @@ const st = season.new_season("georgia", "full", 2, undefined, undefined, true);
 test("a season to the selection week: every school's commitments follow each recruit's style", () => {
   season.advance_to(st, season.SELECTION_WEEK);
   const rc = st["recruiting"];
-  const first = {};
+  const first: Record<string, any> = {};
   for (const e of rc["log"]) if (["commit", "flip"].includes(e["kind"]) && !(e["pid"] in first) && e["school"] !== "FCS") first[e["pid"]] = e;
   const by = Object.fromEntries(Object.keys(persona.STYLES).map((k) => [k, Object.keys(first).filter((q) => persona.style(st, q) === k)]));
   const pairs = new Set(Object.keys(rc["prospects"]).filter((q) => persona.mate(st, q)));     // a Package Deal's mate commits with him, whatever his style
@@ -40,7 +40,7 @@ test("by the end of the season everyone has signed, nobody past their open spots
   const rc = st["recruiting"];
   const signed = Object.values(rc["status"]).map((s) => s["signed"]);
   assert(signed.every((s) => s), "a prospect never signed");
-  const per = {};
+  const per: Record<string, any> = {};
   for (const s of signed) if (s !== "FCS") per[s] = (per[s] || 0) + 1;
   for (const [t, n] of Object.entries(per)) assert(n <= recruiting.open_spots(st, t), `${t} signed ${n}, past its ${recruiting.open_spots(st, t)} open spots`);
   const fcs = signed.filter((s) => s === "FCS").length / signed.length;

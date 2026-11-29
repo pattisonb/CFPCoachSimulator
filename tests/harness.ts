@@ -50,8 +50,8 @@ export async function run() {
   process.exit(failed ? 1 : 0);
 }
 
-export function assert(cond, message = "assertion failed") { if (!cond) throw new Error(typeof message === "function" ? message() : message); }
-export const equal = (a, b, message) => assertStrict.deepStrictEqual(a, b, message);
+export function assert(cond: any, message: any = "assertion failed") { if (!cond) throw new Error(typeof message === "function" ? message() : message); }
+export const equal = (a, b, message?) => assertStrict.deepStrictEqual(a, b, message);
 /** `fn` must throw; returns the error (check its class, code or message). */
 export function raises(fn, klass = null) {
   try { fn(); } catch (e) { if (klass && !(e instanceof klass)) throw e; return e; }

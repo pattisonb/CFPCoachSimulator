@@ -65,7 +65,7 @@ function roll(st) {
 }
 
 function role_orders(team) {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const p of [...team["offense"], ...team["defense"]]) {
     if (truthy(get(p, "role"))) (out[p["role"]] ??= []).push(p);
   }

@@ -53,7 +53,7 @@ test("the rule: 95 or better, a draft-eligible underclassman, and a season of at
 
 test("over thirty drafts every elite underclassman who played declares and is picked, the best in the top three", () => {
   assert(stars.length >= 2 && stars.includes(STAR), show(stars));
-  const played = {};
+  const played: Record<string, any> = {};
   for (const [slug, t] of Object.entries(base["teams"])) played[slug] = Object.fromEntries(t["roster"].map((p) => [p["id"], 12]));
   for (let seed = 0; seed < 30; seed++) {
     const [declared, drafted] = offseason.draft_board(base, new Random(`elite-${seed}`), played);

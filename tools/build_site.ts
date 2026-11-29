@@ -208,11 +208,11 @@ export async function write_names(tmp, out, env) {
     const entry = APP_SCRIPT.exec(page), real_entry = APP_SCRIPT.exec(fs.readFileSync(path.join(ui, "dist", "index.html"), "utf8"));
     if (!entry || !real_entry) throw new Error("index.html does not load the app the way this expects");
     const pairs = skin.pairs_of(new Maps(ROOT));
-    const report = {};
+    const report: Record<string, any> = {};
     const lists = [
       [GAME_NAMES, path.join(out, GAME_SCRIPT), path.join(root, GAME_SCRIPT)],
       [APP_NAMES, path.join(out, entry[1]), path.join(ui, "dist", real_entry[1])],
-    ].map(([name, made, real]) => {
+    ].map(([name, made, real]): [string, any] => {
       const a = fs.readFileSync(made, "utf8"), b = fs.readFileSync(real, "utf8");
       const { names, problems } = skin.names_map(ui, a, b, pairs);
       const proof = skin.check_map(ui, a, b, names, pairs);

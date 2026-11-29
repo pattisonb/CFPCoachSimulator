@@ -51,7 +51,7 @@ const SECTIONS = [...fs.readFileSync(path.join(ROOT, "ui", "src", "sections.ts")
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const say = (...a) => console.log(...a);
 
-function serve(dir, port) {
+function serve(dir, port): Promise<http.Server> {
   const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".ico": "image/x-icon" };
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
@@ -70,8 +70,8 @@ function serve(dir, port) {
 // in the page: the game's worker is kept, so a call can go straight to it, and its calls in flight are counted
 function instrument() {
   const W = window.Worker;
-  const S = (window.__skin = { worker: null, ready: false, failed: null, stages: [], next: 1e6, waiters: new Map(), open: new Set() });
-  window.Worker = function (url, opts) {
+  const S: Record<string, any> = (window.__skin = { worker: null, ready: false, failed: null, stages: [], next: 1e6, waiters: new Map(), open: new Set() });
+  (window as any).Worker = function (url, opts) {
     const w = new W(url, opts);
     S.worker = w;
     w.addEventListener("message", (e) => {
@@ -122,7 +122,7 @@ function dig(node, keys, ok, out = []) {
 
 /** The pages of the career as the player sees them: every section and every tab on it, as text. */
 async function pages(page, base, id, tag) {
-  const seen = {};
+  const seen: Record<string, any> = {};
   await page.goto(`${base}dynasty/${id}/office`);
   await ready(page);
   await page.waitForSelector(".game-nav", { timeout: 120000 });
@@ -134,7 +134,7 @@ async function pages(page, base, id, tag) {
     await page.waitForSelector(".game-nav", { timeout: 120000 }).catch(() => {});
     await settle(page);
     seen[`${tag} / ${key}`] = await read();
-    const tabs = await page.evaluate(() => [...document.querySelectorAll('[role="tab"]')].filter((e) => e.offsetParent !== null && !e.disabled).length);
+    const tabs = await page.evaluate(() => [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')].filter((e) => e.offsetParent !== null && !e.disabled).length);
     for (let i = 0; i < Math.min(tabs, 14); i++) {
       const tab = page.locator('[role="tab"]:visible').nth(i);
       const name = ((await tab.textContent().catch(() => "")) || "").trim().replace(/\s+/g, " ").replace(/\d+$/, "");
@@ -150,12 +150,12 @@ async function pages(page, base, id, tag) {
 async function career(page, base) {
   const answers = [], seen = {};
   let id = "";
-  const call = (method, p, body) => page.evaluate(([m, q, b]) => window.__call(m, q, b), [method, p, body]);
+  const call = (method, p, body?) => page.evaluate(([m, q, b]) => window.__call(m, q, b), [method, p, body]);
   // what is not the seed's: the career's id (and the Office's forecast of your next game, which is seeded by that id:
   // season._preview_prediction), each played game's own id and how long it took to play, and the clock
   const plain = (text) => text.replaceAll(id || "\u0000", "ID").replace(/"id":"[0-9a-f]{12}","played_at"/g, '"id":"GAME","played_at"')
     .replace(/"duration_ms":\d+/g, '"duration_ms":0').replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?/g, "WHEN");
-  const ask = async (what, method, p, body) => {
+  const ask = async (what, method, p, body?) => {
     const r = await call(method, p, body);
     let text = r.ok ? r.json ?? "(bytes)" : `ERROR ${r.status}: ${r.message}`;
     if (r.ok && p.endsWith("/preview")) text = text.replace(/"prediction":\{.*?\},"injuries"/s, '"prediction":"SEEDED BY THE ID","injuries"');
@@ -232,7 +232,7 @@ async function career(page, base) {
 /** Every lookalike name the swap makes, longest first. */
 function lookalikes() {
   const m = new Maps(ROOT);
-  const names = new Set();
+  const names = new Set<any>();
   for (const v of Object.values(m.team)) for (const k of ["short", "school", "mascot", "stadium", "abbr"]) names.add(v[k]);
   for (const t of [m.person, m.phrases, m.fcs_places, m.fcs_state_places, tables.CONFERENCES_EXACT]) for (const v of Object.values(t)) names.add(v);
   for (const v of Object.values(m.fcs)) { names.add(v.name); names.add(v.location); }
@@ -300,7 +300,7 @@ async function hostile() {
     await page.addInitScript(instrument);
     await page.addInitScript(() => {
       const W = window.Worker;      // (over instrument's: a worker that says "pwned" ran the skin's code)
-      window.Worker = function (url, opts) { const w = new W(url, opts); w.addEventListener("message", (e) => { if (e.data && e.data.kind === "pwned") window.__pwned = 2; }); return w; };
+      (window as any).Worker = function (url, opts) { const w = new W(url, opts); w.addEventListener("message", (e) => { if (e.data && e.data.kind === "pwned") window.__pwned = 2; }); return w; };
       // kept across the page's own restarts
       Object.defineProperty(window, "__pwned", { set(v) { sessionStorage.setItem("pwned", String(v)); }, get() { return sessionStorage.getItem("pwned"); } });
     });
@@ -317,7 +317,7 @@ async function hostile() {
     // (the game may refuse to start on such names, and take the skin off: then the page has started again)
     await ready(page);
     const got = await page.evaluate(async () => ({ pwned: window.__pwned ?? null, failed: window.__skin.failed, skin: window.__skin.skin, app: window.__skinApp ?? null,
-      flag: window.Skin.flag(), said: (document.querySelector(".home__error") || {}).innerText || null,
+      flag: window.Skin.flag(), said: (document.querySelector(".home__error") || ({} as any)).innerText || null,
       teams: window.__skin.ready ? (await window.__call("GET", "/api/teams")).ok : null }));
     say(`  ${JSON.stringify(got)}`);
     say(`  page errors: ${errors.length ? errors.join(" | ") : "none"}`);
@@ -337,7 +337,7 @@ async function main() {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const servers = await Promise.all(Object.entries(SITES).map(([k, dir]) => serve(dir, PORTS[k])));
   const browser = await chromium.launch();
-  const result = { problems: [], refused: {}, sites: {} };
+  const result: Record<string, any> = { problems: [], refused: {}, sites: {} };
   const problem = (text) => { result.problems.push(text); say(`  DIFFERENT: ${text}`); };
   const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name) }); };
   try {
@@ -357,7 +357,7 @@ async function main() {
     await g.page.waitForSelector(".chooser__tile", { timeout: 60000 });
     await settle(g.page);
     await g.page.getByRole("button", { name: "Load a Skin" }).waitFor({ timeout: 20000 });
-    const stock = await g.page.evaluate(() => document.querySelector(".window").innerText);
+    const stock = await g.page.evaluate(() => document.querySelector<HTMLElement>(".window").innerText);
     await shot(g.page, "1-load-a-skin.png");
     const good = fs.readFileSync(SKIN);
     const json = good[0] === 0x1f ? (await import("node:zlib")).gunzipSync(good).toString("utf8") : good.toString("utf8");
@@ -413,7 +413,7 @@ async function main() {
     const r = await open("real");
 
     // ---- the same career on each ----
-    for (const [kind, site] of [["generic", g], ["real", r]]) {
+    for (const [kind, site] of [["generic", g], ["real", r]] as [string, any][]) {
       say(`the career on the ${kind === "generic" ? "generic site with the skin" : "site built with the source names"}`);
       const t = Date.now();
       result.sites[kind] = await career(site.page, site.base);
@@ -453,7 +453,7 @@ async function main() {
     // the team picker, read on each
     await g.page.goto(g.base); await ready(g.page); await g.page.waitForSelector(".chooser__tile"); await settle(g.page);
     await r.page.goto(r.base); await ready(r.page); await r.page.waitForSelector(".chooser__tile"); await settle(r.page);
-    const picker = [await g.page.evaluate(() => document.querySelector(".window").innerText), await r.page.evaluate(() => document.querySelector(".window").innerText)];
+    const picker = [await g.page.evaluate(() => document.querySelector<HTMLElement>(".window").innerText), await r.page.evaluate(() => document.querySelector<HTMLElement>(".window").innerText)];
     if (picker[0] !== picker[1]) problem("the team picker reads differently");
     if (picker[0] === stock) problem("the team picker did not change with the skin");
     const left = count_all(picker[0], words), base_left = count_all(picker[1], words);
@@ -465,7 +465,7 @@ async function main() {
     await ready(g.page);
     await g.page.waitForSelector(".chooser__tile");
     await settle(g.page);
-    const after = await g.page.evaluate(async () => ({ flag: window.Skin.flag(), skin: window.__skin.skin, seasons: JSON.parse((await window.__call("GET", "/api/seasons")).json).seasons.length, text: document.querySelector(".window").innerText }));
+    const after = await g.page.evaluate(async () => ({ flag: window.Skin.flag(), skin: window.__skin.skin, seasons: JSON.parse((await window.__call("GET", "/api/seasons")).json).seasons.length, text: document.querySelector<HTMLElement>(".window").innerText }));
     result.removed = { careers_listed: after.seasons, stock_names_back: after.text === stock };
     if (after.flag || after.skin || after.seasons !== 0 || after.text !== stock) problem(`after Remove Skin the site is not as it was: ${JSON.stringify({ ...after, text: undefined })}`);
     await Promise.all([g.page.waitForEvent("load", { timeout: 300000 }), g.page.locator(".skin-control__file").setInputFiles(SKIN)]);

@@ -75,7 +75,7 @@ test("after two offseasons the roster still reads several words, and the league'
   }
   check_reads(st, "2028");
   const players = Object.values(st["league"]["teams"]).flatMap((t) => t["roster"]);
-  const count = (list) => { const c = {}; for (const p of list) c[get(p, "c")] = (c[get(p, "c")] || 0) + 1; return c; };
+  const count = (list) => { const c: Record<string, any> = {}; for (const p of list) c[get(p, "c")] = (c[get(p, "c")] || 0) + 1; return c; };
   const c = count(players);
   assert(Object.keys(c).every((k) => LEVELS.includes(k)), J(c));
   for (const [name, , share] of recruits.COACHABILITY) {

@@ -110,7 +110,7 @@ function promise_two(st) {
   if (get(st, "_test_two")) return st["_test_two"];
   const t = season._preview_team(st, me);
   const rows = [...t["offense"], ...t["defense"]];
-  const roster = {};
+  const roster: Record<string, any> = {};
   for (const c of st["league"]["teams"][me]["roster"]) roster[c["id"]] = c;
   const starters = rows.filter((p) => get(p, "in_game"));
   // the starting QB; while he is hurt, a starter already promised (the same one test to test), else any starter
@@ -211,7 +211,7 @@ function test_promise_again_and_nil() {
   assert(offseason.stay_chance(e) === pr.PROMISE_AGAIN_STAY);
   assert(offseason.stay_chance({ ...e, offers: { nil: 0, promise: false } }) === 0.02);
   assert(offseason.stay_chance({ ...e, no_third: true }) === 0.02, "a third promise is worth nothing");
-  for (const [kind, mult] of [["business", 0.8], ["cocky", 1.3], ["shy", 1.0]]) {
+  for (const [kind, mult] of [["business", 0.8], ["cocky", 1.3], ["shy", 1.0]] as [string, number][]) {
     assert(pr.nil_mult(kind) === pr.PROMISE_NIL_MULT * mult);
   }
 }
@@ -229,7 +229,7 @@ function test_now_reads_so_far(st) {
   }
   const chips = pr.chips_now(st);
   assert(get(chips, qb) === "On Track" && ["Slipping", "Broken"].includes(get(chips, bench)), show(chips));
-  const cards = {};
+  const cards: Record<string, any> = {};
   for (const c of season.depth_roster_view(st, st["team"])["players"]) cards[c["slug"]] = c;
   assert(cards[bench]["promise"] === chips[bench] && cards[qb]["promise"] === "On Track");
   assert(season.player_profile(st, st["team"], undefined, undefined, bench)["promise"] === chips[bench]);

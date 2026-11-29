@@ -26,7 +26,7 @@
   var WORD_MAX = 120;
 
   /** FNV-1a over a text's UTF-16 units, as an unsigned 32-bit number. */
-  function hash(text, seed) {
+  function hash(text, seed?) {
     var h = seed === undefined ? 0x811c9dc5 : seed;
     for (var i = 0; i < text.length; i++) {
       h ^= text.charCodeAt(i);
@@ -136,7 +136,7 @@
   }
 
   function open() {
-    return new Promise(function (resolve, reject) {
+    return new Promise<any>(function (resolve, reject) {
       var req = root.indexedDB.open(DB, 1);
       req.onupgradeneeded = function () { req.result.createObjectStore(STORE); };
       req.onsuccess = function () { resolve(req.result); };
@@ -148,7 +148,7 @@
   /** The kept parts named, as {part: value} (a part that is not kept is undefined). */
   function read(parts) {
     return open().then(function (db) {
-      return new Promise(function (resolve, reject) {
+      return new Promise<any>(function (resolve, reject) {
         var tx = db.transaction(STORE, "readonly"), from = tx.objectStore(STORE), out = {};
         parts.forEach(function (p) { from.get(p).onsuccess = function (e) { out[p] = e.target.result; }; });
         tx.oncomplete = function () { db.close(); resolve(out); };
@@ -162,7 +162,7 @@
     return open().then(function (db) {
       var names = Object.keys(parts);
       var one = function (p) {
-        return new Promise(function (resolve, reject) {
+        return new Promise<void>(function (resolve, reject) {
           var tx = db.transaction(STORE, "readwrite"), to = tx.objectStore(STORE);
           if (parts[p] === undefined) to.delete(p); else to.put(parts[p], p);
           tx.oncomplete = function () { resolve(); };

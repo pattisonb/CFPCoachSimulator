@@ -98,7 +98,7 @@ test("Academics no longer moves with who transfers: that is Culture's", () => {
 
 test("Culture falls with players transferring out and promises broken, rises with players kept home, inside its band", () => {
   const start_ = P.people_base({}, SLUG)["culture"];
-  const people = (more) => ({ base: P.people_base({}, SLUG), gain: 0, kept: 0, broken: 0, ...more });
+  const people = (more?) => ({ base: P.people_base({}, SLUG), gain: 0, kept: 0, broken: 0, ...more });
   let p = prog();
   P._move_grades(p, SLUG, 2027, null, 2020, P.CHURN_MEAN + 4, people());
   const lost = live(p)["culture"];

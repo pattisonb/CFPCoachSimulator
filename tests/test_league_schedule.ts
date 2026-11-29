@@ -49,7 +49,7 @@ const built_teams = (lgd) => league.build(lgd)["teams"];
  * each added or changed team with what the generator reads. */
 function quick_teams(merged) {
   const base = season.load_teams();
-  const teams = {};
+  const teams: Record<string, any> = {};
   for (const [s, t] of Object.entries(base)) if (!merged["removed"].includes(s)) teams[s] = t;
   for (const [s, t] of Object.entries(merged["teams"])) {
     if (merged["added"].includes(s) || merged["changed"].includes(s)) {
@@ -70,8 +70,8 @@ function no_null(g) {
 }
 
 /** How many games each FBS team plays (`only`: a filter on the games). */
-function counts(games, teams, only = () => true) {
-  const out = {};
+function counts(games, teams, only: (...args: any[]) => any = () => true) {
+  const out: Record<string, any> = {};
   for (const g of Object.values(games)) if (only(g)) for (const s of [g["home"], g["away"]]) if (!teams[s]["fictional"]) out[s] = (out[s] || 0) + 1;
   return out;
 }
@@ -104,7 +104,7 @@ function check_season(games, teams, rules) {
 const generate = (year, teams, rules, seed = 1) =>
   schedule_gen.generate(year, teams, schedule_gen.empty_history(), new Random(`league-schedule-${seed}`), rules);
 const conference_counts = (games) => {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const g of Object.values(games)) if (g["conference_game"]) for (const s of [g["home"], g["away"]]) out[s] = (out[s] || 0) + 1;
   return out;
 };

@@ -16,7 +16,7 @@ const rc = st["recruiting"];
 const taken = new Set();
 
 /** Each test starts in Week 1 with an empty task list and energy to spend, on recruits no earlier test touched. */
-function fresh(n = 1, want = () => true) {
+function fresh(n = 1, want: (...args: any[]) => any = () => true) {
   st["current_week"] = 1;
   rc["hours"][ME] = 1000;
   rc["scout_points"] = { [ME]: 100 };

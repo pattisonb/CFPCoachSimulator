@@ -89,7 +89,7 @@ test("after the next Advance every kind of offseason action left over from the o
   refused("redshirt", { pid: p0["id"], on: !p0["redshirt"], stage: "departures" }, "Departures");
   refused("position", { pid: p0["id"], pos: "QB", stage: "departures" }, "Departures");
   for (const [what, body] of [["portal", { pid: "x", on: true }], ["review", { action: "accept" }], ["job", { team: null }],
-    ["hire", { staff_id: "x", index: 0 }], ["open_role", { staff_id: "x" }]]) {
+    ["hire", { staff_id: "x", index: 0 }], ["open_role", { staff_id: "x" }]] as [string, Record<string, any>][]) {
     refused(what, { ...body, stage: "departures" }, "Departures");
   }
   equal(api.loaded_state()["offseason"]["stage"], "portal_w1");

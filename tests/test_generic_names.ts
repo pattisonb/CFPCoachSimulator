@@ -29,7 +29,7 @@ const teams = api.call("GET", "/api/teams");
 console.log(JSON.stringify({ season: s, week: api.call("GET", \`/api/season/\${s.id}/week/1\`), teams }));
 `;
 
-function assert(ok, message) {
+function assert(ok, message?) {
   if (!ok) throw new Error(typeof message === "function" ? message() : String(message ?? "assertion failed"));
 }
 

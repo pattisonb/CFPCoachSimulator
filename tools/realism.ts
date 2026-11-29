@@ -30,7 +30,7 @@ export const TEAM_RANKS = ["best", "10th", "25%", "median", "75%", "worst"];
 
 const stat = (s, k) => s[k] ?? 0;
 // name, label, sim value from a player's season stats, the real table and column
-export const CATS = [["pass_yards", "Passing yards", (s) => stat(s, "pass_yards"), "Yards"],
+export const CATS: [string, string, (s: any) => any, string | string[]][] = [["pass_yards", "Passing yards", (s) => stat(s, "pass_yards"), "Yards"],
   ["pass_att", "Pass attempts", (s) => stat(s, "pass_attempts"), ["pass_yards", "Att"]],
   ["rush_yards", "Rushing yards", (s) => stat(s, "rush_yards"), "Yards"],
   ["rush_att", "Carries", (s) => stat(s, "carries"), ["rush_yards", "Att"]],
@@ -73,7 +73,7 @@ export function real_teams(hist, year) {
 }
 
 export function sim_players(season_stats, teams) {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const [name, , fn] of CATS) {
     const vals = [];
     for (const [slug, t] of Object.entries(season_stats)) {
@@ -141,7 +141,7 @@ export function report(ends, snaps, teams, data = null) {
   const sp = ends.map((e) => sim_players(e, teams));
   const stm = ends.map((e) => sim_teams(e, teams));
   const lines = [`END OF SEASON: ${ends.length} simulated season(s) vs real ${YEARS.join(", ")} (sim / real average, gap)`];
-  const area_err = {};
+  const area_err: Record<string, any> = {};
   for (const cat of CATS) {
     const [name, label] = cat;
     const reals = Object.fromEntries(YEARS.map((y) => [y, real_values(hist, y, cat)]));
@@ -168,7 +168,7 @@ export function report(ends, snaps, teams, data = null) {
     lines.push(`    ${name} >= ${mark}: ${f(sim)} / ${reals.join(", ")}`);
     data["marks"].push({ stat: name, mark, sim, real: reals });
   }
-  const shares = {};
+  const shares: Record<string, any> = {};
   for (const e of ends) {
     for (const [slug, t] of Object.entries(e)) {
       if (teams[slug]["fictional"]) continue;
@@ -261,7 +261,7 @@ if (is_main(import.meta.url)) {
   use(await boot());
   const teams = game.season.load_teams();
   const [ends, snaps] = simulate(Array.from({ length: a["seeds"] }, (_, i) => 101 + 101 * i), a["no-2026"] ? null : 8);
-  const data = {};
+  const data: Record<string, any> = {};
   console.log(report(ends, snaps, teams, data));
   if (a["json"]) fs.writeFileSync(a["json"], json_dumps(data, { indent: 1 }));
   const out = check(data["area_off"] || {});

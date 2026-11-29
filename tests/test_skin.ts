@@ -28,7 +28,7 @@ const { Skin, make, unpack } = await import("../tools/skin.ts");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-function assert(ok, message) {
+function assert(ok, message?) {
   if (!ok) throw new Error(typeof message === "function" ? message() : String(message ?? "assertion failed"));
 }
 
@@ -45,7 +45,7 @@ function hostile() {
   const run = (words, spots) => {
     const names = { format: Skin.FORMAT, length: script.length, hash: Skin.hash(script), spots, imports: [] };
     const made = Skin.apply(script, names, Skin.lookup(words), null);
-    const box = { hit: 0 };
+    const box: Record<string, any> = { hit: 0 };
     vm.runInNewContext(made.text + ";out={a,b,c,d,e,f,hit};", box);       // it is still a program, and it runs
     return { ...made, out: box.out };
   };
@@ -62,7 +62,7 @@ function hostile() {
   const attacks = ["\";hit=1;//", "';hit=1;//", "`;hit=1;//", "${hit=1}", "x\\", "\\u0022;hit=1;//", "a\nhit=1", "a\u2028hit=1", "</script><script>hit=1", "x".repeat(121),
     "\"+(hit=1)+\"", "'+(hit=1)+'", "1:1,[hit=1]:1,x", "x];hit=1;[", "constructor"];
   for (const bad of attacks) {
-    for (const [text, kind, nth] of [["Big Eighteen", "s", 0], ["Rat\\'s Mouth Bowl", "s", 0], ["Stiff-Arm", "s", 0], ["Press", "k", 0], [".Press", "b", 0], ["Press", "b", 2]]) {
+    for (const [text, kind, nth] of [["Big Eighteen", "s", 0], ["Rat\\'s Mouth Bowl", "s", 0], ["Stiff-Arm", "s", 0], ["Press", "k", 0], [".Press", "b", 0], ["Press", "b", 2]] as [string, string, number][]) {
       const shown = text.replace(/^\./, "").replace(/\\(['"])/g, "$1");
       r = run({ [shown]: [bad] }, [spot(text, kind, bad, nth)]);
       assert(r.out.hit === 0, () => `a skin's name ran as code: ${JSON.stringify(bad)} in a ${kind} spot`);

@@ -13,7 +13,7 @@ const { season, offseason, recruiting, files } = game;
 const { league, prospects } = game.modules;
 
 const show = (v) => JSON.stringify(v);
-const count = (xs, key) => { const out = {}; for (const x of xs) { const k = key(x); out[k] = (out[k] || 0) + 1; } return out; };
+const count = (xs, key) => { const out: Record<string, any> = {}; for (const x of xs) { const k = key(x); out[k] = (out[k] || 0) + 1; } return out; };
 const ME = "ohio-state";
 
 /** Every game played (the better team usually wins), every school's class signed, the season over. */
@@ -38,7 +38,7 @@ function finished(st) {
 
 const st = season.new_season(ME, "full", 5, undefined, undefined, true);
 finished(st);
-const before = {};                                  // every player's class before the offseason
+const before: Record<string, any> = {};                                  // every player's class before the offseason
 for (const t of Object.values(season.load_teams())) for (const p of [...t["offense"], ...t["defense"]]) before[p["slug"]] = p["class"] ?? null;
 const off = offseason.start(st);
 const lg = st["league"];

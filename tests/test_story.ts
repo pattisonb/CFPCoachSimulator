@@ -40,7 +40,7 @@ test("story", () => {
   const blue = Object.keys(pros).filter((q) => real(q) >= 4);
   const blue_share = blue.filter((q) => q in drawn).length / blue.length;
   assert(0.42 <= blue_share && blue_share <= 0.60, () => String(blue_share));
-  const kinds = {};
+  const kinds: Record<string, any> = {};
   for (const s of Object.values(drawn)) kinds[s["story"]] = (kinds[s["story"]] || 0) + 1;
   const total = Object.values(kinds).reduce((a, b) => a + b, 0);
   for (const [k, want] of Object.entries(persona.STORIES)) {
@@ -101,7 +101,7 @@ test("story", () => {
   assert(!Object.keys(pros).some((q) => !(q in drawn) && "real" in pros[q]));
   const ranks = Object.values(pros).map((p) => p["rank"]).sort((a, b) => a - b);
   equal(ranks, Array.from({ length: n }, (_, i) => i + 1), "the ranking is one order 1..N");
-  const order = Object.keys(pros).map((q, i) => [q, i]).sort((a, b) => pros[a[0]]["rank"] - pros[b[0]]["rank"] || a[1] - b[1]).map(([q]) => q);
+  const order = Object.keys(pros).map((q, i): [string, number] => [q, i]).sort((a, b) => pros[a[0]]["rank"] - pros[b[0]]["rank"] || a[1] - b[1]).map(([q]) => q);
   assert(order.slice(1).every((b, i) => pros[order[i]]["composite"] >= pros[b]["composite"]), "ranked by the shown composite");
 
   // test_old_save_has_none: a class from before stories (no marker) has no story at all

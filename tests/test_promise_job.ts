@@ -51,7 +51,7 @@ function nobody_ahead(st, n = 1, group = null) {
 
 /** Two prospects at one position group, neither with anyone ahead of him (the first group that has two). */
 function two_at_one_group(st) {
-  const by = {};
+  const by: Record<string, any> = {};
   for (const q of ranked(st)) {
     if (recruiting.ahead_of(st, ME, q) === null) {
       const g = recruiting._group_of(st["recruiting"]["prospects"][q]);

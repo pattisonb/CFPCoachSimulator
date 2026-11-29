@@ -44,7 +44,7 @@ const SID = api.call("POST", "/api/season", { team: ME, seed: 7, career: true })
 const base = `/api/season/${SID}`;
 /** The depth chart's rows by role. */
 function chart_rows(team = ME) {
-  const out = {};
+  const out: Record<string, any> = {};
   for (const u of api.call("GET", `${base}/depth/${team}`)["units"]) for (const r of u["rows"]) out[r["role"]] = r["players"];
   return out;
 }
@@ -111,7 +111,7 @@ test("a reloaded save keeps the change, and moving him back clears it everywhere
   api.flush();
   const again = season.load_season(SID);
   equal(season.position_changes(again, ME)[wr["slug"]]["to"], "TE");
-  const rows2 = {};
+  const rows2: Record<string, any> = {};
   for (const u of season.depth_chart_view(again, ME)["units"]) for (const r of u["rows"]) rows2[r["role"]] = r["players"];
   assert(rows2["TE"].some((c) => c["slug"] === wr["slug"] && c["moved_from"] === "WR"));
   const r = move(wr["slug"], "WR");

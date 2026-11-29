@@ -77,7 +77,7 @@ function test_your_coordinators_can_leave() {
   const me = st["team"], year = st["offseason"]["year"];
   const res = carousel._results(st);
   Object.assign(res[me], { wins: 13, losses: 1 });
-  const verdicts = {};
+  const verdicts: Record<string, any> = {};
   for (const [slug, t] of Object.entries(lg["teams"])) verdicts[slug] = carousel.judge(t, slug, get(res, slug, { wins: 0, losses: 0 }), year, st);
   const oc = lg["teams"][me]["coaches"]["offensive_coordinator"];
   oc["ratings"] = Object.fromEntries(Object.keys(oc["ratings"]).map((k) => [k, 99]));
@@ -101,7 +101,7 @@ test("coach_market", () => {
   const lg = st["league"];
   // each coach's name -> the teams he is on
   const teams_of = () => {
-    const out = {};
+    const out: Record<string, any> = {};
     for (const [slug, t] of Object.entries(lg["teams"])) {
       for (const c of Object.values(t["coaches"])) if (truthy(c)) (out[c["name"]] ??= new Set()).add(slug);
     }
