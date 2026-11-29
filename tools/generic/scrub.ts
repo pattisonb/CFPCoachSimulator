@@ -3,7 +3,7 @@
 //     scrub.run(root)      // `root`: a copy made by tools/build_site.ts (never the repository itself)
 //
 // What changes (tables.ts holds the hand-written names):
-//   - schools: full name, mascot, stadium, colors where the shade or its name is a school's own; and the short name,
+//   - schools: full name, mascot, stadium, colors (each school's own: tables.TEAM_COLORS); and the short name,
 //     abbreviation and the slug the address bar shows, except that a school named for its state or city keeps that
 //     place name (tables.PLACES)
 //   - players and coaches: a drawn name with the same initials ("Julian Sayin" may become "Jalen Shaw"), the same
@@ -30,8 +30,8 @@ import { tables } from "./tables.ts";
 
 export const SUFFIXES = new Set(["Jr.", "Jr", "Sr.", "Sr", "II", "III", "IV", "V"]);
 export const DONE = "\x00";     // marks a string a field edit already wrote: the swap passes it through (and takes the mark off)
-export const GENERIC_STADIUMS = new Set(["Memorial Stadium", "Alumni Stadium", "University Stadium", "Tiger Stadium", "Rose Bowl",
-  "Veterans Memorial Stadium", "War Memorial Stadium", "Williams Stadium", "Delaware Stadium"]);
+export const GENERIC_STADIUMS = new Set(["Memorial Stadium", "University Stadium", "Rose Bowl",
+  "Veterans Memorial Stadium", "War Memorial Stadium", "Delaware Stadium"]);
 export const DROP_KEYS = new Set(["verification", "url", "sources", "article", "notes"]);     // fields that only cite the real world
 
 /** A table's entry (tables.ts holds plain objects): its value, or `fallback` when the key is not one of its own. */
@@ -401,16 +401,11 @@ Maps._QUOTED = _QUOTED;
 
 // ---- by field -------------------------------------------------------------------------------------------------
 
-/** A protected shade moved a hair: every channel COLOR_NUDGE toward the middle (black and white stay). */
-export function _nudge(hex_color, slug) {
-  const h = hex_color.replace(/^#+/, "");
-  if (len(h) !== 6 || ["000000", "ffffff"].includes(h.toLowerCase())) return hex_color;
-  const out = [];
-  for (const i of [0, 2, 4]) {
-    const v = parseInt(h.slice(i, i + 2), 16);
-    out.push(Math.max(0, Math.min(255, v + (v < 128 ? tables.COLOR_NUDGE : -tables.COLOR_NUDGE))));
-  }
-  return "#" + out.map((v) => v.toString(16).toUpperCase().padStart(2, "0")).join("");
+/** A school's colors on the published site (tables.TEAM_COLORS): [[slot, name, hex], ...], primary first. */
+export function team_colors(slug) {
+  const c = tables.TEAM_COLORS[slug];
+  if (!c) throw new Error(`${slug} has no colors of its own in tables.TEAM_COLORS`);
+  return ["primary", "secondary", "accent"].filter((k) => c[k]).map((k) => [k, c[k][0], c[k][1]]);
 }
 
 /** A coach's last job: kept when it names a school of this league, else said without the employer. */
@@ -455,10 +450,8 @@ export function _fields(root, m) {
     t["stadium"]["name"] = DONE + made.stadium;
     t["abbreviation"] = DONE + made.abbr;
     if (Object.hasOwn(tables.CITIES, slug)) t["city"] = DONE + tables.CITIES[slug];
-    for (const c of Object.values(t["colors"])) {
-      c["name"] = table(tables.COLOR_NAMES, c["name"], c["name"]);
-      if (tables.NUDGE_COLORS.has(slug)) c["hex"] = _nudge(c["hex"], slug);
-    }
+    // its own colors, never the real school's (tables.TEAM_COLORS)
+    t["colors"] = dict(team_colors(slug).map(([k, name, hex]) => [k, { name: DONE + name, hex }]));
     // the team's preset faces follow it to its lookalike name (the keys inside, player ids and coach names, are
     // swapped with every other JSON file in run())
     const faces = path.join(root, "cfb_sim_data", "faces", `${slug}.json`);
@@ -483,11 +476,7 @@ export function _fields(root, m) {
       t["abbreviation"] = DONE + made.abbr;
       if (is_dict(get(t, "stadium"))) t["stadium"]["name"] = DONE + made.stadium;
       if (Object.hasOwn(tables.CITIES, slug)) t["city"] = DONE + tables.CITIES[slug];
-      if (tables.NUDGE_COLORS.has(slug) && is_dict(get(t, "colors"))) {
-        for (const [k, hex] of Object.entries(t["colors"])) {
-          if (typeof hex === "string" && hex.startsWith("#")) t["colors"][k] = _nudge(hex, slug);
-        }
-      }
+      if (is_dict(get(t, "colors"))) t["colors"] = dict(team_colors(slug).map(([k, , hex]) => [k, hex]));
     }
     _write(engine, doc);
   }
@@ -620,5 +609,5 @@ export function terms(root) {
 /** The module as one object (`scrub.run`). */
 export const scrub = {
   SUFFIXES, DONE, GENERIC_STADIUMS, DROP_KEYS, TEXT_SUFFIXES, slugify, _seed, _read, _write, Names, Maps,
-  _nudge, _previous_job, _coach, _fields, run, terms,
+  team_colors, _previous_job, _coach, _fields, run, terms,
 };

@@ -96,34 +96,35 @@ async function main() {
     const metas = json(path.join(root, "data", "base_meta.json")), filed = json(path.join(root, "data", "engine_teams.json"))["teams"];
     const real_filed = json(path.join(ROOT, "data", "engine_teams.json"))["teams"];
     assert(!("notre-dame" in metas) && !("notre-dame" in filed), "a real slug is still a key");
-    const team = metas["north-dome"];
-    assert(team["short_name"] === "North Dome" && team["abbreviation"] === "NDM" && team["slug"] === "north-dome", team["short_name"]);
-    assert(filed["north-dome"]["name"] === "North Dome" && filed["north-dome"]["abbreviation"] === "NDM");
+    // a school goes by its town, with a mascot of its own and colors of its own (tables.TEAM_COLORS)
+    const team = metas["south-bend"];
+    assert(team["short_name"] === "South Bend" && team["abbreviation"] === "SBN" && team["slug"] === "south-bend" && team["mascot"] === "Leprechauns", team["short_name"]);
+    assert(filed["south-bend"]["name"] === "South Bend" && filed["south-bend"]["abbreviation"] === "SBN");
     const real = json(path.join(ROOT, "data", "base_meta.json"))["notre-dame"];
-    assert(team["colors"]["primary"]["hex"] !== real["colors"]["primary"]["hex"]);          // a protected shade: moved a hair
-    assert(Math.abs(parseInt(team["colors"]["primary"]["hex"].slice(1, 3), 16) - parseInt(real["colors"]["primary"]["hex"].slice(1, 3), 16)) <= tables.COLOR_NUDGE);
-    const kept = metas["iowa"];          // a place-named school: its slug is its place name
-    assert(kept["short_name"] === "Iowa" && kept["state"] === "IA" && kept["mascot"] === "Kernels", kept["short_name"]);
-    assert(kept["school_name"] === "Iowa University" && kept["abbreviation"] === "IOWA");
+    assert(team["colors"]["primary"]["hex"] === tables.TEAM_COLORS["notre-dame"].primary[1] && team["colors"]["primary"]["hex"] !== real["colors"]["primary"]["hex"]);
+    assert(filed["south-bend"]["colors"]["primary"] === tables.TEAM_COLORS["notre-dame"].primary[1]);
+    const kept = metas["memphis"];          // a big city's school keeps the city's name, and its slug is that name
+    assert(kept["short_name"] === "Memphis" && kept["mascot"] === "Tomcats" && kept["abbreviation"] === "MPH", kept["short_name"]);
+    assert(kept["school_name"] === "Memphis University");
     const states = fs.readFileSync(path.join(root, "ui", "src", "states.ts"), "utf8");      // the app's list of states
     assert(states.includes('TX: "Texas"') && states.includes('MT: "Montana"') && states.includes('RI: "Rhode Island"'), "a state lost its name to a school's swap");
     assert(!fs.readFileSync(path.join(root, "sim", "season", "part1.ts"), "utf8").includes('"Montana": "MT"'), "an FCS school kept its state's name");
     const aw = fs.readFileSync(path.join(root, "sim", "awards.ts"), "utf8");
-    assert(aw.includes('Bear\\" Bryson Award') && aw.includes("Richards-Hollis Receiver"), "an award named for a person lost its lookalike to an FCS school's swap");
+    assert(aw.includes('Bear\\" Hollins Award') && aw.includes("Sorensen-Pike Receiver"), "an award named for a person lost its lookalike to an FCS school's swap");
     assert(!/"(Bryant|Howard)"/.test(fs.readFileSync(path.join(root, "sim", "season", "part1.ts"), "utf8")), "an FCS school that shares a surname kept its name");
-    assert(same(kept["colors"], json(path.join(ROOT, "data", "base_meta.json"))["iowa"]["colors"]));
+    assert(kept["colors"]["primary"]["hex"] === tables.TEAM_COLORS["memphis"].primary[1]);
     const players = (t) => [...t["offense"], ...t["defense"]];
-    assert(players(filed["north-dome"]).length === players(real_filed["notre-dame"]).length);
-    assert(same(players(filed["north-dome"]).map((p) => p["ratings"]), players(real_filed["notre-dame"]).map((p) => p["ratings"])));   // only the names change
-    assert(players(filed["north-dome"]).every((p, i) => p["name"] !== players(real_filed["notre-dame"])[i]["name"]), "a player kept his name");
+    assert(players(filed["south-bend"]).length === players(real_filed["notre-dame"]).length);
+    assert(same(players(filed["south-bend"]).map((p) => p["ratings"]), players(real_filed["notre-dame"]).map((p) => p["ratings"])));   // only the names change
+    assert(players(filed["south-bend"]).every((p, i) => p["name"] !== players(real_filed["notre-dame"])[i]["name"]), "a player kept his name");
 
     // the swapped game plays: a career at a renamed school, one week
     const play = path.join(tmp, "play.mjs");
     fs.writeFileSync(play, PLAY);
-    const r = spawnSync(process.execPath, [play, root, "north-dome", path.join(tmp, "seasons")], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
+    const r = spawnSync(process.execPath, [play, root, "south-bend", path.join(tmp, "seasons")], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
     assert(r.status === 0, () => String(r.stderr || r.error).slice(-2000));
     const out = JSON.parse(r.stdout.trim().split("\n").pop());
-    assert(out["season"]["team_name"] === "North Dome", () => JSON.stringify(out["season"]));
+    assert(out["season"]["team_name"] === "South Bend", () => JSON.stringify(out["season"]));
     const said = path.join(tmp, "said");
     fs.mkdirSync(said);
     fs.writeFileSync(path.join(said, "said.html"), r.stdout);      // (a suffix check.ts reads whole, comments and all)
