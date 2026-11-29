@@ -133,9 +133,10 @@ jobs:
           npx stylelint "src/**/*.css"
           npx prettier --check --end-of-line auto src
 
-      # data/engine_teams.json is not committed: the game makes it from the rosters
-      - name: Build the team data
-        run: node tools/game_host.ts . teams
+      # the game, its tests and tools are TypeScript: the root tsconfig.json checks them all
+      - name: The game's gate (TypeScript, no errors)
+        if: matrix.part == 1
+        run: ui/node_modules/.bin/tsc -p .
 
       - name: Tests, part ${{ matrix.part }} of 4 (one retry for a flaky test)
         run: node tests/run_all.ts --retry 1 --shard ${{ matrix.part }}/4 2>&1 | tee "$RUNNER_TEMP/tests.log"; exit "${PIPESTATUS[0]}"

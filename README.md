@@ -10,7 +10,7 @@
 
 A college football coaching career that runs in the browser. You pick one of 138 programs, build your coach, and
 take the team through the season, recruiting, the playoff and the bowls, and the offseason, year after year. The
-whole game is JavaScript and runs on the device: there is no server, no account and nothing to install. The first
+whole game is TypeScript (run as JavaScript) and runs on the device: there is no server, no account and nothing to install. The first
 visit downloads the game and its data (about five megabytes); the browser keeps them for later visits.
 
 ## The Game
@@ -100,15 +100,15 @@ another origin has to allow that (CORS or `Cross-Origin-Resource-Policy`).
 
 ## How the Game Is Hosted
 
-The game is plain JavaScript modules with no dependence on a browser or on Node. A host loads `app_js/game.ts` and
+The game is TypeScript modules (Node runs them as they are; esbuild bundles them for the browser) with no dependence on a browser or on Node. A host loads `app_js/game.ts` and
 gives it three things: a way to read files, a store to write them to, and gzip for a career's save file.
 
-- **In the browser** the host is a Web Worker (`ui/public/worker.js`). It loads `game.js`, downloads the data pack
+- **In the browser** the host is a Web Worker (`ui/workers/worker.ts`). It loads `game.js`, downloads the data pack
   and keeps the game's files in memory. The page (`ui/src/gameClient.ts`) sends each call as a message
   (`GET /api/season/…`, as it would ask a server) and the worker answers from `app_js/api.ts`. The folders that
   hold saves (`data/seasons/`, `data/coaches/`, `data/leagues/`) are written to IndexedDB after every call that
   changed a file, and read back when the game starts. A Web Lock keeps the store to one tab.
-- **A week's games** are shared with helper workers (`ui/public/sim-worker.js`, the same `game.js`) over shared
+- **A week's games** are shared with helper workers (`ui/workers/sim-worker.ts`, the same `game.js`) over shared
   memory, so they run on several cores. Without cross-origin isolation the worker plays them itself.
 - **On Node** the host is `tools/game_host.ts`, which reads and writes a project folder's files. The build, the dev
   server, the tools and every test use it. The tools and tests keep what the game writes in a temporary folder.
@@ -122,11 +122,11 @@ the same code runs under either host.
 | --- | --- |
 | `ui/` | The app: React, Vite, TypeScript. `ui/PLAN.md` is its design rules and changelog. |
 | `pocket-faces/` | The pixel-art faces, read by the app as source. |
-| `engine_js/` | The play-by-play engine of one game, and the small runtime the whole game stands on (`pyrt.js`, `pystat.js`, `files.js`, `modules.js`). `engine_js/PORTING.md` explains why the code looks the way it does. |
+| `engine_js/` | The play-by-play engine of one game, and the small runtime the whole game stands on (`pyrt.ts`, `pystat.ts`, `files.ts`, `modules.ts`). `engine_js/PORTING.md` explains why the code looks the way it does. |
 | `sim_js/` | The season: schedule, the week's games, polls, awards, bowls and the playoff, news. |
 | `teamdata_js/` | The rating scale, and the builder that makes the engine's teams from the rosters. |
 | `career_js/` | The career: recruiting, the offseason, prospects, personas and scenes, the league, programs, the coaching carousel. |
-| `app_js/` | `api.js`, every call the app makes, as plain functions; `game.js`, the whole game for a host. |
+| `app_js/` | `api.ts`, every call the app makes, as plain functions; `game.js`, the whole game for a host. |
 | `cfb_sim_data/` | The coaches' histories, the rating curve and the preset faces. |
 | `data/` | The data the game reads (schedules, models, history). The rosters are here, committed (`engine_teams.json`, `player_potential.json`), and so is every team's identity (`base_meta.json`). Nothing is made from them: a career's first league is read from the roster file as the game runs. The saves and built leagues the game writes here are not committed. |
 | `tools/` | The site build, the game on Node, the name swap (`tools/generic/`), skins (`make_skin.ts`, `skin.ts`, `skin_compare.ts`) and the realism tools. |
@@ -213,7 +213,7 @@ staged with the swap and without, and the skin is what differs.
 It is written to a git-ignored place (`skins/`, `*.skin.json*`) and goes from there to the player. No build
 contains one, and `tests/test_skin.ts` holds the build to that.
 
-How it works (`ui/public/skin.js` is the part the page and the game's worker share; `tools/skin.ts` is the build's):
+How it works (`ui/workers/skin.ts` is the part the page and the game's worker share; `tools/skin.ts` is the build's):
 
 - **Data.** The skin holds the data files that differ from the published ones: its rosters and its teams'
   identities among them. Nothing is made from them in the browser: the game reads them as it reads the site's own.

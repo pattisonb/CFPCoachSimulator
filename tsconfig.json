@@ -12,7 +12,8 @@
     "strict": false,
     "noImplicitAny": false,
     "skipLibCheck": true,
-    "types": []
+    "types": ["node"],
+    "typeRoots": ["./ui/node_modules/@types"]
   },
-  "include": ["engine_js/globals.d.ts", "engine_js/**/*.ts", "sim_js/**/*.ts", "teamdata_js/**/*.ts", "career_js/**/*.ts", "app_js/**/*.ts"]
+  "include": ["engine_js/globals.d.ts", "engine_js/**/*.ts", "sim_js/**/*.ts", "teamdata_js/**/*.ts", "career_js/**/*.ts", "app_js/**/*.ts", "tests/**/*.ts", "tools/**/*.ts", "ui/game.entry.ts"]
 }

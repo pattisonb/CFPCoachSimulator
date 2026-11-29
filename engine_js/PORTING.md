@@ -1,10 +1,16 @@
-# Working in the game's JavaScript
+# Working in the game's TypeScript
 
 The game (`engine_js/`, `sim_js/`, `teamdata_js/`, `career_js/`, `app_js/`) was written in Python and moved to
 JavaScript one file at a time. Each file was held to the Python's exact answers on real inputs before the Python was
 deleted, so the same seed plays the same season it always did and a save made before the move still loads. There is
 no Python left to compare with. This file says why the code looks the way it does and which of its habits still
 matter. (It keeps its name because the game's files cite it.)
+
+The files are TypeScript now (`.ts`, 2026-11-29): the same code, run by Node as it is (type stripping) and bundled by
+esbuild for the browser. Only erasable syntax is allowed (no enums, namespaces, parameter properties or decorators),
+imports name the `.ts` file, and `ui/node_modules/.bin/tsc -p .` at the root must pass. The port's dicts and namespace
+objects are `Record<string, any>` and its classes carry `[key: string]: any`, because their shapes are Python's;
+what follows about JavaScript holds for the TypeScript too, which runs as JavaScript.
 
 Two things depend on the rules below:
 
@@ -31,7 +37,7 @@ result or a save.
 
 ## Random Numbers
 
-- Every draw comes from `pyrt.js`: the module-level `random` (the engine reseeds it for each game), or a `Random` of
+- Every draw comes from `pyrt.ts`: the module-level `random` (the engine reseeds it for each game), or a `Random` of
   its own (`cfg.stat_rng`, `cfg.injury_rng`, `new Random("awards-11-2027")`). **Never `Math.random`.**
 - **The order of draws is the game.** Adding, removing or reordering a draw on an existing stream changes every
   result after it. A draw inside `&&`/`||`, a `?:`, a `.map` or a `.some` happens only when that code runs: write the
@@ -44,13 +50,13 @@ result or a save.
 
 ## Numbers
 
-- **`round` is always `round` from `pyrt.js`** (halves go to the even neighbor; `Math.round` sends them up), with
+- **`round` is always `round` from `pyrt.ts`** (halves go to the even neighbor; `Math.round` sends them up), with
   its second argument for decimals.
-- **`sum` of a list is `sum` from `pyrt.js`**, which adds floats with a running correction. A plain `reduce` gives a
+- **`sum` of a list is `sum` from `pyrt.ts`**, which adds floats with a running correction. A plain `reduce` gives a
   different last digit.
 - Keep an expression's shape: floating-point sums depend on their order. `floordiv(a, b)` and `mod(a, b)` are
   Python's `//` and `%` (they differ from JavaScript's for a negative left side); `int(x)` cuts toward zero.
-- Averages and deviations that reach a result use `pystat.js`, not a hand-written mean.
+- Averages and deviations that reach a result use `pystat.ts`, not a hand-written mean.
 - `Math.pow`, `Math.exp`, `Math.log`, `Math.sin` and `Math.cos` are the JavaScript engine's own and can differ from
   another machine's in the sixteenth digit. Do not store such a value where its last digit is compared exactly:
   round it, or compare with a margin. A whole-number power can be made exact (`pypow` in `career_js/recruits.ts`).
@@ -71,7 +77,7 @@ result or a save.
 A JavaScript object lists keys that look like whole numbers ("401856766", "11", "3") first, in numeric order, whatever
 order they were added in. Where such a dict is only looked up by key, a plain object is fine. Where it is walked
 (looped over, turned into a list, searched for the first match, written out for a page), it must be an `odict` from
-`pyrt.js`, which keeps the order keys were added in.
+`pyrt.ts`, which keeps the order keys were added in.
 
 - `state["games"]` (keyed by event id) and `state["my_boxes"]` are odicts, and so is any dict built from them and
   then walked.
@@ -85,7 +91,7 @@ A new dict keyed by ids, weeks or years that will be walked needs the same care.
 ## Modules
 
 - **A namespace object per file.** Each file exports one object named for it (`polls`, `season`, `recruiting`, `cfg`
-  for `game_config.js`, `sit` for `situation.js`) that holds its functions, constants and module-level state.
+  for `game_config.ts`, `sit` for `situation.ts`) that holds its functions, constants and module-level state.
   Constants and state live only on that object and are read through it, inside the file too (`cfg.MOMENTUM`,
   `season.FINAL_WEEK`), because a caller, a test or a tool may replace one.
 - **Other files are reached through their namespace**, never by importing a function by name: the files depend on
@@ -98,7 +104,7 @@ A new dict keyed by ids, weeks or years that will be walked needs the same care.
 ## Big Files in Parts
 
 `sim_js/season.ts`, `career_js/recruiting.ts`, `career_js/offseason.ts` and `app_js/api.ts` each load a folder of
-parts (`season/part1.js` to `part6.js`) in order. Every part imports the one namespace object from `<name>_ns.js` and:
+parts (`season/part1.js` to `part6.ts`) in order. Every part imports the one namespace object from `<name>_ns.js` and:
 
 - defines its functions as local `function name(...)` and puts them on the namespace at the end of the part
   (`Object.assign(season, { name, ... })`);
@@ -111,14 +117,14 @@ parts (`season/part1.js` to `part6.js`) in order. Every part imports the one nam
 
 The game never touches `fs`, `fetch` or `localStorage`. It reads and writes through `engine_js/files.ts`, and the
 host says how (`set_reader`, `set_store`): the browser's worker keeps files in memory and saves in IndexedDB
-(`ui/public/worker.js`), Node uses a folder (`tools/game_host.ts`).
+(`ui/workers/worker.ts`), Node uses a folder (`tools/game_host.ts`).
 
 - A path is text from the repository's root, joined with "/" (`data/schedules.json`,
-  `${season.SEASONS_DIR}/${id}.json`). An environment setting is `env.NAME` from `files.js`.
+  `${season.SEASONS_DIR}/${id}.json`). An environment setting is `env.NAME` from `files.ts`.
 - `read_json(path)` parses a file once and keeps it; `read_text`, `write_text`, `exists`, `remove`, `remove_dir`,
   `list_dir` and `mtime` are the rest. A host without a file throws, and a caller that can do without it catches.
 - A save is written with `JSON.stringify(state)`. Where the text itself is used (a cache key cut from it, its
-  length, a hash, a recorded test result), it is `json_dumps` from `pyrt.js`, which writes separators and numbers
+  length, a hash, a recorded test result), it is `json_dumps` from `pyrt.ts`, which writes separators and numbers
   as the saves and recorded results already have them.
 - A new data file the game reads has to be in the data pack: add it to `DATA_FILES` in `tools/build_site.ts`.
 

@@ -1,7 +1,7 @@
 # The App (React)
 
 The game's front end. The game itself (JavaScript: `app_js/`, `engine_js/`, `sim_js/`, `career_js/`, `teamdata_js/`)
-runs in a Web Worker beside it (`public/worker.js`); there is no server.
+runs in a Web Worker beside it (`workers/worker.ts`); there is no server.
 
 Stack: React 18, Vite 5, TypeScript (strict). Routing is the app's own (`src/router.ts`); there is no state library.
 
@@ -26,7 +26,7 @@ seconds). There is no other process to start.
 - `src/gameClient.ts`: the page's side of the worker. A call is a message, answered as a `Response`.
 - `src/types.ts`: the shapes the game's API returns.
 - `src/globals.css`: the design tokens and global styles.
-- `public/worker.js`, `public/sim-worker.js`: the game's host in the browser and its helper workers.
+- `workers/worker.ts`, `workers/sim-worker.ts`: the game's host in the browser and its helper workers.
 - `game.entry.ts`: what is bundled into `game.js`, the whole game as one script for the workers.
 - `PLAN.md`: the design rules and the changelog. Add a row with every change.
 
