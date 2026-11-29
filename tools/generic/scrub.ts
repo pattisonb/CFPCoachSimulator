@@ -373,6 +373,9 @@ export class Maps {
   /** The game's source or the app's: quoted strings by the whole-string lookup, then phrases across the text.
    * `sample`: the app's stand-in data, where a quoted place name is a team. */
   source(code, sample = false) {
+    // a string swapped whole is held out of the phrase pass, so its new name is never swapped again (the sample's
+    // "Louisiana" is its town, "Lafayette", which is also an FCS school's name)
+    const held = [];
     const swapped = code.replace(_QUOTED, (whole, quote, inner, at) => {
       let hit = this.exact[inner];
       if (!hit) hit = sample ? get(this.team_exact, inner) : null;
@@ -381,9 +384,12 @@ export class Maps {
         if (!_STATE_VALUE.test(before)) hit = this.fcs_state_places[inner];      // "Montana": "MT" names the school; "MT": "Montana" the state
       }
       if (hit === null || hit.includes(quote)) return whole.replace(this._slug_re, (s, slug) => this.slug[slug]);
-      return `${quote}${hit}${quote}`;
+      held.push(hit);
+      return `${quote}\u0000${held.length - 1}\u0000${quote}`;
     });
-    return swapped.replace(this._source_re, (whole, at, text) => (this._in_a_name(whole, at, text) ? whole : this.source_phrases[whole]));
+    return swapped
+      .replace(this._source_re, (whole, at, text) => (this._in_a_name(whole, at, text) ? whole : this.source_phrases[whole]))
+      .replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)]);
   }
 
   /** An FCS school that goes by one word ("Bryant", "Howard") inside a longer name, joined to a capitalized word by a

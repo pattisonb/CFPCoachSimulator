@@ -3,7 +3,7 @@
    sim/game_job.ts), the league's teams and the card scale they are read against, and no other file of the game.
 
    From worker.js: {kind: "init", me, ctrl, data, game, gameText, files} once (its number, the two shared buffers, the
-   game's script: where it is, or under a skin its text, with the skin's names in it, and the few game files it reads:
+   game's script: where it is, or under a roster file its text, with the roster file's names in it, and the few game files it reads:
    the card scale), then for each week {kind: "jobs", gen, n, jobs, league: {path, sig, text?}}: the week's jobs as JSON
    (season._run_games' own) and the league they are played in (its teams file's text the first time it is played in
    here). The helper then claims games one at a time from the shared counter, plays each and writes its result, as

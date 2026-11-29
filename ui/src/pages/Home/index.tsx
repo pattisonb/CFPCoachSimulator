@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Button from "../../components/Button/index.tsx";
 import Header from "../../components/Header/index.tsx";
-import SkinControl from "../../components/SkinControl/index.tsx";
+import RosterFileControl from "../../components/RosterFileControl/index.tsx";
 import TeamSelect from "../../components/TeamSelect/index.tsx";
 import { api } from "../../api.ts";
 import { cachedTeams, loadTeams } from "../../teams.ts";
@@ -37,7 +37,7 @@ export default function Home({ theme, onToggleTheme }: Props) {
   const [mode, setMode] = useState<Mode>("new");
   const [seasons, setSeasons] = useState<SeasonCard[] | null>(null);
   const [attempt, setAttempt] = useState(0); // bumped by Try Again: every failed load runs again
-  const [skinNote, setSkinNote] = useState<string | null>(null); // what SkinControl has to say about a skin
+  const [rosterFileNote, setRosterFileNote] = useState<string | null>(null); // what RosterFileControl has to say about a roster file
 
   useEffect(() => {
     if (teams) return;
@@ -87,12 +87,12 @@ export default function Home({ theme, onToggleTheme }: Props) {
           >
             {m.loadSeason}
           </Button>
-          <SkinControl onNote={setSkinNote} />
+          <RosterFileControl onNote={setRosterFileNote} />
         </div>
-        {skinNote && (
+        {rosterFileNote && (
           <p className="home__error" role="alert">
-            {skinNote}
-            <Button variant="outline" onClick={() => setSkinNote(null)}>
+            {rosterFileNote}
+            <Button variant="outline" onClick={() => setRosterFileNote(null)}>
               {m.dismiss}
             </Button>
           </p>

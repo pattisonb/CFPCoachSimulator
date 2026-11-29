@@ -14,10 +14,10 @@
    files and writes what it changed back, so a second tab would roll
    the first one's saves back. The worker takes the "cfp-game" Web Lock for its life before it
    reads the store, waiting for it while another tab holds it (the page is told it is waiting).
-   A skin (skin.js says what one is): when the page's init says one is on, the game's script is loaded with the
-   skin's names written into it, the skin's files take the place of the site's own, and the saves are another store's
-   (see "a skin" below). Anything wrong with a skin is told to the page ({kind: "skin-failed", message}), which takes
-   the skin off and starts again without it. */
+   A roster file (roster-file.js says what one is): when the page's init says one is on, the game's script is loaded with the
+   roster file's names written into it, the roster file's files take the place of the site's own, and the saves are another store's
+   (see "a roster file" below). Anything wrong with a roster file is told to the page ({kind: "roster-file-failed", message}), which takes
+   the roster file off and starts again without it. */
 "use strict";
 
 const GAME = "game.js";              // the game, one script (ui/game.entry.ts): the global `Game`
@@ -29,7 +29,7 @@ const PACK_MAGIC = [0x43, 0x46, 0x50, 0x4b];      // "CFPK"
 // once a season, and without it every reopening of a career past its first season built it again).
 const KEPT = ["data/seasons/", "data/coaches/", "data/leagues/"];
 const DB_NAME = "cfp-game-files", DB_STORE = "files";     // path -> {t: the file's text, m: when it was written}
-let dbName = DB_NAME;      // a skin's careers are a store of their own (`${DB_NAME}@<the skin's id>`): team ids differ between skins
+let dbName = DB_NAME;      // a roster file's careers are a store of their own (`${DB_NAME}@<the roster file's id>`): team ids differ between roster files
 
 const queue = [];          // messages from the page, served in order
 let wake = null;           // resolves the pump's wait for a message
@@ -346,17 +346,17 @@ function unpack(bytes) {
   return index.map(([path]) => path);
 }
 
-// ---- a skin -------------------------------------------------------------------------------------------------------
-// What a skin (skin.js; tools/make_skin.ts makes one) changes here:
-//   - the game's script: game.js with the skin's names written into the spots the site lists (game.names.json);
-//   - the game's data: every path the skin lists (`pack`) and no other. The skin's own files (`files`) take the place
+// ---- a roster file -------------------------------------------------------------------------------------------------------
+// What a roster file (roster-file.js; tools/make_roster_file.ts makes one) changes here:
+//   - the game's script: game.js with the roster file's names written into the spots the site lists (game.names.json);
+//   - the game's data: every path the roster file lists (`pack`) and no other. The roster file's own files (`files`) take the place
 //     of the site's: its rosters and its teams' identities among them. Nothing is made from them (`generated` is
-//     empty: the game reads a career's first league from the rosters as it runs), so a skin outlives a new version
+//     empty: the game reads a career's first league from the rosters as it runs), so a roster file outlives a new version
 //     of the site;
 //   - the saves: a store of their own.
-const SKIN_NAMES = "game.names.json";
-const SKIN_STEPS = [];      // (nothing is made for a skin: its rosters come in it, and the game reads a career's first league from them)
-let skin = null;           // the skin that is on: {meta, files, gameText, missed, mark, stale}
+const ROSTER_FILE_NAMES = "game.names.json";
+const ROSTER_FILE_STEPS = [];      // (nothing is made for a roster file: its rosters come in it, and the game reads a career's first league from them)
+let rosterFile = null;           // the roster file that is on: {meta, files, gameText, missed, mark, stale}
 
 const fetched = async (url, how) => {
   const res = await fetch(url);
@@ -364,27 +364,27 @@ const fetched = async (url, how) => {
   return res[how]();
 };
 
-// The kept skin and the game's script with its names in it.
-async function readSkin(version) {
-  importScripts("./skin.js");
-  const kept = await self.Skin.read(["meta", "words", "files"]);
+// The kept roster file and the game's script with its names in it.
+async function readRosterFile(version) {
+  importScripts("./roster-file.js");
+  const kept = await self.RosterFile.read(["meta", "words", "files"]);
   const meta = kept.meta;
   if (!meta || !kept.words || !kept.files) throw new Error("no roster file is kept in this browser");
-  if (meta.format !== self.Skin.FORMAT) throw new Error("the roster file was made for another version of the game");
+  if (meta.format !== self.RosterFile.FORMAT) throw new Error("the roster file was made for another version of the game");
   const v = `?v=${encodeURIComponent(version || "dev")}`;
-  const [text, names] = await Promise.all([fetched(`./${GAME}${v}`, "text"), fetched(`./${SKIN_NAMES}${v}`, "json")]);
-  const made = self.Skin.apply(text, names, self.Skin.lookup(kept.words), null);
+  const [text, names] = await Promise.all([fetched(`./${GAME}${v}`, "text"), fetched(`./${ROSTER_FILE_NAMES}${v}`, "json")]);
+  const made = self.RosterFile.apply(text, names, self.RosterFile.lookup(kept.words), null);
   return { meta, files: kept.files, gameText: made.text, missed: made.missed + (names.complete ? 0 : 1), mark: names.hash, stale: false };
 }
 
-// A failure that is the skin's: the page takes the skin off and starts again without it.
-function skinTrouble(err) { const e = err instanceof Error ? err : new Error(String(err)); e.skin = true; return e; }
+// A failure that is the roster file's: the page takes the roster file off and starts again without it.
+function rosterFileTrouble(err) { const e = err instanceof Error ? err : new Error(String(err)); e.rosterFile = true; return e; }
 
 const scriptUrl = (text) => URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
 
-// One step of making the skin's own data, in a worker of its own: it is given every file the game has (and reads the
-// skin's rosters itself) and answers with what the step wrote.
-function skinStep(task, files) {
+// One step of making the roster file's own data, in a worker of its own: it is given every file the game has (and reads the
+// roster file's rosters itself) and answers with what the step wrote.
+function rosterFileStep(task, files) {
   return new Promise((resolve, reject) => {
     if (typeof Worker === "undefined") { reject(new Error("this browser cannot make a roster file's teams")); return; }
     const w = new Worker("./worker.js");
@@ -394,16 +394,16 @@ function skinStep(task, files) {
       if (e.data.kind === "task-done") end(null, e.data.written);
       else if (e.data.kind === "task-failed") end(new Error(e.data.message));
     };
-    w.postMessage({ kind: "init", task, gameText: skin.gameText, files });
+    w.postMessage({ kind: "init", task, gameText: rosterFile.gameText, files });
   });
 }
 
-// This worker as one step (`init.task`): the game with the files given and the skin's rosters, the step run, and
+// This worker as one step (`init.task`): the game with the files given and the roster file's rosters, the step run, and
 // what it wrote sent back.
 async function runTask(init) {
   try {
-    importScripts("./skin.js");
-    const kept = await self.Skin.read(["sources"]);
+    importScripts("./roster-file.js");
+    const kept = await self.RosterFile.read(["sources"]);
     if (!kept.sources) throw new Error("the roster file's rosters are not kept in this browser");
     for (const [path, text] of init.files) put(path, text);
     for (const path of Object.keys(kept.sources)) put(path, kept.sources[path]);
@@ -419,30 +419,30 @@ async function runTask(init) {
   }
 }
 
-// The game's data under the skin: `order` is the site's own data as it was unpacked.
+// The game's data under the roster file: `order` is the site's own data as it was unpacked.
 async function dressData(order) {
-  const S = self.Skin, meta = skin.meta;
+  const S = self.RosterFile, meta = rosterFile.meta;
   const generated = new Set(meta.generated), pack = new Set(meta.pack);
-  // (a mark of the site's own data says whether the site has moved on since the skin was made, and another whether
+  // (a mark of the site's own data says whether the site has moved on since the roster file was made, and another whether
   // the kept made files are still the ones this site would make)
-  const { stale, key } = S.dress(order, { get: (path) => mem.get(path), put, drop }, meta, skin.files, skin.mark);
-  skin.stale = stale;
-  skin.files = null;
+  const { stale, key } = S.dress(order, { get: (path) => mem.get(path), put, drop }, meta, rosterFile.files, rosterFile.mark);
+  rosterFile.stale = stale;
+  rosterFile.files = null;
   let made = (await S.read(["cache"])).cache;
   if (!made || made.key !== key) {
     const files = [...mem];
     made = { key, files: {} };
-    for (const [task, saying] of SKIN_STEPS) {
+    for (const [task, saying] of ROSTER_FILE_STEPS) {
       loading(saying);
-      for (const [path, text] of await skinStep(task, files)) {
+      for (const [path, text] of await rosterFileStep(task, files)) {
         files.push([path, text]);
         if (generated.has(path)) made.files[path] = text;
       }
     }
-    try { await S.write({ cache: made }); } catch (err) { console.warn("skin:", err); }      // not kept: made again next time
+    try { await S.write({ cache: made }); } catch (err) { console.warn("roster file:", err); }      // not kept: made again next time
   }
   for (const path of Object.keys(made.files)) if (generated.has(path)) put(path, made.files[path]);
-  for (const path of pack) if (!mem.has(path)) throw new Error(`the skin has no ${path}`);
+  for (const path of pack) if (!mem.has(path)) throw new Error(`the roster file has no ${path}`);
 }
 
 // ---- a week's games on several cores ----------------------------------------------------------------------------
@@ -520,7 +520,7 @@ function simStartHelpers() {
     w.onmessage = (e) => { if (e.data.kind === "ready") startOne(k + 1); else if (e.data.kind === "failed") console.warn("sim helper:", e.data.message); };
     w.onerror = (e) => console.warn("sim helper:", e.message);
     w.postMessage({ kind: "init", me: k, ctrl: sims.ctrl.buffer, data: sims.data.buffer, game: `./${GAME}?v=${encodeURIComponent(sims.version)}`,
-      gameText: skin ? skin.gameText : null,       // (under a skin: the script with the skin's names in it)
+      gameText: rosterFile ? rosterFile.gameText : null,       // (under a roster file: the script with the roster file's names in it)
       // the files a helper reads besides the league's teams: the card scale the roster file is read against
       files: Object.fromEntries(SIM_HELPER_FILES.filter((f) => mem.has(f)).map((f) => [f, mem.get(f)])) });
   };
@@ -645,12 +645,12 @@ async function start(init) {
   let waitingTab = false;
   const locked = claimStore(() => { waitingTab = true; loading(WAITING_TAB, 0, 0, true); });
   locked.catch(() => {});
-  if (init.skin) {
+  if (init.rosterFile) {
     try {
-      skin = await readSkin(init.version);
-      dbName = `${DB_NAME}@${skin.meta.id}`;
-      importScripts(scriptUrl(skin.gameText));
-    } catch (err) { throw skinTrouble(err); }
+      rosterFile = await readRosterFile(init.version);
+      dbName = `${DB_NAME}@${rosterFile.meta.id}`;
+      importScripts(scriptUrl(rosterFile.gameText));
+    } catch (err) { throw rosterFileTrouble(err); }
   } else importScripts(`./${GAME}?v=${encodeURIComponent(sims.version)}`);
   const game = self.Game;
   scriptUp = true;       // from here the download says how far along it is
@@ -658,7 +658,7 @@ async function start(init) {
   const pack = await packing;
   loading("Unpacking the game");
   const order = unpack(pack);
-  if (skin) { try { await dressData(order); } catch (err) { throw skinTrouble(err); } }
+  if (rosterFile) { try { await dressData(order); } catch (err) { throw rosterFileTrouble(err); } }
   if (waitingTab) loading(WAITING_TAB, 0, 0, true);      // the stages since took the notice over
   await locked;
   if (waitingTab) loading("Unpacking the game");
@@ -736,14 +736,14 @@ async function step() {
 async function main() {
   await untilMessage();
   const init = queue.shift();
-  if (init.task) { await runTask(init); return; }      // this worker is one step of making a skin's data
+  if (init.task) { await runTask(init); return; }      // this worker is one step of making a roster file's data
   try { await start(init); }
   catch (err) {
     console.error(err);
-    postMessage({ kind: err && err.skin ? "skin-failed" : "fatal", message: String((err && err.message) || err), plain: !!(err && err.plain) });
+    postMessage({ kind: err && err.rosterFile ? "roster-file-failed" : "fatal", message: String((err && err.message) || err), plain: !!(err && err.plain) });
     return;
   }
-  postMessage({ kind: "ready", skin: skin ? { id: skin.meta.id, name: skin.meta.name, stale: skin.stale, missed: skin.missed } : null });
+  postMessage({ kind: "ready", rosterFile: rosterFile ? { id: rosterFile.meta.id, name: rosterFile.meta.name, stale: rosterFile.stale, missed: rosterFile.missed } : null });
   if (restoreError !== null) postMessage({ kind: "storage-error", message: restoreError, copy: NO_SAVES });
   try {
     for (;;) {

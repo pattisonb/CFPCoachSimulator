@@ -1,7 +1,7 @@
-/* Skins on the start screen: one control in the row of New Season and Load Season. */
+/* Roster files on the start screen: one control in the row of New Season and Load Season. */
 
-/* the skin that is on: its name and, at its end, the button that takes it off, as one box the height of the buttons */
-.skin-control {
+/* the roster file that is on: its name and, at its end, the button that takes it off, as one box the height of the buttons */
+.roster-file-control {
   display: inline-flex;
   align-items: stretch;
   min-height: var(--control);
@@ -9,7 +9,7 @@
   background: var(--paper-hi);
 }
 
-.skin-control__on {
+.roster-file-control__on {
   display: inline-flex;
   align-items: center;
   height: 100%;
@@ -18,7 +18,7 @@
   white-space: nowrap;
 }
 
-.skin-control__remove {
+.roster-file-control__remove {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -31,16 +31,16 @@
   cursor: pointer;
 }
 
-.skin-control__remove:disabled {
+.roster-file-control__remove:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.skin-control__remove:hover:not(:disabled) {
+.roster-file-control__remove:hover:not(:disabled) {
   background: var(--ink);
   color: var(--paper);
 }
 
-.skin-control__file {
+.roster-file-control__file {
   display: none;
 }

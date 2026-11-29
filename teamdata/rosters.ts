@@ -100,7 +100,7 @@ export function file_ratings(by_skill, position, role = null, own = {}) {
 // A rating of its own on every player's line (the player's ask: every player has one, in case he is moved to
 // quarterback), by the name his list of ratings prints. It is not one of the 54 skills: the season's sim does not play
 // it and no overall reads it; Play It on the Field does (the field link's "release"). A career's league keeps it as
-// "rel". A player who has none (a generated player, a signee, a save or a skin from before) is given one once, from
+// "rel". A player who has none (a generated player, a signee, a save or a roster file from before) is given one once, from
 // his own seeded stream, and it is his from then on.
 
 export const RELEASE = "Release Speed";

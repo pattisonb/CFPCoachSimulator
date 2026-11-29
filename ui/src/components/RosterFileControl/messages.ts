@@ -1,9 +1,8 @@
 export const messages = {
-  // (the file is a "skin" in the code; the player reads "roster file": the player's ask, "dont use Skin here")
-  load: "Load Rosters",
-  reading: "Reading the Rosters…",
-  remove: "Remove Rosters",
-  on: (name: string) => `Rosters: ${name}`,
+  load: "Load a Roster File",
+  reading: "Reading the Roster File…",
+  remove: "Remove Roster File",
+  on: (name: string) => `Roster File: ${name}`,
   tipTitle: "Roster Files",
   tip: "A roster file gives the game other names and rosters. It stays in this browser. Careers started on one are kept apart from the others, and are still there when it is loaded again.",
   onTip: "Every name and roster comes from this file. Its careers are the ones under Load Season while it is on.",

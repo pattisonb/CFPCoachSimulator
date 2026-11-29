@@ -2,41 +2,41 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "@phosphor-icons/react";
 import Button from "../Button/index.tsx";
 import Tooltip from "../Tooltip/index.tsx";
-import { gameSkin } from "../../gameClient.ts";
-import { SkinError, available, current, failure, install, remove } from "../../skin.ts";
+import { gameRosterFile } from "../../gameClient.ts";
+import { RosterFileError, available, current, failure, install, remove } from "../../rosterFile.ts";
 import { messages as m } from "./messages.ts";
 import "./index.css";
 
 interface Props {
-  /** something to say about a skin (a file that was not taken, a skin older than the game), or null: nothing */
+  /** something to say about a roster file (a file that was not taken, a roster file older than the game), or null: nothing */
   onNote: (note: string | null) => void;
 }
 
 /**
- * Skins on the start screen: Load a Skin (a file picker), or the name of the skin that is on with Remove Skin at its
+ * Roster files on the start screen: Load a Roster File (a file picker), or the name of the roster file that is on with Remove Roster File at its
  * end. Loading or removing one starts the page again. What there is to say goes to `onNote` (the page shows it).
- * Shows nothing where the game takes no skin (`npm run dev`).
+ * Shows nothing where the game takes no roster file (`npm run dev`).
  */
-export default function SkinControl({ onNote }: Props) {
-  const [skin] = useState(current);
+export default function RosterFileControl({ onNote }: Props) {
+  const [rosterFile] = useState(current);
   const [busy, setBusy] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
 
-  // why the game took the last skin off, said once; and, once the game is up, whether this one fits this version
+  // why the game took the last roster file off, said once; and, once the game is up, whether this one fits this version
   useEffect(() => {
     const why = failure();
     if (why) onNote(m.failed(why));
-    if (!skin) return;
+    if (!rosterFile) return;
     let live = true;
-    void gameSkin().then((r) => {
+    void gameRosterFile().then((r) => {
       if (!live || !r) return;
-      if (r.missed || window.__skinApp?.missed) onNote(m.missed);
+      if (r.missed || window.__rosterFileApp?.missed) onNote(m.missed);
       else if (r.stale) onNote(m.stale);
     });
     return () => {
       live = false;
     };
-  }, [skin, onNote]);
+  }, [rosterFile, onNote]);
 
   if (!available()) return null;
 
@@ -49,7 +49,7 @@ export default function SkinControl({ onNote }: Props) {
       location.reload();
     } catch (e) {
       setBusy(false);
-      onNote(e instanceof SkinError ? e.message : String((e as Error).message || e));
+      onNote(e instanceof RosterFileError ? e.message : String((e as Error).message || e));
     }
   };
 
@@ -59,16 +59,16 @@ export default function SkinControl({ onNote }: Props) {
     location.reload();
   };
 
-  if (skin)
+  if (rosterFile)
     return (
-      <span className="skin-control">
+      <span className="roster-file-control">
         <Tooltip title={m.tipTitle} text={m.onTip}>
-          <span className="skin-control__on">{m.on(skin.name)}</span>
+          <span className="roster-file-control__on">{m.on(rosterFile.name)}</span>
         </Tooltip>
         <Tooltip title={m.remove} text={m.removeTip}>
           <button
             type="button"
-            className="skin-control__remove"
+            className="roster-file-control__remove"
             aria-label={m.remove}
             disabled={busy}
             onClick={takeOff}
@@ -86,7 +86,7 @@ export default function SkinControl({ onNote }: Props) {
       </Button>
       <input
         ref={picker}
-        className="skin-control__file"
+        className="roster-file-control__file"
         type="file"
         accept=".json,.gz,application/json,application/gzip"
         tabIndex={-1}

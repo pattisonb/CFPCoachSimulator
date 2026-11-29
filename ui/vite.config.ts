@@ -13,7 +13,7 @@ const ISOLATION = { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-E
 const SCRIPTS = new Map([
   ["/worker.js", "worker"],
   ["/sim-worker.js", "sim-worker"],
-  ["/skin.js", "skin"],
+  ["/roster-file.js", "roster-file"],
 ]);
 
 // `npm run dev` serves the game the worker loads (ui/workers/worker.ts), as the published site has it but with the real

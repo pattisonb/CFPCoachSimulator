@@ -1,28 +1,28 @@
-/* Skins: a file the player loads to give the published game other names (ui/src/skin.ts loads one, worker.js and the
-   page's own start use it). The published site carries lookalike names (tools/generic); a skin (tools/make_skin.ts
+/* Roster files: a file the player loads to give the published game other names (ui/src/rosterFile.ts loads one, worker.js and the
+   page's own start use it). The published site carries lookalike names (tools/generic); a roster file (tools/make_roster_file.ts
    makes one) holds the names and the rosters to show instead, and lives in this browser only (IndexedDB).
 
-   This file is the part every side shares, as a plain script that sets `Skin`: the page (index.html, before the app),
+   This file is the part every side shares, as a plain script that sets `RosterFile`: the page (index.html, before the app),
    the game's worker (importScripts) and Node (the build and the tests import it for the same code).
 
-   A skin changes two things. Data: files the game reads (worker.js). Words inside the site's own scripts (game.js and
+   A roster file changes two things. Data: files the game reads (worker.js). Words inside the site's own scripts (game.js and
    the app): the build publishes, beside each script, a list of the spots where a name stands (`*.names.json`: where,
    how long, what kind of spot and a 16-bit mark of the name that belongs there, never the name), and `apply` puts the
-   skin's name in each spot.
+   roster file's name in each spot.
 
-   A skin is a file from outside and must not be able to run code. What `apply` guarantees:
+   A roster file is a file from outside and must not be able to run code. What `apply` guarantees:
      - it writes only at the spots the site itself lists, each of them inside a string (or a property's name), which
        the build found by reading the script as a program, not by searching its text;
      - what it writes is plain name text (`plain`): no backslash, backtick, dollar sign, brace, angle bracket or line
        break, at most 120 characters; a quote is written with a backslash before it, and a property's name is written
-       as a quoted string (JSON.stringify). So nothing a skin holds can end the string it is written into. */
+       as a quoted string (JSON.stringify). So nothing a roster file holds can end the string it is written into. */
 (function (root) {
   "use strict";
 
-  var FORMAT = 3;                  // the skin file's format: a file of another format is refused (2: a skin carries its rosters as the game reads them; the browser no longer makes them; 3: every number in them a card number)
-  var DB = "cfp-skin", STORE = "parts";      // IndexedDB: "meta", "words", "files", "sources", "cache"
-  var FLAG = "cfp.skin";           // localStorage: {id, name} of the skin that is on (the page reads it before anything loads)
-  var FAILED = "cfp.skin.failed";  // localStorage: why the last skin was taken off by the game itself, said once
+  var FORMAT = 4;                  // the roster file's format: a file of another format is refused (2: a roster file carries its rosters as the game reads them; the browser no longer makes them; 3: every number in them a card number; 4: what kind of file it is under `kind`)
+  var DB = "cfp-roster-file", STORE = "parts";      // IndexedDB: "meta", "words", "files", "sources", "cache"
+  var FLAG = "cfp.roster-file";           // localStorage: {id, name} of the roster file that is on (the page reads it before anything loads)
+  var FAILED = "cfp.roster-file.failed";  // localStorage: why the last roster file was taken off by the game itself, said once
   var WORD_MAX = 120;
 
   /** FNV-1a over a text's UTF-16 units, as an unsigned 32-bit number. */
@@ -42,7 +42,7 @@
   var UNSAFE = /[\\`${}<>\u0000-\u001f\u007f\u2028\u2029]/;
   function plain(name) { return typeof name === "string" && name.length > 0 && name.length <= WORD_MAX && !UNSAFE.test(name); }
 
-  /** The skin's words as a lookup: lookalike -> the names it may stand for. Anything that is not plain text is left out. */
+  /** The roster file's words as a lookup: lookalike -> the names it may stand for. Anything that is not plain text is left out. */
   function lookup(words) {
     var map = new Map();
     if (!words || typeof words !== "object") return map;
@@ -57,11 +57,11 @@
   }
 
   /**
-   * A script's text with the skin's names written into the spots the site lists for it. `names`: the script's
+   * A script's text with the roster file's names written into the spots the site lists for it. `names`: the script's
    * `*.names.json` ({format, length, hash, spots: [[at, length, mark, kind], ...], imports: [[at, length], ...]});
-   * `words`: `lookup(skin.words)`; `base`: where the script was loaded from (its `./` imports are written out in full,
+   * `words`: `lookup(rosterFile.words)`; `base`: where the script was loaded from (its `./` imports are written out in full,
    * since the result is not loaded from there). Returns {text, done, missed}; a spot with no name of its mark in the
-   * skin keeps the site's own. Throws when the list is not this script's.
+   * roster file keeps the site's own. Throws when the list is not this script's.
    */
   function apply(text, names, words, base) {
     if (!names || names.format !== FORMAT || !Array.isArray(names.spots)) throw new Error("the list of names is not one this game reads");
@@ -104,11 +104,11 @@
   }
 
   /**
-   * The game's data under a skin. `order`: the site's own data, as its paths were unpacked; `io`: {get, put, drop}
-   * over the game's files; `meta`: the skin's; `files`: the skin's own files; `mark`: of the game's script. After it
-   * the game's files are the ones the skin lists (`meta.pack`), less the ones the game makes itself
-   * (`meta.generated`: the caller makes them from the skin's rosters, or has them kept under `key`). Returns
-   * {stale: the site's data has changed since the skin was made, key: what the made files are kept under, which
+   * The game's data under a roster file. `order`: the site's own data, as its paths were unpacked; `io`: {get, put, drop}
+   * over the game's files; `meta`: the roster file's; `files`: the roster file's own files; `mark`: of the game's script. After it
+   * the game's files are the ones the roster file lists (`meta.pack`), less the ones the game makes itself
+   * (`meta.generated`: the caller makes them from the roster file's rosters, or has them kept under `key`). Returns
+   * {stale: the site's data has changed since the roster file was made, key: what the made files are kept under, which
    * changes when the site's own made files do}.
    */
   function dress(order, io, meta, files, mark) {
@@ -127,7 +127,7 @@
 
   // ---- what this browser keeps ----------------------------------------------------------------------------------
 
-  /** The skin that is on, as the page's flag says: {id, name} or null. */
+  /** The roster file that is on, as the page's flag says: {id, name} or null. */
   function flag() {
     try {
       var v = JSON.parse(root.localStorage.getItem(FLAG) || "null");
@@ -174,38 +174,38 @@
     });
   }
 
-  /** Forget the skin (its careers stay where they are). */
+  /** Forget the roster file (its careers stay where they are). */
   function clear() { return write({ meta: undefined, words: undefined, files: undefined, sources: undefined, cache: undefined }); }
 
   // ---- the page's start -----------------------------------------------------------------------------------------
 
   /**
    * Start the app (the build writes this call into index.html in place of the app's own script tag): as it is, or,
-   * with a skin on, with the skin's names written into it first. Anything that goes wrong before the app runs starts
+   * with a roster file on, with the roster file's names written into it first. Anything that goes wrong before the app runs starts
    * it as it is.
    */
   function boot(entry, names) {
     var url = new URL(entry, document.baseURI).href;
     var asIs = function () { return import(url); };
     if (!flag()) return asIs();        // (a module: it runs once the page has been read, like the script tag it stands for)
-    var skinned = Promise.all([
+    var withRosterFile = Promise.all([
       read(["words"]),
       fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }),
       fetch(new URL(names, document.baseURI).href, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
     ]).then(function (got) {
       if (!got[0].words) throw new Error("no roster file is kept");
       var made = apply(got[1], got[2], lookup(got[0].words), url);
-      root.__skinApp = { done: made.done, missed: made.missed };
+      root.__rosterFileApp = { done: made.done, missed: made.missed };
       return URL.createObjectURL(new Blob([made.text], { type: "text/javascript" }));
     });
-    return skinned.then(function (blob) {
+    return withRosterFile.then(function (blob) {
       return import(blob).catch(function (err) {
-        if (err instanceof SyntaxError) { console.warn("skin:", err); return asIs(); }     // nothing of it ran
+        if (err instanceof SyntaxError) { console.warn("roster file:", err); return asIs(); }     // nothing of it ran
         throw err;
       });
-    }, function (err) { console.warn("skin:", err); return asIs(); });
+    }, function (err) { console.warn("roster file:", err); return asIs(); });
   }
 
-  root.Skin = { FORMAT: FORMAT, DB: DB, FLAG: FLAG, FAILED: FAILED, WORD_MAX: WORD_MAX, hash: hash, tag: tag, plain: plain, lookup: lookup, apply: apply, dress: dress,
+  root.RosterFile = { FORMAT: FORMAT, DB: DB, FLAG: FLAG, FAILED: FAILED, WORD_MAX: WORD_MAX, hash: hash, tag: tag, plain: plain, lookup: lookup, apply: apply, dress: dress,
     flag: flag, read: read, write: write, clear: clear, boot: boot };
 })(typeof self !== "undefined" ? self : globalThis);

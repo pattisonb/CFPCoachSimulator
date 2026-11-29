@@ -1,14 +1,14 @@
-// Proof, in a real browser, that the published site with a skin loaded is the site built with the source names.
+// Proof, in a real browser, that the published site with a roster file loaded is the site built with the source names.
 //
 //     node tools/build_site.ts --generic --out /tmp/site-generic
 //     node tools/build_site.ts --out /tmp/site-real
-//     node tools/make_skin.ts --out /tmp/real-names.skin.json
-//     node tools/skin_compare.ts --generic /tmp/site-generic --real /tmp/site-real --skin /tmp/real-names.skin.json.gz
-//         [--shots DIR]   screenshots of the control, a file that is refused and the loaded skin
+//     node tools/make_roster_file.ts --out /tmp/real-names.roster.json
+//     node tools/roster_file_compare.ts --generic /tmp/site-generic --real /tmp/site-real --roster-file /tmp/real-names.roster.json.gz
+//         [--shots DIR]   screenshots of the control, a file that is refused and the loaded roster file
 //         [--out FILE]    the whole result as JSON        [--weeks N] stop the season after week N (a quick look)
 //
 // It serves both folders as the site is served (the two cross-origin isolation headers, the data pack as brotli),
-// opens the generic one in Chromium (Playwright), loads the skin through the page as a player does (Load a Skin, the
+// opens the generic one in Chromium (Playwright), loads the roster file through the page as a player does (Load a Roster File, the
 // file picker), and then on each site:
 //   - plays the same seeded career through the game's own calls, straight to the page's worker: a new career with
 //     Auto-recruit, a game day, a week, a month, the season, three offseason stages, with every view asked at each
@@ -17,14 +17,14 @@
 //     career's id and the clock;
 //   - opens every section of the career and every tab on it, and reads the page. The text must be the same, and no
 //     lookalike name (every one the swap makes: schools, mascots, stadiums, conferences, bowls, trophies, awards, the
-//     drawn players and coaches) may stand on a page of the skinned site more often than on the other's.
-//     node tools/skin_compare.ts --generic /tmp/site-generic --skin FILE --hostile
-// loads the skin with its names turned into attacks instead: for every spot of both scripts a name that carries the
+//     drawn players and coaches) may stand on a page of the site with a roster file on more often than on the other's.
+//     node tools/roster_file_compare.ts --generic /tmp/site-generic --roster-file FILE --hostile
+// loads the roster file with its names turned into attacks instead: for every spot of both scripts a name that carries the
 // spot's own mark and tries to end the string it is written into and run code (with quotes, which are written
 // escaped; and with a backtick, a backslash, a line break and a template's ${}, which are never written). No code of
-// the skin's may run, in the page or in the game's worker.
+// the roster file's may run, in the page or in the game's worker.
 //
-// It also loads files that are not skins (each must be refused with a sentence), takes the skin off and puts it back
+// It also loads files that are not roster files (each must be refused with a sentence), takes the roster file off and puts it back
 // (the careers of each are kept apart), and exits with 1 when anything differs.
 import fs from "node:fs";
 import http from "node:http";
@@ -40,7 +40,7 @@ const { tables } = await import("./generic/tables.ts");
 const args = process.argv.slice(2);
 const arg = (name, fallback) => { const i = args.indexOf(`--${name}`); return i === -1 ? fallback : args[i + 1]; };
 const SITES = { generic: path.resolve(arg("generic", "")), real: path.resolve(arg("real", "")) };
-const SKIN = path.resolve(arg("skin", ""));
+const ROSTER_FILE = path.resolve(arg("roster-file", ""));
 const SHOTS = arg("shots", null);
 const OUT = arg("out", null);
 const WEEKS = Number(arg("weeks", 20));
@@ -70,15 +70,15 @@ function serve(dir, port): Promise<http.Server> {
 // in the page: the game's worker is kept, so a call can go straight to it, and its calls in flight are counted
 function instrument() {
   const W = window.Worker;
-  const S: Record<string, any> = (window.__skin = { worker: null, ready: false, failed: null, stages: [], next: 1e6, waiters: new Map(), open: new Set() });
+  const S: Record<string, any> = (window.__rosterFile = { worker: null, ready: false, failed: null, stages: [], next: 1e6, waiters: new Map(), open: new Set() });
   (window as any).Worker = function (url, opts) {
     const w = new W(url, opts);
     S.worker = w;
     w.addEventListener("message", (e) => {
       const m = e.data;
       if (m.kind === "loading") { if (S.stages[S.stages.length - 1] !== m.stage) S.stages.push(m.stage); }
-      else if (m.kind === "ready") { S.ready = true; S.skin = m.skin; }
-      else if (m.kind === "fatal" || m.kind === "skin-failed") S.failed = m.message;
+      else if (m.kind === "ready") { S.ready = true; S.roster_file = m.rosterFile; }
+      else if (m.kind === "fatal" || m.kind === "roster-file-failed") S.failed = m.message;
       else if (m.id !== undefined) {
         S.open.delete(m.id);
         const waiter = S.waiters.get(m.id);
@@ -96,13 +96,13 @@ function instrument() {
   });
 }
 
-const ready = (page, ms = 600000) => page.waitForFunction(() => window.__skin && (window.__skin.ready || window.__skin.failed), null, { timeout: ms, polling: 250 });
+const ready = (page, ms = 600000) => page.waitForFunction(() => window.__rosterFile && (window.__rosterFile.ready || window.__rosterFile.failed), null, { timeout: ms, polling: 250 });
 
 async function settle(page, max = 60000) {
   const end = Date.now() + max;
   let quiet = 0;
   while (Date.now() < end && quiet < 4) {
-    quiet = (await page.evaluate(() => window.__skin.open.size)) ? 0 : quiet + 1;
+    quiet = (await page.evaluate(() => window.__rosterFile.open.size)) ? 0 : quiet + 1;
     await sleep(120);
   }
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -256,13 +256,13 @@ function count_all(text, words) {
   return out;
 }
 
-/** The skin with every name of the site's scripts turned into an attack that carries the right mark. */
-async function hostile_skin(skin_json) {
-  await import("../ui/workers/skin.ts");
-  const Skin = globalThis.Skin;
-  const skin = JSON.parse(skin_json);
+/** The roster file with every name of the site's scripts turned into an attack that carries the right mark. */
+async function hostile_roster_file(roster_file_json) {
+  await import("../ui/workers/roster-file.ts");
+  const RosterFile = globalThis.RosterFile;
+  const roster_file = JSON.parse(roster_file_json);
   const page = fs.readFileSync(path.join(SITES.generic, "index.html"), "utf8");
-  const app = /Skin\.boot\("([^"]+)"/.exec(page)[1];
+  const app = /RosterFile\.boot\("([^"]+)"/.exec(page)[1];
   const attacks = [
     (n) => `";self.postMessage({kind:"pwned"});self.__pwned=1;//${n}`, (n) => `';self.postMessage({kind:'pwned'});self.__pwned=1;//${n}`,
     (n) => `\`;self.__pwned=1;//${n}`, (n) => `\${self.__pwned=1}${n}`, (n) => `x\\";self.__pwned=1;//${n}`, (n) => `x\nself.__pwned=1;//${n}`,
@@ -276,20 +276,20 @@ async function hostile_skin(skin_json) {
       const shown = kind === "s" ? raw.replace(/\\(['"])/g, "$1") : raw.replace(/^\./, "");
       const attack = attacks[i % attacks.length];
       let n = 0;
-      while (Skin.tag(attack(n)) !== mark) n++;
-      skin.words[shown] = [attack(n), ...(skin.words[shown] || []).filter((w) => Skin.tag(w) !== mark)];
+      while (RosterFile.tag(attack(n)) !== mark) n++;
+      roster_file.words[shown] = [attack(n), ...(roster_file.words[shown] || []).filter((w) => RosterFile.tag(w) !== mark)];
       made++;
-      if (Skin.plain(attack(n))) plain++;
+      if (RosterFile.plain(attack(n))) plain++;
     });
   }
-  return { text: JSON.stringify({ ...skin, id: "hostile", name: "Hostile" }), made, plain };
+  return { text: JSON.stringify({ ...roster_file, id: "hostile", name: "Hostile" }), made, plain };
 }
 
 async function hostile() {
-  const good = fs.readFileSync(SKIN);
+  const good = fs.readFileSync(ROSTER_FILE);
   const json = good[0] === 0x1f ? (await import("node:zlib")).gunzipSync(good).toString("utf8") : good.toString("utf8");
-  const bad = await hostile_skin(json);
-  say(`a skin of ${bad.made} attacks, one for every spot (${bad.plain} of them plain text with quotes, the rest never written)`);
+  const bad = await hostile_roster_file(json);
+  say(`a roster file of ${bad.made} attacks, one for every spot (${bad.plain} of them plain text with quotes, the rest never written)`);
   const server = await serve(SITES.generic, PORTS.generic);
   const browser = await chromium.launch();
   let wrong = 0;
@@ -299,30 +299,30 @@ async function hostile() {
     page.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));
     await page.addInitScript(instrument);
     await page.addInitScript(() => {
-      const W = window.Worker;      // (over instrument's: a worker that says "pwned" ran the skin's code)
+      const W = window.Worker;      // (over instrument's: a worker that says "pwned" ran the roster file's code)
       (window as any).Worker = function (url, opts) { const w = new W(url, opts); w.addEventListener("message", (e) => { if (e.data && e.data.kind === "pwned") window.__pwned = 2; }); return w; };
       // kept across the page's own restarts
       Object.defineProperty(window, "__pwned", { set(v) { sessionStorage.setItem("pwned", String(v)); }, get() { return sessionStorage.getItem("pwned"); } });
     });
     await page.goto(`http://localhost:${PORTS.generic}/`);
     await ready(page);
-    await page.getByRole("button", { name: "Load a Skin" }).waitFor({ timeout: 30000 });
-    const file = path.join(path.dirname(SKIN), "hostile.skin.json");
+    await page.getByRole("button", { name: "Load a Roster File" }).waitFor({ timeout: 30000 });
+    const file = path.join(path.dirname(ROSTER_FILE), "hostile.roster.json");
     fs.writeFileSync(file, bad.text);
     try {
-      await Promise.all([page.waitForEvent("load", { timeout: 300000 }), page.locator(".skin-control__file").setInputFiles(file)]);
+      await Promise.all([page.waitForEvent("load", { timeout: 300000 }), page.locator(".roster-file-control__file").setInputFiles(file)]);
     } finally { fs.rmSync(file, { force: true }); }
     await ready(page);
     await sleep(3000);
-    // (the game may refuse to start on such names, and take the skin off: then the page has started again)
+    // (the game may refuse to start on such names, and take the roster file off: then the page has started again)
     await ready(page);
-    const got = await page.evaluate(async () => ({ pwned: window.__pwned ?? null, failed: window.__skin.failed, skin: window.__skin.skin, app: window.__skinApp ?? null,
-      flag: window.Skin.flag(), said: (document.querySelector(".home__error") || ({} as any)).innerText || null,
-      teams: window.__skin.ready ? (await window.__call("GET", "/api/teams")).ok : null }));
+    const got = await page.evaluate(async () => ({ pwned: window.__pwned ?? null, failed: window.__rosterFile.failed, roster_file: window.__rosterFile.roster_file, app: window.__rosterFileApp ?? null,
+      flag: window.RosterFile.flag(), said: (document.querySelector(".home__error") || ({} as any)).innerText || null,
+      teams: window.__rosterFile.ready ? (await window.__call("GET", "/api/teams")).ok : null }));
     say(`  ${JSON.stringify(got)}`);
     say(`  page errors: ${errors.length ? errors.join(" | ") : "none"}`);
-    if (got.pwned !== null) { wrong++; say("  THE SKIN'S CODE RAN"); }
-    else say("  no code of the skin's ran");
+    if (got.pwned !== null) { wrong++; say("  THE ROSTER_FILE'S CODE RAN"); }
+    else say("  no code of the roster file's ran");
   } finally {
     await browser.close();
     server.close();
@@ -333,7 +333,7 @@ async function hostile() {
 async function main() {
   if (args.includes("--hostile")) return hostile();
   for (const [k, dir] of Object.entries(SITES)) if (!fs.existsSync(path.join(dir, "index.html"))) throw new Error(`--${k}: no built site at ${dir}`);
-  if (!fs.existsSync(SKIN)) throw new Error(`--skin: no file at ${SKIN}`);
+  if (!fs.existsSync(ROSTER_FILE)) throw new Error(`--roster-file: no file at ${ROSTER_FILE}`);
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const servers = await Promise.all(Object.entries(SITES).map(([k, dir]) => serve(dir, PORTS[k])));
   const browser = await chromium.launch();
@@ -352,19 +352,19 @@ async function main() {
       return { page, base };
     };
 
-    // ---- the generic site: the control, files that are not skins, then the skin ----
+    // ---- the generic site: the control, files that are not roster files, then the roster file ----
     const g = await open("generic");
     await g.page.waitForSelector(".chooser__tile", { timeout: 60000 });
     await settle(g.page);
-    await g.page.getByRole("button", { name: "Load a Skin" }).waitFor({ timeout: 20000 });
+    await g.page.getByRole("button", { name: "Load a Roster File" }).waitFor({ timeout: 20000 });
     const stock = await g.page.evaluate(() => document.querySelector<HTMLElement>(".window").innerText);
-    await shot(g.page, "1-load-a-skin.png");
-    const good = fs.readFileSync(SKIN);
+    await shot(g.page, "1-load-a-roster-file.png");
+    const good = fs.readFileSync(ROSTER_FILE);
     const json = good[0] === 0x1f ? (await import("node:zlib")).gunzipSync(good).toString("utf8") : good.toString("utf8");
     const small = JSON.parse(json);
     const cut = { ...small, files: {}, sources: {}, words: {}, pack: [], generated: [] };
-    const not_skins = {
-      "not JSON": "this is not a skin",
+    const not_roster_files = {
+      "not JSON": "this is not a roster file",
       "another file": JSON.stringify({ hello: 1 }),
       "another format": JSON.stringify({ ...cut, format: 99 }),
       "no name": JSON.stringify({ ...cut, name: "" }),
@@ -374,47 +374,47 @@ async function main() {
       "a file that is not data": JSON.stringify({ ...cut, pack: ["data/bowls.json"], files: { "data/bowls.json": "alert(1)" } }),
       "a cut-off file": json.slice(0, 5000),
     };
-    for (const [what, text] of Object.entries(not_skins)) {
-      await g.page.locator(".skin-control__file").setInputFiles({ name: "skin.json", mimeType: "application/json", buffer: Buffer.from(text) });
+    for (const [what, text] of Object.entries(not_roster_files)) {
+      await g.page.locator(".roster-file-control__file").setInputFiles({ name: "roster.json", mimeType: "application/json", buffer: Buffer.from(text) });
       await g.page.waitForSelector(".home__error", { timeout: 20000 });
       const said = (await g.page.locator(".home__error").innerText()).replace(/\s*Dismiss\s*$/, "").trim();
       result.refused[what] = said;
       say(`  refused (${what}): ${said}`);
       if (!/\.$/.test(said) || /undefined|null|NaN|Error/.test(said)) problem(`the refusal of "${what}" is not a plain sentence: ${said}`);
-      if (await g.page.evaluate(() => !!window.Skin.flag())) problem(`"${what}" was taken as a skin`);
+      if (await g.page.evaluate(() => !!window.RosterFile.flag())) problem(`"${what}" was taken as a roster file`);
       if (what === "another format") await shot(g.page, "3-a-file-that-is-refused.png");
       await g.page.getByRole("button", { name: "Dismiss" }).click();
     }
 
-    say(`loading ${path.basename(SKIN)} (${(good.length / 1e6).toFixed(1)} MB) through the page`);
+    say(`loading ${path.basename(ROSTER_FILE)} (${(good.length / 1e6).toFixed(1)} MB) through the page`);
     const t0 = Date.now();
     await Promise.all([
       g.page.waitForEvent("load", { timeout: 300000 }),
-      g.page.locator(".skin-control__file").setInputFiles(SKIN),
+      g.page.locator(".roster-file-control__file").setInputFiles(ROSTER_FILE),
     ]);
     await ready(g.page);
-    const state = await g.page.evaluate(() => ({ failed: window.__skin.failed, skin: window.__skin.skin, stages: window.__skin.stages, app: window.__skinApp, flag: window.Skin.flag() }));
+    const state = await g.page.evaluate(() => ({ failed: window.__rosterFile.failed, roster_file: window.__rosterFile.roster_file, stages: window.__rosterFile.stages, app: window.__rosterFileApp, flag: window.RosterFile.flag() }));
     say(`  up in ${((Date.now() - t0) / 1000).toFixed(0)} s: ${JSON.stringify(state)}`);
     result.loaded = { seconds: Math.round((Date.now() - t0) / 1000), ...state };
-    if (state.failed || !state.skin) throw new Error(`the skin did not load: ${state.failed}`);
-    if (state.skin.missed || state.skin.stale || !state.app || state.app.missed) problem(`the skin does not fit this build: ${JSON.stringify(state)}`);
-    await g.page.waitForSelector(".skin-control__on", { timeout: 60000 });
+    if (state.failed || !state.roster_file) throw new Error(`the roster file did not load: ${state.failed}`);
+    if (state.roster_file.missed || state.roster_file.stale || !state.app || state.app.missed) problem(`the roster file does not fit this build: ${JSON.stringify(state)}`);
+    await g.page.waitForSelector(".roster-file-control__on", { timeout: 60000 });
     await settle(g.page);
-    await shot(g.page, "2-the-skin-loaded.png");
+    await shot(g.page, "2-the-roster-file-loaded.png");
     // a second start: nothing is made again
     const t1 = Date.now();
     await g.page.reload();
     await ready(g.page);
     result.loaded.again_seconds = Math.round((Date.now() - t1) / 100) / 10;
-    result.loaded.again_stages = await g.page.evaluate(() => window.__skin.stages);
-    if (result.loaded.again_stages.some((s) => /Making/.test(s))) problem("the skin's teams were made again on the second start");
+    result.loaded.again_stages = await g.page.evaluate(() => window.__rosterFile.stages);
+    if (result.loaded.again_stages.some((s) => /Making/.test(s))) problem("the roster file's teams were made again on the second start");
     say(`  a second start: ${result.loaded.again_seconds} s`);
 
     const r = await open("real");
 
     // ---- the same career on each ----
     for (const [kind, site] of [["generic", g], ["real", r]] as [string, any][]) {
-      say(`the career on the ${kind === "generic" ? "generic site with the skin" : "site built with the source names"}`);
+      say(`the career on the ${kind === "generic" ? "generic site with the roster file" : "site built with the source names"}`);
       const t = Date.now();
       result.sites[kind] = await career(site.page, site.base);
       say(`  ${result.sites[kind].answers.length} answers, ${Object.keys(result.sites[kind].pages).length} pages read, ${((Date.now() - t) / 1000).toFixed(0)} s`);
@@ -455,31 +455,31 @@ async function main() {
     await r.page.goto(r.base); await ready(r.page); await r.page.waitForSelector(".chooser__tile"); await settle(r.page);
     const picker = [await g.page.evaluate(() => document.querySelector<HTMLElement>(".window").innerText), await r.page.evaluate(() => document.querySelector<HTMLElement>(".window").innerText)];
     if (picker[0] !== picker[1]) problem("the team picker reads differently");
-    if (picker[0] === stock) problem("the team picker did not change with the skin");
+    if (picker[0] === stock) problem("the team picker did not change with the roster file");
     const left = count_all(picker[0], words), base_left = count_all(picker[1], words);
     for (const [w, n] of left) if (n > (base_left.get(w) || 0)) problem(`a lookalike name is left on the team picker: ${w}`);
 
     // ---- the careers of each are kept apart ----
-    await g.page.getByRole("button", { name: "Remove Skin" }).click();
+    await g.page.getByRole("button", { name: "Remove Roster File" }).click();
     await g.page.waitForEvent("load", { timeout: 60000 });
     await ready(g.page);
     await g.page.waitForSelector(".chooser__tile");
     await settle(g.page);
-    const after = await g.page.evaluate(async () => ({ flag: window.Skin.flag(), skin: window.__skin.skin, seasons: JSON.parse((await window.__call("GET", "/api/seasons")).json).seasons.length, text: document.querySelector<HTMLElement>(".window").innerText }));
+    const after = await g.page.evaluate(async () => ({ flag: window.RosterFile.flag(), roster_file: window.__rosterFile.roster_file, seasons: JSON.parse((await window.__call("GET", "/api/seasons")).json).seasons.length, text: document.querySelector<HTMLElement>(".window").innerText }));
     result.removed = { careers_listed: after.seasons, stock_names_back: after.text === stock };
-    if (after.flag || after.skin || after.seasons !== 0 || after.text !== stock) problem(`after Remove Skin the site is not as it was: ${JSON.stringify({ ...after, text: undefined })}`);
-    await Promise.all([g.page.waitForEvent("load", { timeout: 300000 }), g.page.locator(".skin-control__file").setInputFiles(SKIN)]);
+    if (after.flag || after.roster_file || after.seasons !== 0 || after.text !== stock) problem(`after Remove Roster File the site is not as it was: ${JSON.stringify({ ...after, text: undefined })}`);
+    await Promise.all([g.page.waitForEvent("load", { timeout: 300000 }), g.page.locator(".roster-file-control__file").setInputFiles(ROSTER_FILE)]);
     await ready(g.page);
     const back = await g.page.evaluate(async () => JSON.parse((await window.__call("GET", "/api/seasons")).json).seasons.length);
     result.removed.careers_back = back;
-    if (back !== a.careers) problem(`the skin's careers did not come back with it: ${back} of ${a.careers}`);
-    say(`careers: ${a.careers} under the skin, ${after.seasons} listed with it off, ${back} back when it is loaded again`);
+    if (back !== a.careers) problem(`the roster file's careers did not come back with it: ${back} of ${a.careers}`);
+    say(`careers: ${a.careers} under the roster file, ${after.seasons} listed with it off, ${back} back when it is loaded again`);
   } finally {
     await browser.close();
     for (const s of servers) s.close();
     if (OUT) fs.writeFileSync(OUT, JSON.stringify({ ...result, sites: undefined }, null, 1));
   }
-  say(result.problems.length ? `skin_compare: ${result.problems.length} differences` : "skin_compare: the same");
+  say(result.problems.length ? `roster_file_compare: ${result.problems.length} differences` : "roster_file_compare: the same");
   process.exit(result.problems.length ? 1 : 0);
 }
 

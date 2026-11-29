@@ -1,6 +1,6 @@
-// Skins, the build's side (ui/public/skin.js is the browser's and says what a skin is).
+// Roster files, the build's side (roster-file.js is the browser's and says what a roster file is).
 //
-// The published site's scripts (game.js and the app) carry lookalike names inside their strings. For a skin to put
+// The published site's scripts (game.js and the app) carry lookalike names inside their strings. For a roster file to put
 // other names there, the generic build publishes beside each script a list of the spots where a name stands
 // (`names_map`): it builds the same script from the source rosters' names too, reads both as programs (TypeScript's
 // parser), walks them side by side and, wherever a string differs, records where the lookalike stands, how long it
@@ -8,14 +8,14 @@
 // then proves the list: the published script with the names written in is the other script, token for token, but for
 // the short names the minifier gives local variables.
 //
-// `make` builds a skin file from two staged projects (tools/make_skin.ts).
+// `make` builds a roster file from two staged projects (tools/make_roster_file.ts).
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 
-import "../ui/workers/skin.ts";
+import "../ui/workers/roster-file.ts";
 
-export const Skin = globalThis.Skin;
+export const RosterFile = globalThis.RosterFile;
 
 /** Every swap the scrub makes in source text, turned around: lookalike -> the names it stands for (sorted). */
 export function pairs_of(maps) {
@@ -205,23 +205,23 @@ function finder(pairs) {
 /**
  * The list of names for a published script: `generic` its text, `real` the same script built with the source names,
  * `pairs` from pairs_of. Returns {names: what is published, problems: what could not be listed (the first few, in
- * words), spots, strings}. `names.complete` is false when something could not be listed: a skin then leaves the
+ * words), spots, strings}. `names.complete` is false when something could not be listed: a roster file then leaves the
  * site's own name there.
  */
 export function names_map(ui, generic, real, pairs) {
   const ts = typescript(ui);
   const a = leaves(ts, generic), b = leaves(ts, real);
   const problems = [];
-  const names = { format: Skin.FORMAT, length: generic.length, hash: Skin.hash(generic), complete: false, spots: [], imports: a.imports };
+  const names = { format: RosterFile.FORMAT, length: generic.length, hash: RosterFile.hash(generic), complete: false, spots: [], imports: a.imports };
   if (a.leaves.length !== b.leaves.length) {
     problems.push(`the two scripts are not the same program (${a.leaves.length} pieces and ${b.leaves.length})`);
     return { names, problems };
   }
   const explain = finder(pairs);
   const marks = (made, name) => {
-    const tag = Skin.tag(name);
-    if ((pairs[made] || []).filter((r) => Skin.tag(r) === tag).length !== 1) problems.push(`two names of ${JSON.stringify(made)} share a mark`);
-    if (!Skin.plain(name)) problems.push(`${JSON.stringify(name)} is not plain name text`);
+    const tag = RosterFile.tag(name);
+    if ((pairs[made] || []).filter((r) => RosterFile.tag(r) === tag).length !== 1) problems.push(`two names of ${JSON.stringify(made)} share a mark`);
+    if (!RosterFile.plain(name)) problems.push(`${JSON.stringify(name)} is not plain name text`);
     return tag;
   };
   let strings = 0;
@@ -257,13 +257,13 @@ export function names_map(ui, generic, real, pairs) {
 }
 
 /**
- * Proof of a list: `generic` with the names of `pairs` written in (as the browser writes them, Skin.apply) is `real`
+ * Proof of a list: `generic` with the names of `pairs` written in (as the browser writes them, RosterFile.apply) is `real`
  * piece for piece: the same syntax, numbers, strings and property names, and variables that differ only by a
  * one-to-one renaming. Returns the list of what differs (empty: proven).
  */
 export function check_map(ui, generic, real, names, pairs) {
   const ts = typescript(ui);
-  const made = Skin.apply(generic, names, Skin.lookup(pairs), null);
+  const made = RosterFile.apply(generic, names, RosterFile.lookup(pairs), null);
   const wrong = [];
   if (made.missed) wrong.push(`${made.missed} spots found no name`);
   const a = leaves(ts, made.text).leaves, b = leaves(ts, real).leaves;
@@ -281,7 +281,7 @@ export function check_map(ui, generic, real, names, pairs) {
   return { wrong, spots: made.done, renamed };
 }
 
-// ---- the skin file --------------------------------------------------------------------------------------------
+// ---- the roster file --------------------------------------------------------------------------------------------
 
 function* walk(dir, rel = "") {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((x, y) => (x.name < y.name ? -1 : 1))) {
@@ -291,21 +291,21 @@ function* walk(dir, rel = "") {
 }
 
 /**
- * The skin that gives the published game the names and rosters of the project staged at `real` (tools/build_site.ts
+ * The roster file that gives the published game the names and rosters of the project staged at `real` (tools/build_site.ts
  * `stage`, without the swap). `generic`: the published game's data, {files: its paths in the pack's order, read};
  * `build`: tools/build_site.ts; `maps`: the scrub's (new Maps(ROOT)).
  *
  *   files     what the game reads that differs: path -> text (the real project's)
  *   sources   what only the making of the teams reads (the rosters): path -> text
- *   pack      every path the game's data holds under this skin; `generated`: the ones the game makes itself, in the
- *             browser, from `sources` (so a skin outlives a change to how they are made)
+ *   pack      every path the game's data holds under this roster file; `generated`: the ones the game makes itself, in the
+ *             browser, from `sources` (so a roster file outlives a change to how they are made)
  *   words     lookalike -> names, for the spots in the site's scripts
- *   base      a mark of the site's own data the skin was made beside (the browser says when the site has moved on)
+ *   base      a mark of the site's own data the roster file was made beside (the browser says when the site has moved on)
  */
 export function make(build, generic, real, maps, { id, name, commit }) {
   const read = (f) => fs.readFileSync(path.join(real, f), "utf8");
   const real_pack = build.game_files(read, (dir) => fs.readdirSync(path.join(real, dir)));
-  // (the rosters are files like any other: a skin carries its own, and the browser makes only the league from them)
+  // (the rosters are files like any other: a roster file carries its own, and the browser makes only the league from them)
   const generated = build.GENERATED.filter((f) => real_pack.includes(f) && !build.ROSTERS.includes(f));
   const in_generic = new Set(generic.files);
   const files = {}, sources = {};
@@ -321,10 +321,10 @@ export function make(build, generic, real, maps, { id, name, commit }) {
       if (f.endsWith(".json") && !packed.has(f) && !build.GENERATED.includes(f)) sources[f] = read(f);
     }
   }
-  let base = Skin.hash("");
-  for (const f of generic.files) if (!generated.includes(f)) base = Skin.hash(generic.read(f), Skin.hash(f, base));
+  let base = RosterFile.hash("");
+  for (const f of generic.files) if (!generated.includes(f)) base = RosterFile.hash(generic.read(f), RosterFile.hash(f, base));
   return {
-    skin: "pocket-college-football", format: Skin.FORMAT, id, name, made: { commit, at: new Date().toISOString() },
+    kind: "pocket-college-football", format: RosterFile.FORMAT, id, name, made: { commit, at: new Date().toISOString() },
     base, pack: real_pack, generated, words: pairs_of(maps), files, sources,
   };
 }

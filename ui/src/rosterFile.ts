@@ -1,9 +1,9 @@
-// Skins, the page's side: load one from a file, say which one is on, take it off. A skin gives the game other names
-// and rosters, in this browser only (public/skin.js says what one is and holds the part the game's worker shares;
-// tools/make_skin.ts makes one). Only the published site takes a skin: `npm run dev` already shows the source
+// Roster files, the page's side: load one from a file, say which one is on, take it off. A roster file gives the game other names
+// and rosters, in this browser only (roster-file.js says what one is and holds the part the game's worker shares;
+// tools/make_roster_file.ts makes one). Only the published site takes a roster file: `npm run dev` already shows the source
 // rosters, and there the control is not shown (`available`).
 
-interface SkinRuntime {
+interface RosterFileRuntime {
   FORMAT: number;
   FLAG: string;
   FAILED: string;
@@ -14,50 +14,50 @@ interface SkinRuntime {
 }
 declare global {
   interface Window {
-    Skin?: SkinRuntime;
-    /** how many of the app's own names the skin gave it, and how many it had none for (public/skin.js `boot`) */
-    __skinApp?: { done: number; missed: number };
+    RosterFile?: RosterFileRuntime;
+    /** how many of the app's own names the roster file gave it, and how many it had none for (roster-file.js `boot`) */
+    __rosterFileApp?: { done: number; missed: number };
   }
 }
 
-/** What the running game says of the skin it started with (the worker's "ready"). */
-export interface SkinReport {
+/** What the running game says of the roster file it started with (the worker's "ready"). */
+export interface RosterFileReport {
   id: string;
   name: string;
-  /** the site's data has changed since the skin was made */
+  /** the site's data has changed since the roster file was made */
   stale: boolean;
-  /** names of the site the skin has nothing for */
+  /** names of the site the roster file has nothing for */
   missed: number;
 }
 
 /** *tune* The largest file taken, and the largest it may unpack to, in bytes. */
 const MAX_FILE = 160 << 20;
 const MAX_TEXT = 400 << 20;
-/** *tune* The most files and the most words a skin may hold. */
+/** *tune* The most files and the most words a roster file may hold. */
 const MAX_FILES = 4000;
 const MAX_WORDS = 200000;
 
 const KIND = "pocket-college-football";
 const PATH = /^(?:data|cfb_sim_data)\/[A-Za-z0-9_][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\.json$/;
-const SAVES = ["data/seasons/", "data/coaches/", "data/leagues/"]; // the player's own files: never a skin's
+const SAVES = ["data/seasons/", "data/coaches/", "data/leagues/"]; // the player's own files: never a roster file's
 
 /** A reason a file was not taken, as a sentence for the page. */
-export class SkinError extends Error {}
+export class RosterFileError extends Error {}
 
 const no = (sentence: string): never => {
-  throw new SkinError(sentence);
+  throw new RosterFileError(sentence);
 };
 
-/** Skins can be loaded here: the published site, built with its lists of names. */
-export const available = (): boolean => !!import.meta.env.VITE_SKINS && !!window.Skin;
+/** Roster files can be loaded here: the published site, built with its lists of names. */
+export const available = (): boolean => !!import.meta.env.VITE_ROSTER_FILES && !!window.RosterFile;
 
-/** The skin that is on, or null. */
-export const current = (): { id: string; name: string } | null => (available() ? window.Skin!.flag() : null);
+/** The roster file that is on, or null. */
+export const current = (): { id: string; name: string } | null => (available() ? window.RosterFile!.flag() : null);
 
-/** Why the game took the last skin off by itself, said once. */
+/** Why the game took the last roster file off by itself, said once. */
 export function failure(): string | null {
   try {
-    const key = window.Skin?.FAILED;
+    const key = window.RosterFile?.FAILED;
     if (!key) return null;
     const said = localStorage.getItem(key);
     if (said) localStorage.removeItem(key);
@@ -93,7 +93,7 @@ async function textOf(file: File): Promise<string> {
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const goodPath = (p: string) => PATH.test(p) && !p.includes("..") && !SAVES.some((dir) => p.startsWith(dir));
 
-/** The files of a skin, checked: every path is one of the game's data files and every file is JSON text. */
+/** The files of a roster file, checked: every path is one of the game's data files and every file is JSON text. */
 function filesOf(v: unknown, what: string): Record<string, string> {
   if (!isRecord(v)) return no(`This roster file is damaged: it has no ${what}.`);
   const paths = Object.keys(v);
@@ -107,7 +107,7 @@ function filesOf(v: unknown, what: string): Record<string, string> {
   return v as Record<string, string>;
 }
 
-/** A skin read from a file's text and checked; throws a SkinError that says what is wrong. */
+/** A roster file read from a file's text and checked; throws a RosterFileError that says what is wrong. */
 export function parse(text: string): { meta: Record<string, unknown>; parts: Record<string, unknown> } {
   let doc: unknown;
   try {
@@ -115,8 +115,8 @@ export function parse(text: string): { meta: Record<string, unknown>; parts: Rec
   } catch {
     return no("This file could not be read. A roster file is a .json or .json.gz file.");
   }
-  const S = window.Skin!;
-  if (!isRecord(doc) || doc.skin !== KIND) return no("This file is not a roster file for this game.");
+  const S = window.RosterFile!;
+  if (!isRecord(doc) || doc.kind !== KIND) return no("This file is not a roster file for this game.");
   if (doc.format !== S.FORMAT)
     no(
       `This roster file was made for another version of the game (format ${String(doc.format).slice(0, 8)}, and this one reads format ${S.FORMAT}). Ask for a new one.`,
@@ -135,7 +135,7 @@ export function parse(text: string): { meta: Record<string, unknown>; parts: Rec
   if (!Object.keys(files).every((p) => pack.includes(p)))
     no("This roster file is damaged: its list of files cannot be read.");
   if (!isRecord(words)) return no("This roster file is damaged: it has no names.");
-  // the names: kept only where they are plain name text (public/skin.js writes no other into the game)
+  // the names: kept only where they are plain name text (roster-file.js writes no other into the game)
   const kept: Record<string, string[]> = Object.create(null);
   let count = 0;
   for (const shown of Object.keys(words)) {
@@ -159,20 +159,20 @@ export function parse(text: string): { meta: Record<string, unknown>; parts: Rec
   return { meta, parts: { words: kept, files, sources } };
 }
 
-/** Load the skin in `file` and turn it on. The page must be reloaded after: the game starts again on the skin. */
+/** Load the roster file in `file` and turn it on. The page must be reloaded after: the game starts again on the roster file. */
 export async function install(file: File): Promise<void> {
-  const S = window.Skin;
+  const S = window.RosterFile;
   if (!available() || !S) return no("This version of the game does not take a roster file.");
   let text: string;
   try {
     text = await textOf(file);
   } catch (e) {
-    if (e instanceof SkinError) throw e;
+    if (e instanceof RosterFileError) throw e;
     return no("This file could not be read. A roster file is a .json or .json.gz file.");
   }
   const { meta, parts } = parse(text);
   try {
-    localStorage.removeItem(S.FLAG); // off while it is written: a half-kept skin is never started
+    localStorage.removeItem(S.FLAG); // off while it is written: a half-kept roster file is never started
     await S.write({ ...parts, cache: undefined, meta });
     localStorage.setItem(S.FLAG, JSON.stringify({ id: meta.id, name: meta.name }));
   } catch {
@@ -180,9 +180,9 @@ export async function install(file: File): Promise<void> {
   }
 }
 
-/** Take the skin off. Its careers are kept, and show again when the skin is loaded again. Reload after. */
+/** Take the roster file off. Its careers are kept, and show again when the roster file is loaded again. Reload after. */
 export async function remove(): Promise<void> {
-  const S = window.Skin;
+  const S = window.RosterFile;
   if (!S) return;
   try {
     localStorage.removeItem(S.FLAG);
@@ -196,11 +196,11 @@ export async function remove(): Promise<void> {
   }
 }
 
-/** The game could not start on the skin: it is taken off, with the reason kept for the page to say once. */
+/** The game could not start on the roster file: it is taken off, with the reason kept for the page to say once. */
 export async function fail(reason: string): Promise<void> {
   await remove();
   try {
-    if (window.Skin) localStorage.setItem(window.Skin.FAILED, reason);
+    if (window.RosterFile) localStorage.setItem(window.RosterFile.FAILED, reason);
   } catch {
     // nowhere to keep the reason
   }
