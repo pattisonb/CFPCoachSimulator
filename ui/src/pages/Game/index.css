@@ -327,3 +327,72 @@
 :root[data-theme="school"] .game__main > .coach-badge {
   box-shadow: 6px 6px 0 var(--team-2, var(--shadow));
 }
+
+/* ---- the School theme's cards (the player: as on the Office, every page; a card is never white unless it is another
+   team's or a player not on your team): each card your first color, written in its ink. The tokens are swapped on the
+   card, so all it holds follows; the words on the page around the cards stay in the page's ink. Left white: the pages
+   of other teams and of players not yours (recruits, prospects, other programs, scores, bowls, the bracket, awards, a
+   player's own window). Specificity 0: a card's own colors (a state, a highlight) still win. ---- */
+:where(
+    :root[data-theme="school"]
+      .game__body
+      :is(
+        .panel,
+        .off__wait,
+        .off__step,
+        .off-card,
+        .dev-card,
+        .dev__chart,
+        .grew__tile,
+        .next-game,
+        .ath-card__opt,
+        .hq__empty,
+        .hq-card,
+        .hq-entry,
+        .hq-drawer,
+        .depth__team,
+        .staff__total,
+        .scout,
+        .report,
+        .finds,
+        .staff__empty,
+        .staff__map,
+        .standings__bar,
+        .compact,
+        .full__table,
+        .stats__empty,
+        .stats__more,
+        .stats__teams,
+        .sched-banner,
+        .sched-table,
+        .recap__grade,
+        .recap__nums > div,
+        .rankings__empty,
+        .sgrade
+      ):not(
+        :is(
+            .recruiting,
+            .prospects,
+            .recruit-file,
+            .classes,
+            .programs,
+            .scores,
+            .bowls,
+            .bracket,
+            .aw__scroll,
+            .player-view,
+            .resume
+          )
+          *
+      )
+  ) {
+  --paper-hi: var(--team, #fff);
+  --paper: var(--team, #fff);
+  --ink: var(--team-on, #37352f);
+  --ink-soft: color-mix(in srgb, var(--team-on, #37352f) 78%, var(--team, #fff));
+  --line-soft: color-mix(in srgb, var(--team-on, #37352f) 22%, var(--team, #fff));
+  --tile: color-mix(in srgb, var(--team-on, #37352f) 12%, var(--team, #fff));
+  --shadow-soft: color-mix(in srgb, #000 30%, var(--team, #000));
+
+  color: var(--ink);
+}
