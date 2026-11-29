@@ -331,8 +331,9 @@
 /* ---- the School theme's cards (the player: as on the Office, every page; a card is never white unless it is another
    team's or a player not on your team): each card your first color, written in its ink. The tokens are swapped on the
    card, so all it holds follows; the words on the page around the cards stay in the page's ink. Left white: the pages
-   of other teams and of players not yours (recruits, prospects, other programs, scores, bowls, the bracket, awards, a
-   player's own window). Specificity 0: a card's own colors (a state, a highlight) still win. ---- */
+   and rows of other teams and of players not yours (recruits, prospects, other programs, scores, bowls, the bracket,
+   awards, standings, stats, the polls, the Recap's lists of the country, a player's own window). Specificity 0: a
+   card's own colors (a state, a highlight) still win. ---- */
 :where(
     :root[data-theme="school"]
       .game__body
@@ -358,16 +359,10 @@
         .staff__empty,
         .staff__map,
         .standings__bar,
-        .compact,
-        .full__table,
-        .stats__empty,
-        .stats__more,
-        .stats__teams,
         .sched-banner,
         .sched-table,
         .recap__grade,
         .recap__nums > div,
-        .rankings__empty,
         .sgrade
       ):not(
         :is(
@@ -380,6 +375,10 @@
             .bowls,
             .bracket,
             .aw__scroll,
+            .standings,
+            .stats,
+            .rankings,
+            .recap__cards,
             .player-view,
             .resume
           )
