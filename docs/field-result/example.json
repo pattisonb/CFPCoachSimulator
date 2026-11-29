@@ -1,0 +1,1435 @@
+{
+  "format": 1,
+  "source": "field",
+  "event_id": "401858432",
+  "season_year": 2026,
+  "week": 2,
+  "home": {
+    "team": "ohio-state",
+    "score": 58,
+    "quarters": [
+      10,
+      24,
+      14,
+      10
+    ],
+    "overtime": [],
+    "team_stats": {
+      "Pass Attempts": 37,
+      "Completions": 27,
+      "Pass Yards": 365,
+      "Interceptions Thrown": 0,
+      "Sacks Taken": 1,
+      "Carries": 38,
+      "Rush Yards": 166,
+      "Fumbles": 2,
+      "Receptions": 27,
+      "Receiving Yards": 365,
+      "Targets": 35,
+      "Passing Touchdowns": 4,
+      "Receiving Touchdowns": 4,
+      "Rushing Touchdowns": 2,
+      "Solo Tackles": 28,
+      "Assisted Tackles": 38,
+      "Sacks": 2,
+      "Interceptions": 3,
+      "Forced Fumbles": 1,
+      "PATs Made": 7,
+      "PATS Attempted": 7,
+      "Field Goals Made": 3,
+      "Field Goals Attempted": 4,
+      "Punts": 1,
+      "Punt Yards": 44,
+      "Punt Net Yards": 44,
+      "Kickoff Returns": 1,
+      "Kickoff Return Yards": 24,
+      "Kickoff Return Touchdowns": 0,
+      "Punt Returns": 2,
+      "Punt Return Yards": 10,
+      "Punt Return Touchdowns": 0,
+      "Defensive Touchdowns": 1,
+      "Fumble Recoveries": 0,
+      "Fumble Return Yards": 0,
+      "Interception Return Yards": 69,
+      "Blocked Kicks": 0,
+      "Blocked Punts": 0,
+      "Safeties": 0
+    },
+    "team_events": {
+      "kickoff_return_touchdowns": 0,
+      "blocked_kicks": 0,
+      "blocked_punts": 0,
+      "safeties": 0,
+      "fumbles_lost": 0,
+      "penalties": 5,
+      "penalty_yards": 59,
+      "third_downs": 11,
+      "third_down_conversions": 5,
+      "red_zone_trips": 5,
+      "red_zone_scores": 5,
+      "red_zone_touchdowns": 4,
+      "first_downs": 25,
+      "fourth_down_attempts": 1,
+      "fourth_down_conversions": 0
+    },
+    "players": [
+      {
+        "slug": "jeremiah-smith",
+        "name": "Jeremiah Smith",
+        "position": "WR",
+        "stats": {
+          "receptions": 12,
+          "receiving_yards": 182,
+          "targets": 13,
+          "receiving_touchdowns": 3,
+          "games_started": 1,
+          "snaps": 51,
+          "long_reception": 46,
+          "explosive_catches": 3,
+          "receiving_first_downs": 9
+        }
+      },
+      {
+        "slug": "julian-sayin",
+        "name": "Julian Sayin",
+        "position": "QB",
+        "stats": {
+          "pass_attempts": 37,
+          "completions": 27,
+          "pass_yards": 365,
+          "sacks_taken": 1,
+          "carries": 4,
+          "rush_yards": 8,
+          "passing_touchdowns": 4,
+          "games_started": 1,
+          "snaps": 77,
+          "long_rush": 7,
+          "long_pass": 46,
+          "passing_first_downs": 17,
+          "passing_conversions": 3
+        }
+      },
+      {
+        "slug": "luke-montgomery",
+        "name": "Luke Montgomery",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 82
+        }
+      },
+      {
+        "slug": "bo-jackson",
+        "name": "Bo Jackson",
+        "position": "RB",
+        "stats": {
+          "carries": 19,
+          "rush_yards": 84,
+          "targets": 1,
+          "rushing_touchdowns": 1,
+          "games_started": 1,
+          "snaps": 40,
+          "long_rush": 10,
+          "rushing_first_downs": 5,
+          "rushing_conversions": 1
+        }
+      },
+      {
+        "slug": "austin-siereveld",
+        "name": "Austin Siereveld",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 77
+        }
+      },
+      {
+        "slug": "carson-hinzman",
+        "name": "Carson Hinzman",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 77,
+          "sacks_allowed": 1,
+          "stuffs_allowed": 1,
+          "pressures_allowed": 1
+        }
+      },
+      {
+        "slug": "phillip-daniels",
+        "name": "Phillip Daniels",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 11
+        }
+      },
+      {
+        "slug": "connor-hawkins",
+        "name": "Connor Hawkins",
+        "position": "K",
+        "stats": {
+          "fg_attempted": 4,
+          "fg_made": 3,
+          "pat_attempts": 7,
+          "pat_made": 7,
+          "games_started": 1,
+          "snaps": 82,
+          "fg_40_att": 3,
+          "fg_40_made": 2,
+          "long_fg": 43,
+          "fg_short_att": 1,
+          "fg_short_made": 1
+        }
+      },
+      {
+        "slug": "nate-roberts",
+        "name": "Nate Roberts",
+        "position": "TE",
+        "stats": {
+          "receptions": 2,
+          "receiving_yards": 17,
+          "targets": 3,
+          "games_started": 1,
+          "snaps": 50,
+          "long_reception": 9,
+          "receiving_first_downs": 1,
+          "pressures_allowed": 1
+        }
+      },
+      {
+        "slug": "ian-moore",
+        "name": "Ian Moore",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 77
+        }
+      },
+      {
+        "slug": "joe-mcguire",
+        "name": "Joe McGuire",
+        "position": "P",
+        "stats": {
+          "punts": 1,
+          "punt_yards": 44,
+          "games_started": 1,
+          "snaps": 82,
+          "punt_net_yards": 44,
+          "long_punt": 44
+        }
+      },
+      {
+        "slug": "devin-mccuin",
+        "name": "Devin McCuin",
+        "position": "WR",
+        "stats": {
+          "receptions": 1,
+          "receiving_yards": 3,
+          "targets": 3,
+          "receiving_touchdowns": 1,
+          "games_started": 1,
+          "snaps": 49,
+          "long_reception": 3
+        }
+      },
+      {
+        "slug": "ja-kobi-jackson",
+        "name": "Ja'Kobi Jackson",
+        "position": "RB",
+        "stats": {
+          "carries": 4,
+          "rush_yards": 20,
+          "rushing_touchdowns": 1,
+          "snaps": 21,
+          "long_rush": 7,
+          "rushing_first_downs": 1,
+          "rushing_conversions": 1
+        }
+      },
+      {
+        "slug": "mason-williams",
+        "name": "Mason Williams",
+        "position": "TE",
+        "stats": {
+          "receptions": 1,
+          "receiving_yards": 46,
+          "targets": 1,
+          "snaps": 25,
+          "long_reception": 46,
+          "explosive_catches": 1,
+          "receiving_first_downs": 1
+        }
+      },
+      {
+        "slug": "sam-greer",
+        "name": "Sam Greer",
+        "position": "OL",
+        "stats": {
+          "snaps": 71,
+          "pressures_allowed": 1,
+          "stuffs_allowed": 1
+        }
+      },
+      {
+        "slug": "max-riley",
+        "name": "Max Riley",
+        "position": "OL",
+        "stats": {
+          "snaps": 8
+        }
+      },
+      {
+        "slug": "gabe-vansickle",
+        "name": "Gabe VanSickle",
+        "position": "OL",
+        "stats": {
+          "snaps": 5
+        }
+      },
+      {
+        "slug": "vasean-washington",
+        "name": "Vasean Washington",
+        "position": "OL",
+        "stats": {
+          "snaps": 5
+        }
+      },
+      {
+        "slug": "luke-fahey",
+        "name": "Luke Fahey",
+        "position": "QB",
+        "stats": {
+          "snaps": 5
+        }
+      },
+      {
+        "slug": "chris-henry-jr",
+        "name": "Chris Henry Jr.",
+        "position": "WR",
+        "stats": {
+          "receptions": 2,
+          "receiving_yards": 14,
+          "targets": 2,
+          "games_started": 1,
+          "snaps": 33,
+          "long_reception": 9,
+          "receiving_first_downs": 1
+        }
+      },
+      {
+        "slug": "isaiah-west",
+        "name": "Isaiah West",
+        "position": "RB",
+        "stats": {
+          "carries": 6,
+          "rush_yards": 29,
+          "receptions": 3,
+          "receiving_yards": 11,
+          "targets": 3,
+          "snaps": 19,
+          "long_rush": 6,
+          "long_reception": 4,
+          "receiving_first_downs": 1,
+          "rushing_first_downs": 3
+        }
+      },
+      {
+        "slug": "hunter-welcing",
+        "name": "Hunter Welcing",
+        "position": "TE",
+        "stats": {
+          "receptions": 1,
+          "receiving_yards": 16,
+          "targets": 1,
+          "snaps": 33,
+          "long_reception": 16,
+          "receiving_first_downs": 1
+        }
+      },
+      {
+        "slug": "brandon-inniss",
+        "name": "Brandon Inniss",
+        "position": "WR",
+        "stats": {
+          "punt_returns": 2,
+          "punt_return_yards": 10,
+          "snaps": 8,
+          "long_punt_return": 7
+        }
+      },
+      {
+        "slug": "anthony-rogers",
+        "name": "Anthony Rogers",
+        "position": "RB",
+        "stats": {
+          "carries": 5,
+          "rush_yards": 25,
+          "fumbles": 2,
+          "snaps": 11,
+          "long_rush": 11,
+          "rushing_first_downs": 1
+        }
+      },
+      {
+        "slug": "phillip-bell",
+        "name": "Phillip Bell",
+        "position": "WR",
+        "stats": {
+          "receptions": 2,
+          "receiving_yards": 11,
+          "targets": 2,
+          "snaps": 31,
+          "long_reception": 8,
+          "receiving_first_downs": 1
+        }
+      },
+      {
+        "slug": "brock-boyd",
+        "name": "Brock Boyd",
+        "position": "WR",
+        "stats": {
+          "receptions": 1,
+          "receiving_yards": 6,
+          "targets": 4,
+          "snaps": 24,
+          "long_reception": 6
+        }
+      },
+      {
+        "slug": "kyle-parker",
+        "name": "Kyle Parker",
+        "position": "WR",
+        "stats": {
+          "receptions": 2,
+          "receiving_yards": 59,
+          "targets": 2,
+          "kickoff_returns": 1,
+          "kickoff_return_yards": 24,
+          "snaps": 12,
+          "long_reception": 41,
+          "receiving_first_downs": 2,
+          "explosive_catches": 1,
+          "long_kickoff_return": 24
+        }
+      },
+      {
+        "slug": "payton-pierce",
+        "name": "Payton Pierce",
+        "position": "MLB",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 3,
+          "games_started": 1,
+          "snaps": 44
+        }
+      },
+      {
+        "slug": "riley-pettijohn",
+        "name": "Riley Pettijohn",
+        "position": "ROLB",
+        "stats": {
+          "solo_tackles": 3,
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 42
+        }
+      },
+      {
+        "slug": "kenyatta-jackson-jr",
+        "name": "Kenyatta Jackson Jr.",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 2,
+          "sacks": 0.5,
+          "games_started": 1,
+          "snaps": 49,
+          "hurries": 5,
+          "tackles_for_loss": 1.5
+        }
+      },
+      {
+        "slug": "jermaine-mathews-jr",
+        "name": "Jermaine Mathews Jr.",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 3,
+          "interceptions": 1,
+          "interception_return_yards": 18,
+          "games_started": 1,
+          "snaps": 40,
+          "passes_defended": 2
+        }
+      },
+      {
+        "slug": "terry-moore",
+        "name": "Terry Moore",
+        "position": "S",
+        "stats": {
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 19,
+          "tackles_for_loss": 1
+        }
+      },
+      {
+        "slug": "eddrick-houston",
+        "name": "Eddrick Houston",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 49,
+          "hurries": 4,
+          "tackles_for_loss": 1
+        }
+      },
+      {
+        "slug": "earl-little-jr",
+        "name": "Earl Little Jr.",
+        "position": "S",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 6,
+          "forced_fumbles": 1,
+          "games_started": 1,
+          "snaps": 62,
+          "tackles_for_loss": 1
+        }
+      },
+      {
+        "slug": "qua-russaw",
+        "name": "Qua Russaw",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 3,
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 49,
+          "hurries": 1,
+          "tackles_for_loss": 1
+        }
+      },
+      {
+        "slug": "christian-alliegro",
+        "name": "Christian Alliegro",
+        "position": "ROLB",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 1,
+          "snaps": 28
+        }
+      },
+      {
+        "slug": "tarvos-alford",
+        "name": "Tarvos Alford",
+        "position": "MLB",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 2,
+          "snaps": 19
+        }
+      },
+      {
+        "slug": "jaylen-mcclain",
+        "name": "Jaylen McClain",
+        "position": "S",
+        "stats": {
+          "solo_tackles": 3,
+          "assisted_tackles": 5,
+          "sacks": 0.5,
+          "snaps": 47,
+          "tackles_for_loss": 0.5,
+          "passes_defended": 1
+        }
+      },
+      {
+        "slug": "devin-sanchez",
+        "name": "Devin Sanchez",
+        "position": "CB",
+        "stats": {
+          "interceptions": 1,
+          "defensive_touchdowns": 1,
+          "interception_return_yards": 44,
+          "games_started": 1,
+          "snaps": 32,
+          "passes_defended": 1
+        }
+      },
+      {
+        "slug": "beau-atkinson",
+        "name": "Beau Atkinson",
+        "position": "DL",
+        "stats": {
+          "snaps": 15
+        }
+      },
+      {
+        "slug": "zion-grady",
+        "name": "Zion Grady",
+        "position": "DL",
+        "stats": {
+          "assisted_tackles": 1,
+          "snaps": 15,
+          "hurries": 2
+        }
+      },
+      {
+        "slug": "jason-moore",
+        "name": "Jason Moore",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 3,
+          "sacks": 1,
+          "games_started": 1,
+          "snaps": 49,
+          "hurries": 1,
+          "tackles_for_loss": 1
+        }
+      },
+      {
+        "slug": "jay-timmons",
+        "name": "Jay Timmons",
+        "position": "CB",
+        "stats": {
+          "assisted_tackles": 1,
+          "games_started": 1,
+          "snaps": 37
+        }
+      },
+      {
+        "slug": "will-smith-jr",
+        "name": "Will Smith Jr.",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 1,
+          "snaps": 15
+        }
+      },
+      {
+        "slug": "khary-wilder",
+        "name": "Khary Wilder",
+        "position": "DL",
+        "stats": {
+          "assisted_tackles": 1,
+          "snaps": 15
+        }
+      },
+      {
+        "slug": "john-walker",
+        "name": "John Walker",
+        "position": "DL",
+        "stats": {
+          "assisted_tackles": 1
+        }
+      },
+      {
+        "slug": "cam-calhoun",
+        "name": "Cam Calhoun",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 1,
+          "interceptions": 1,
+          "interception_return_yards": 7,
+          "snaps": 35,
+          "passes_defended": 2
+        }
+      },
+      {
+        "slug": "dominick-kelly",
+        "name": "Dominick Kelly",
+        "position": "CB",
+        "stats": {
+          "assisted_tackles": 1,
+          "snaps": 32
+        }
+      },
+      {
+        "slug": "jordan-thomas-ohio-state",
+        "name": "Jordan Thomas",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 3,
+          "assisted_tackles": 1,
+          "snaps": 11
+        }
+      },
+      {
+        "slug": "damari-simeon",
+        "name": "Damari Simeon",
+        "position": "DL",
+        "stats": {
+          "assisted_tackles": 1
+        }
+      }
+    ],
+    "injuries": [
+      {
+        "slug": "phillip-daniels",
+        "name": "Phillip Daniels",
+        "position": "OL",
+        "weeks": 1,
+        "type": "concussion"
+      },
+      {
+        "slug": "terry-moore",
+        "name": "Terry Moore",
+        "position": "S",
+        "weeks": 0,
+        "type": "ankle sprain"
+      }
+    ]
+  },
+  "away": {
+    "team": "ball-state",
+    "score": 14,
+    "quarters": [
+      0,
+      7,
+      0,
+      7
+    ],
+    "overtime": [],
+    "team_stats": {
+      "Pass Attempts": 29,
+      "Completions": 14,
+      "Pass Yards": 123,
+      "Interceptions Thrown": 3,
+      "Sacks Taken": 2,
+      "Carries": 28,
+      "Rush Yards": 117,
+      "Fumbles": 1,
+      "Receptions": 14,
+      "Receiving Yards": 123,
+      "Targets": 27,
+      "Passing Touchdowns": 1,
+      "Receiving Touchdowns": 1,
+      "Rushing Touchdowns": 1,
+      "Solo Tackles": 37,
+      "Assisted Tackles": 40,
+      "Sacks": 1,
+      "Interceptions": 0,
+      "Forced Fumbles": 1,
+      "PATs Made": 2,
+      "PATS Attempted": 2,
+      "Field Goals Made": 0,
+      "Field Goals Attempted": 1,
+      "Punts": 5,
+      "Punt Yards": 191,
+      "Punt Net Yards": 181,
+      "Kickoff Returns": 5,
+      "Kickoff Return Yards": 136,
+      "Kickoff Return Touchdowns": 0,
+      "Punt Returns": 0,
+      "Punt Return Yards": 0,
+      "Punt Return Touchdowns": 0,
+      "Defensive Touchdowns": 0,
+      "Fumble Recoveries": 0,
+      "Fumble Return Yards": 0,
+      "Interception Return Yards": 0,
+      "Blocked Kicks": 0,
+      "Blocked Punts": 0,
+      "Safeties": 0
+    },
+    "team_events": {
+      "kickoff_return_touchdowns": 0,
+      "blocked_kicks": 0,
+      "blocked_punts": 0,
+      "safeties": 0,
+      "fumbles_lost": 0,
+      "penalties": 5,
+      "penalty_yards": 58,
+      "third_downs": 16,
+      "third_down_conversions": 5,
+      "red_zone_trips": 2,
+      "red_zone_scores": 2,
+      "red_zone_touchdowns": 2,
+      "first_downs": 10,
+      "fourth_down_attempts": 2,
+      "fourth_down_conversions": 0,
+      "timeouts_used": 4
+    },
+    "players": [
+      {
+        "slug": "donovan-hamilton",
+        "name": "Donovan Hamilton",
+        "position": "WR",
+        "stats": {
+          "targets": 2,
+          "games_started": 1,
+          "snaps": 31
+        }
+      },
+      {
+        "slug": "tj-horton",
+        "name": "TJ Horton",
+        "position": "RB",
+        "stats": {
+          "carries": 8,
+          "rush_yards": 46,
+          "receptions": 2,
+          "receiving_yards": 8,
+          "targets": 3,
+          "rushing_touchdowns": 1,
+          "games_started": 1,
+          "snaps": 23,
+          "long_rush": 25,
+          "explosive_runs": 1,
+          "rushing_first_downs": 2,
+          "long_reception": 5
+        }
+      },
+      {
+        "slug": "chris-hood",
+        "name": "Chris Hood",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 50,
+          "stuffs_allowed": 1
+        }
+      },
+      {
+        "slug": "jacob-jeudy",
+        "name": "Jacob Jeudy",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 49,
+          "stuffs_allowed": 1,
+          "key_blocks": 1,
+          "pressures_allowed": 2
+        }
+      },
+      {
+        "slug": "zach-bandy",
+        "name": "Zach Bandy",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 49,
+          "pressures_allowed": 5,
+          "key_blocks": 1,
+          "stuffs_allowed": 1
+        }
+      },
+      {
+        "slug": "tristan-cook",
+        "name": "Tristan Cook",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 49,
+          "pressures_allowed": 1,
+          "sacks_allowed": 2
+        }
+      },
+      {
+        "slug": "keldric-luster",
+        "name": "Keldric Luster",
+        "position": "QB",
+        "stats": {
+          "pass_attempts": 22,
+          "completions": 10,
+          "pass_yards": 69,
+          "interceptions_thrown": 3,
+          "sacks_taken": 2,
+          "carries": 5,
+          "rush_yards": 15,
+          "fumbles": 1,
+          "games_started": 1,
+          "snaps": 49,
+          "long_rush": 3,
+          "long_pass": 14,
+          "passing_first_downs": 2,
+          "passing_conversions": 1,
+          "rushing_first_downs": 1,
+          "rushing_conversions": 1
+        }
+      },
+      {
+        "slug": "tate-hoover",
+        "name": "Tate Hoover",
+        "position": "TE",
+        "stats": {
+          "receptions": 2,
+          "receiving_yards": 23,
+          "targets": 3,
+          "games_started": 1,
+          "snaps": 41,
+          "long_reception": 12,
+          "receiving_first_downs": 2
+        }
+      },
+      {
+        "slug": "cole-stumbaugh",
+        "name": "Cole Stumbaugh",
+        "position": "P",
+        "stats": {
+          "punts": 5,
+          "punt_yards": 191,
+          "games_started": 1,
+          "snaps": 64,
+          "punt_net_yards": 181,
+          "long_punt": 49,
+          "punts_inside_20": 2
+        }
+      },
+      {
+        "slug": "cole-mosier",
+        "name": "Cole Mosier",
+        "position": "OL",
+        "stats": {
+          "games_started": 1,
+          "snaps": 49,
+          "pressures_allowed": 3,
+          "stuffs_allowed": 3
+        }
+      },
+      {
+        "slug": "brody-boehm",
+        "name": "Brody Boehm",
+        "position": "K",
+        "stats": {
+          "fg_attempted": 1,
+          "pat_attempts": 2,
+          "pat_made": 2,
+          "games_started": 1,
+          "snaps": 64,
+          "fg_40_att": 1
+        }
+      },
+      {
+        "slug": "jalen-bonds",
+        "name": "Jalen Bonds",
+        "position": "RB",
+        "stats": {
+          "carries": 7,
+          "rush_yards": 43,
+          "receptions": 1,
+          "receiving_yards": 3,
+          "targets": 2,
+          "snaps": 33,
+          "long_rush": 38,
+          "explosive_runs": 1,
+          "rushing_first_downs": 2,
+          "long_reception": 3,
+          "rushing_conversions": 1
+        }
+      },
+      {
+        "slug": "jamarion-mcdougle",
+        "name": "Jamarion McDougle",
+        "position": "WR",
+        "stats": {
+          "targets": 5,
+          "kickoff_returns": 5,
+          "kickoff_return_yards": 136,
+          "games_started": 1,
+          "snaps": 45,
+          "long_kickoff_return": 33
+        }
+      },
+      {
+        "slug": "misael-sandoval",
+        "name": "Misael Sandoval",
+        "position": "OL",
+        "stats": {
+          "snaps": 16
+        }
+      },
+      {
+        "slug": "luke-dalton",
+        "name": "Luke Dalton",
+        "position": "OL",
+        "stats": {
+          "snaps": 15
+        }
+      },
+      {
+        "slug": "tyler-mizzell",
+        "name": "Tyler Mizzell",
+        "position": "QB",
+        "stats": {
+          "pass_attempts": 7,
+          "completions": 4,
+          "pass_yards": 54,
+          "carries": 2,
+          "passing_touchdowns": 1,
+          "snaps": 15,
+          "long_pass": 42,
+          "long_rush": 2,
+          "rushing_first_downs": 1,
+          "rushing_conversions": 1,
+          "passing_first_downs": 1,
+          "passing_conversions": 1
+        }
+      },
+      {
+        "slug": "maxwell-wentz",
+        "name": "Maxwell Wentz",
+        "position": "OL",
+        "stats": {
+          "snaps": 15,
+          "pressures_allowed": 1
+        }
+      },
+      {
+        "slug": "alex-scherle",
+        "name": "Alex Scherle",
+        "position": "TE",
+        "stats": {
+          "receptions": 2,
+          "receiving_yards": 10,
+          "targets": 2,
+          "receiving_touchdowns": 1,
+          "snaps": 44,
+          "long_reception": 5,
+          "pressures_allowed": 1
+        }
+      },
+      {
+        "slug": "mikey-varon",
+        "name": "Mikey Varon",
+        "position": "OL",
+        "stats": {
+          "snaps": 15
+        }
+      },
+      {
+        "slug": "jackson-ruess",
+        "name": "Jackson Ruess",
+        "position": "OL",
+        "stats": {
+          "snaps": 15
+        }
+      },
+      {
+        "slug": "jabari-smith-jr",
+        "name": "Jabari Smith Jr.",
+        "position": "WR",
+        "stats": {
+          "carries": 1,
+          "rush_yards": 1,
+          "receptions": 1,
+          "receiving_yards": 3,
+          "targets": 3,
+          "games_started": 1,
+          "snaps": 27,
+          "long_rush": 1,
+          "long_reception": 3
+        }
+      },
+      {
+        "slug": "sean-ward",
+        "name": "Sean Ward",
+        "position": "TE",
+        "stats": {
+          "snaps": 3
+        }
+      },
+      {
+        "slug": "elijah-jackson",
+        "name": "Elijah Jackson",
+        "position": "RB",
+        "stats": {
+          "carries": 5,
+          "rush_yards": 12,
+          "snaps": 13,
+          "long_rush": 5
+        }
+      },
+      {
+        "slug": "isaiah-thacker",
+        "name": "Isaiah Thacker",
+        "position": "WR",
+        "stats": {
+          "receptions": 2,
+          "receiving_yards": 11,
+          "targets": 3,
+          "snaps": 23,
+          "long_reception": 9
+        }
+      },
+      {
+        "slug": "cj-nelson",
+        "name": "CJ Nelson",
+        "position": "WR",
+        "stats": {
+          "receptions": 3,
+          "receiving_yards": 61,
+          "targets": 3,
+          "snaps": 26,
+          "long_reception": 42,
+          "explosive_catches": 1,
+          "receiving_first_downs": 1
+        }
+      },
+      {
+        "slug": "eli-hohlt",
+        "name": "Eli Hohlt",
+        "position": "WR",
+        "stats": {
+          "receptions": 1,
+          "receiving_yards": 4,
+          "targets": 1,
+          "snaps": 9,
+          "long_reception": 4
+        }
+      },
+      {
+        "slug": "kaleb-stewart",
+        "name": "Kaleb Stewart",
+        "position": "ROLB",
+        "stats": {
+          "solo_tackles": 3,
+          "assisted_tackles": 4,
+          "games_started": 1,
+          "snaps": 82,
+          "tackles_for_loss": 1
+        }
+      },
+      {
+        "slug": "mikeah-webster",
+        "name": "Mikeah Webster",
+        "position": "MLB",
+        "stats": {
+          "assisted_tackles": 1,
+          "snaps": 7
+        }
+      },
+      {
+        "slug": "willizhuan-yates",
+        "name": "Willizhuan Yates",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 3,
+          "games_started": 1,
+          "snaps": 68,
+          "passes_defended": 2
+        }
+      },
+      {
+        "slug": "ben-marsh",
+        "name": "Ben Marsh",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 75,
+          "hurries": 1
+        }
+      },
+      {
+        "slug": "layton-starks",
+        "name": "Layton Starks",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 3,
+          "assisted_tackles": 3,
+          "sacks": 1,
+          "games_started": 1,
+          "snaps": 72,
+          "tackles_for_loss": 2,
+          "hurries": 1
+        }
+      },
+      {
+        "slug": "ameir-glenn",
+        "name": "Ameir Glenn",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 72,
+          "hurries": 1
+        }
+      },
+      {
+        "slug": "sterling-smith",
+        "name": "Sterling Smith",
+        "position": "S",
+        "stats": {
+          "solo_tackles": 4,
+          "assisted_tackles": 7,
+          "forced_fumbles": 1,
+          "games_started": 1,
+          "snaps": 44
+        }
+      },
+      {
+        "slug": "kamron-chamble",
+        "name": "Kamron Chamble",
+        "position": "S",
+        "stats": {
+          "assisted_tackles": 3,
+          "games_started": 1,
+          "snaps": 43
+        }
+      },
+      {
+        "slug": "cincear-lewis",
+        "name": "Cincear Lewis",
+        "position": "ROLB",
+        "stats": {
+          "solo_tackles": 4,
+          "assisted_tackles": 3,
+          "games_started": 1,
+          "snaps": 74,
+          "passes_defended": 1
+        }
+      },
+      {
+        "slug": "quentavius-scandrett",
+        "name": "Quentavius Scandrett",
+        "position": "S",
+        "stats": {
+          "solo_tackles": 4,
+          "assisted_tackles": 1,
+          "snaps": 38
+        }
+      },
+      {
+        "slug": "jared-badie",
+        "name": "Jared Badie",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 1,
+          "snaps": 17
+        }
+      },
+      {
+        "slug": "maverick-gracio",
+        "name": "Maverick Gracio",
+        "position": "DL",
+        "stats": {
+          "snaps": 10
+        }
+      },
+      {
+        "slug": "chris-jackson",
+        "name": "Chris Jackson",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 1,
+          "games_started": 1,
+          "snaps": 45,
+          "passes_defended": 1
+        }
+      },
+      {
+        "slug": "deondre-shepherd",
+        "name": "Deondre Shepherd",
+        "position": "S",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 3,
+          "snaps": 39,
+          "passes_defended": 1
+        }
+      },
+      {
+        "slug": "kashawn-thomas",
+        "name": "Ka'Shawn Thomas",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 2,
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 72,
+          "tackles_for_loss": 1
+        }
+      },
+      {
+        "slug": "justin-thomas",
+        "name": "Justin Thomas",
+        "position": "DL",
+        "stats": {
+          "snaps": 10
+        }
+      },
+      {
+        "slug": "cedric-franklin-ii",
+        "name": "Cedric Franklin II",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 2,
+          "games_started": 1,
+          "snaps": 45
+        }
+      },
+      {
+        "slug": "donovan-lanier",
+        "name": "Donovan Lanier",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 5,
+          "assisted_tackles": 2,
+          "snaps": 47
+        }
+      },
+      {
+        "slug": "jordan-suggs",
+        "name": "Jordan Suggs",
+        "position": "CB",
+        "stats": {
+          "solo_tackles": 1,
+          "assisted_tackles": 1,
+          "snaps": 42,
+          "passes_defended": 1
+        }
+      },
+      {
+        "slug": "myles-hancock",
+        "name": "Myles Hancock",
+        "position": "DL",
+        "stats": {
+          "solo_tackles": 1
+        }
+      }
+    ],
+    "injuries": []
+  },
+  "winner": "home",
+  "overtime_periods": 0,
+  "scoring_plays": [
+    {
+      "quarter": 1,
+      "clock": "5:46",
+      "team": "home",
+      "kind": "defensive",
+      "points": 7,
+      "description": "Devin Sanchez (CB) interception return",
+      "home_score": 7,
+      "away_score": 0,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 1,
+      "clock": "1:43",
+      "team": "home",
+      "kind": "field_goal",
+      "points": 3,
+      "description": "43 yard field goal",
+      "home_score": 10,
+      "away_score": 0
+    },
+    {
+      "quarter": 2,
+      "clock": "14:56",
+      "team": "away",
+      "kind": "run",
+      "points": 7,
+      "description": "TJ Horton (RB) run",
+      "home_score": 10,
+      "away_score": 7,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 2,
+      "clock": "13:29",
+      "team": "home",
+      "kind": "field_goal",
+      "points": 3,
+      "description": "42 yard field goal",
+      "home_score": 13,
+      "away_score": 7
+    },
+    {
+      "quarter": 2,
+      "clock": "8:24",
+      "team": "home",
+      "kind": "run",
+      "points": 7,
+      "description": "Bo Jackson (RB) run",
+      "home_score": 20,
+      "away_score": 7,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 2,
+      "clock": "4:44",
+      "team": "home",
+      "kind": "pass",
+      "points": 7,
+      "description": "Julian Sayin pass to Jeremiah Smith (WR)",
+      "home_score": 27,
+      "away_score": 7,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 2,
+      "clock": "1:28",
+      "team": "home",
+      "kind": "pass",
+      "points": 7,
+      "description": "Julian Sayin pass to Jeremiah Smith (WR)",
+      "home_score": 34,
+      "away_score": 7,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 3,
+      "clock": "6:28",
+      "team": "home",
+      "kind": "pass",
+      "points": 7,
+      "description": "Julian Sayin pass to Devin McCuin (WR)",
+      "home_score": 41,
+      "away_score": 7,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 3,
+      "clock": "0:39",
+      "team": "home",
+      "kind": "pass",
+      "points": 7,
+      "description": "Julian Sayin pass to Jeremiah Smith (WR)",
+      "home_score": 48,
+      "away_score": 7,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 4,
+      "clock": "4:35",
+      "team": "home",
+      "kind": "run",
+      "points": 7,
+      "description": "Ja'Kobi Jackson (RB) run",
+      "home_score": 55,
+      "away_score": 7,
+      "try": "PAT good"
+    },
+    {
+      "quarter": 4,
+      "clock": "2:09",
+      "team": "home",
+      "kind": "field_goal",
+      "points": 3,
+      "description": "23 yard field goal",
+      "home_score": 58,
+      "away_score": 7
+    },
+    {
+      "quarter": 4,
+      "clock": "0:11",
+      "team": "away",
+      "kind": "pass",
+      "points": 7,
+      "description": "Tyler Mizzell pass to Alex Scherle (TE)",
+      "home_score": 58,
+      "away_score": 14,
+      "try": "PAT good"
+    }
+  ]
+}
