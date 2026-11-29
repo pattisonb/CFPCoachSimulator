@@ -26,8 +26,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "sync": "node scripts/sync.mjs",
-    "build": "node scripts/sync.mjs && tsc -p tsconfig.json",
+    "sync": "node scripts/sync.ts",
+    "build": "node scripts/sync.ts && tsc -p tsconfig.json",
     "test": "node --test test/*.test.ts"
   },
   "license": "UNLICENSED"
