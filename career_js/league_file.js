@@ -418,6 +418,7 @@ function player_doc(c, attrs) {
     out["decision_making"] = c["dmv"];
     out["decision_making_potential"] = c["dmv"] + (get(c, "dmg") || 0);
   }
+  if (typeof get(c, "rel") === "number") out["release_speed"] = c["rel"];   // his Release Speed, a rating of its own
   return out;
 }
 
@@ -446,6 +447,7 @@ function player_compact(p, attrs) {
   } else {
     modules.league.own_decision(out, attrs);                     // a file from before: given once, his own from then on
   }
+  modules.league.own_release(out, get(p, "release_speed"));      // his Release Speed (a file from before: given once)
   return out;
 }
 

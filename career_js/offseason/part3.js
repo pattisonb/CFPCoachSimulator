@@ -542,6 +542,7 @@ function _develop_all(state) {
         p["joined"] = year;                     // this year's signee: Roster Cuts leaves him be
         continue;
       }
+      lg.own_release(p);                        // a player without a Release Speed (a save from before) is given his, once
       lg.own_decision(p, attrs);                // a quarterback without a Decision Making of his own (a save from before) is given his
       let [mult, room, why, level_up] = offseason.growth_terms(get(perf, p["id"]));
       mult *= team_year * Math.exp(rng.gauss(-sq(offseason.PLAYER_YEAR_SD) / 2, offseason.PLAYER_YEAR_SD));

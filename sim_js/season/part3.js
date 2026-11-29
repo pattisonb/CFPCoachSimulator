@@ -485,6 +485,10 @@ function playlink_team(state, slug) {
     for (const [k, v] of Object.entries(get(p, "attributes") || {})) {
       if (has(ratings_v2.ATTRIBUTES, k)) card[ratings_v2.ATTRIBUTES[k][0]] = season.page_attribute(p, k, v);
     }
+    if (isNumber(get(p, "rel"))) {
+      card[modules.rosters.RELEASE] = p["rel"];   // his Release Speed: the field's alone (the season's sim does not play it)
+      out["release"] = p["rel"];
+    }
     if (Object.keys(card).length) out["card"] = card;
     const earned = [];
     for (const x of get(p, "traits") || []) {

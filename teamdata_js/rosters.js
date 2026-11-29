@@ -16,7 +16,7 @@
 //
 // A teams file whose players already carry those numbers (a career's later season, data/leagues/) has no "format"
 // and is read as it is.
-import { round, int, sum, get, isNumber, truthy } from "../engine_js/pyrt.js";
+import { Random, round, int, sum, get, isNumber, truthy } from "../engine_js/pyrt.js";
 import { read_text, read_json } from "../engine_js/files.js";
 import { modules } from "../engine_js/modules.js";
 import { game_scale } from "./game_scale.js";
@@ -93,6 +93,33 @@ export function file_ratings(by_skill, position, role = null, own = {}) {
     out[name] = skills.length ? int(round(sum(skills.map((s) => get(by_skill, s, rosters.MISSING))) / skills.length)) : get(own, name);
   }
   return out;
+}
+
+// ----- Release Speed: how fast the ball comes out once he decides to throw ---------------------------------------------
+//
+// A rating of its own on every player's line (the player's ask: every player has one, in case he is moved to
+// quarterback), by the name his list of ratings prints. It is not one of the 54 skills: the season's sim does not play
+// it and no overall reads it; Play It on the Field does (the field link's "release"). A career's league keeps it as
+// "rel". A player who has none (a generated player, a signee, a save or a skin from before) is given one once, from
+// his own seeded stream, and it is his from then on.
+
+export const RELEASE = "Release Speed";
+const RELEASE_QB = 70;                   // *tune* where a quarterback with none on file starts (card points)
+const RELEASE_OTHER = 45;                // *tune* ... and every other player
+const RELEASE_SPREAD = 9;                // *tune* how far they spread around it
+
+export function release_of(p) {
+  // A file player's Release Speed as his line has it (a whole number 1-99), or null when the line leaves it out.
+  const want = get(get(p, "ratings") || {}, RELEASE);
+  return isNumber(want) ? Math.max(1, Math.min(99, int(round(want)))) : null;
+}
+
+export function release_start(id, position) {
+  // Where a player with no Release Speed starts: his own seeded stream (`id`: his slug), around a quarterback's mean
+  // or everyone else's. The same player always gets the same number.
+  const rng = new Random(`release-${id}`);
+  const mean = position === "QB" ? RELEASE_QB : RELEASE_OTHER;
+  return Math.max(25, Math.min(99, int(round(rng.gauss(mean, RELEASE_SPREAD)))));
 }
 
 export function decision_of(p) {
@@ -220,6 +247,7 @@ export function derive_team(t, means) {
       m["attributes"] = build_teams.attributes_of(m);
       delete m["_attr_raw"];
       if (want !== null) m["dmv"] = want;
+      m["rel"] = release_of(p) ?? release_start(get(p, "slug") || p["name"], p["position"]);   // his Release Speed: Play It on the Field's alone
       for (const k of ["target_mult", "order", "added"]) if (p[k] !== undefined) m[k] = p[k];
       m["_stats"] = stats_keys;
       m["_in_game"] = truthy(get(p, "in_game"));
@@ -312,7 +340,7 @@ export function stored_ratings(path = rosters.FILE) {
   return out;
 }
 
-export const rosters = { FILE, FORMAT, MISSING, BLENDS, OWN, names_for, skills_of, file_ratings, decision_of, stored, labeled, overall, engine_attributes, derive_team, derive,
+export const rosters = { FILE, FORMAT, MISSING, BLENDS, OWN, RELEASE, release_of, release_start, names_for, skills_of, file_ratings, decision_of, stored, labeled, overall, engine_attributes, derive_team, derive,
   read, shared, loaded, forget, stored_ratings };
 
 modules.rosters = rosters;

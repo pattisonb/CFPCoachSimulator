@@ -223,6 +223,7 @@ export function compact(p, attrs, home = null, rated = null) {
   if (truthy(get(p, "abilities"))) out["ab"] = p["abilities"].map((a) => `${pystr(get(a, "name"))}|${pystr(get(a, "tier"))}`);
   if (truthy(get(p, "target_mult"))) out["tm"] = p["target_mult"];
   league.own_decision(out, attrs, get(p, "dmv"));
+  league.own_release(out, get(p, "rel"));
   if (isNumber(get(out, "dmv"))) out["o"] = modules.rosters.overall(out["r"], pos, out["dmv"]);     // his overall reads the one he has
   return out;
 }
@@ -230,6 +231,16 @@ export function compact(p, attrs, home = null, rated = null) {
 export function decision_top(c) {
   // Where a quarterback's Decision Making could reach (null for a player who has none): his potential overall reads it.
   return isNumber(get(c, "dmv")) ? Math.min(99, c["dmv"] + (get(c, "dmg") || 0)) : null;
+}
+
+
+export function own_release(c, value = null) {
+  // His Release Speed ("rel", rosters.release_of): `value` when he has one (the roster file's), else given once from
+  // his own seeded stream (rosters.release_start), his from then on. Every player has one, whatever his position.
+  // Returns whether he was given one now.
+  if (isNumber(get(c, "rel"))) return false;
+  c["rel"] = isNumber(value) ? Math.max(1, Math.min(99, int(round(value)))) : modules.rosters.release_start(c["id"], c["pos"]);
+  return true;
 }
 
 
@@ -294,6 +305,7 @@ export function expand(c, attrs, team) {
     coachability: get(c, "c"), stars: get(c, "s"),
     ...(truthy(get(c, "tm")) ? { target_mult: c["tm"] } : {}),
     ...(isNumber(get(c, "dmv")) ? { dmv: c["dmv"] } : {}),         // his own Decision Making: what the sim plays (build_teams.own_decision)
+    ...(isNumber(get(c, "rel")) ? { rel: c["rel"] } : {}),         // his Release Speed: Play It on the Field's alone
   };
 }
 
@@ -399,6 +411,7 @@ export function _filed_player(p, attrs, home, o = null) {
   if (ab.length) out["ab"] = ab;
   if (truthy(get(p, "target_mult"))) out["tm"] = p["target_mult"];
   league.own_decision(out, attrs, modules.rosters.decision_of(p));   // his own Decision Making, kept with him and grown on its own
+  league.own_release(out, modules.rosters.release_of(p));             // his Release Speed, the file's
   if (o === null && isNumber(get(out, "dmv"))) out["o"] = modules.rosters.overall(r, pos, out["dmv"]);
   return out;
 }
@@ -671,7 +684,7 @@ export function forget(career_id) {
 
 Object.assign(league, {
   base_meta, team_meta, base_slugs, league_slugs, is_imported, _meta_file,
-  _potentials, _development_of, base_development, height_in, compact, own_decision, decision_top, ratings, potential, overall,
+  _potentials, _development_of, base_development, height_in, compact, own_decision, own_release, decision_top, ratings, potential, overall,
   expand, formation, from_base, _filed, _as_source, _filed_player, _entry_of, _stand_ins, _filed_entry, _roster_ratings, _compute_base, _lead_feature, _role_players, lineup, team_ratings, source_team,
   source_teams, build, path, ensure_built, forget,
 });

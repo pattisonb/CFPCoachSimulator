@@ -222,6 +222,7 @@ export function map_player(p, pos = null) {
     const own = own_decision(p);
     if (own !== null) out["decision_making"] = own;
   }
+  if (isNumber(get(p, "rel"))) out["rel"] = p["rel"];       // his Release Speed (rosters.release_of): Play It on the Field's alone
   return out;
 }
 

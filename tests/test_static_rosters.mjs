@@ -57,7 +57,8 @@ test("every player in them has one set of ratings by the names his card prints, 
     for (const p of [...t["offense"], ...t["defense"]]) {
       const who = `${slug} ${p["name"]}`;
       assert(p["slug"] && p["name"] && p["position"] && p["source_position"], who);
-      equal(Object.keys(p["ratings"]), rosters.names_for(p["position"], p["role"]).map(([name]) => name), who);     // every rating, by his card's names, his card's first
+      // every rating, by his card's names, his card's first, then his Release Speed (a rating of its own, every player's)
+      equal(Object.keys(p["ratings"]), [...rosters.names_for(p["position"], p["role"]).map(([name]) => name), rosters.RELEASE], who);
       assert(Object.values(p["ratings"]).every((v) => Number.isInteger(v) && v >= 1 && v <= 99), who);
       for (const k of worked_out) assert(!(k in p), `${who} stores ${k}`);
       n += 1;

@@ -52,7 +52,8 @@ test("the roster is what the link has always carried: the depth chart, and every
     }
   }
   const qb = t["players"].find((x) => x["pos"] === "QB");
-  assert(Object.keys(qb["card"]).length === 23 && qb["card"]["Decision Making"] >= 1 && "Juke Move" in qb["card"] && "Spin Move" in qb["card"] && "Toughness" in qb["card"] && "Pocket Poise" in qb["card"] && "Football IQ" in qb["card"], show(qb["card"]));
+  // his card's 23, and his Release Speed (a rating of its own: the field's alone), also sent on its own as "release"
+  assert(Object.keys(qb["card"]).length === 24 && qb["card"]["Release Speed"] === qb["release"] && qb["card"]["Decision Making"] >= 1 && "Juke Move" in qb["card"] && "Spin Move" in qb["card"] && "Toughness" in qb["card"] && "Pocket Poise" in qb["card"] && "Football IQ" in qb["card"], show(qb["card"]));
   // every quarterback in the file, the ones whose Football IQ and Pocket Poise are one number among them (the link
   // once sent that number as their Decision Making)
   const every = JSON.parse(fs.readFileSync(new URL("../data/engine_teams.json", import.meta.url), "utf8"))["teams"];

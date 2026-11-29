@@ -383,6 +383,7 @@ function _edit_ratings(team, base, cur, changes) {
   const keys = game_scale.keys(), rosters = modules.rosters;
   const named = season.card_of({ skills: get(cur, "skills") || get(base, "skills") || [] });
   let dmv = isNumber(get(cur, "dmv")) ? cur["dmv"] : get(base, "dmv");
+  let rel = isNumber(get(cur, "rel")) ? cur["rel"] : get(base, "rel");   // his Release Speed (a rating of its own; no sim reads it)
   const by_name = {};
   for (const [name, skills] of rosters.names_for(base["position"], get(base, "role"))) by_name[name] = skills;
   for (const [name, raw] of Object.entries(changes)) {
@@ -398,11 +399,16 @@ function _edit_ratings(team, base, cur, changes) {
       dmv = v;
       continue;
     }
+    if (name === modules.rosters.RELEASE || name === "release_speed") {
+      rel = v;
+      continue;
+    }
     const ks = own(by_name, name) ? by_name[name] : keys.includes(name) ? [name] : null;
     if (!truthy(ks)) throw new ValueError(`${base["name"]} has no ${name} rating`);
     for (const k of ks) named[k] = v;
   }
-  for (const k of ["skills", "ovr", "dmv", "attributes", ...game_job.RATING_KEYS]) delete cur[k];
+  for (const k of ["skills", "ovr", "dmv", "rel", "attributes", ...game_job.RATING_KEYS]) delete cur[k];
+  if (isNumber(rel) && rel !== get(base, "rel")) cur["rel"] = rel;
   const skills = keys.map((k) => get(named, k, game_scale.MISSING));
   if (JSON.stringify(skills) === JSON.stringify(get(base, "skills") || []) && dmv === get(base, "dmv")) return;
   const src = { name: base["name"], slug: base["slug"], source_position: get(base, "source_position") || base["position"],
@@ -974,6 +980,7 @@ function all_skills(p) {
   for (const [name, of] of modules.rosters.names_for(p["position"], get(p, "role"))) for (const k of of) called[k] = name;
   const dm = get(get(p, "attributes") || {}, "decision_making");
   if (isNumber(dm)) skills["decision_making"] = season.page_attribute(p, "decision_making", dm);
+  if (isNumber(get(p, "rel"))) skills["release_speed"] = p["rel"];      // his Release Speed: a rating of its own, every player's
   return season.SKILL_GROUPS.map(([g, rows]) => ({ group: g,
     rows: rows.filter(([k]) => own(skills, k)).map(([k, label]) => ({ key: k, label: get(called, k) || label, value: int(round(skills[k])) })) }))
     .filter((g) => g["rows"].length);

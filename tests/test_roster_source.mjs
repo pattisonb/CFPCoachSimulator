@@ -174,9 +174,13 @@ test("54 skills are 54 ratings, each on its own name: none is two together, in t
     equal(all.filter(([, skills]) => skills.length === 1).length, 54, pos);
     equal(all.filter(([, skills]) => !skills.length).map(([n]) => n), pos === "QB" ? ["Decision Making"] : [], pos);   // a quarterback's own, beside the 54
   }
-  // every player's line: 54 ratings (a quarterback's Decision Making makes his 55)
+  // every player's line: 54 ratings and his Release Speed (a rating of its own, every player's: the field's alone), and
+  // a quarterback's Decision Making makes his 56
   for (const t of Object.values(file["teams"])) {
-    for (const p of [...t["offense"], ...t["defense"]]) equal(Object.keys(p["ratings"]).length, p["position"] === "QB" ? 55 : 54, p["name"]);
+    for (const p of [...t["offense"], ...t["defense"]]) {
+      equal(Object.keys(p["ratings"]).length, p["position"] === "QB" ? 56 : 55, p["name"]);
+      assert(Number.isInteger(p["ratings"][rosters.RELEASE]), `${p["name"]} has no ${rosters.RELEASE}`);
+    }
   }
   // the six that were once three: each its own number, on the card as in the file
   const edited = copy(file);
