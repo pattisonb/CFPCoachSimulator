@@ -1,7 +1,7 @@
 // Check that Army-Navy is played in selection week, after the bracket is set.
 // `node tests/test_army_navy.ts`
 import { start, test, run } from "./harness.ts";
-import { get } from "../engine_js/pyrt.ts";
+import { get } from "../engine/pyrt.ts";
 
 const game = await start();
 const season = game.season;

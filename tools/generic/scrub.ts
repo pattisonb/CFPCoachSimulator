@@ -21,7 +21,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-import { Random } from "../../engine_js/pyrt.ts";
+import { Random } from "../../engine/pyrt.ts";
 import {
   PY_SPACE, any_upper, cmp_text, dict, first, get, is_dict, is_file, isalpha, len, longest_first, parts_of, read_json,
   read_text, re_escape, rglob, sorted_text, split, stem, strip, suffix, truthy, write_json, write_text,

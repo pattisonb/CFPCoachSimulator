@@ -1,4 +1,4 @@
-// What the recruiting pages are told about a recruit's persona, through the API as the page calls it (app_js/api):
+// What the recruiting pages are told about a recruit's persona, through the API as the page calls it (app/api):
 // what your staff learned stays in his History and out of the week's news; his profile carries the week's scouting
 // points left; why he cooled on you (a lowball, a promise, silence) reaches the board and the visit's refusal; and
 // a career saved before personas and scouting points still opens every recruiting page and plays on.

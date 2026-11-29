@@ -1,4 +1,4 @@
-// NIL before and after the money is on the table (career_js/recruiting/). Until NIL is attached to an offer, your NIL
+// NIL before and after the money is on the table (career/recruiting/). Until NIL is attached to an offer, your NIL
 // strength with a recruit reads what you could pay him (your NIL room against his ask), not zero after an offer and
 // not the program's tier before one; with NIL attached it reads the deal; the page's grade reads the ask only as you
 // know it. And talking money is a promise: pitch NIL to a recruit who cares about it with nothing on the offer, and
@@ -6,7 +6,7 @@
 // yours to win.
 // `node tests/test_nil_pitch.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, get, round } from "../engine_js/pyrt.ts";
+import { Random, get, round } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

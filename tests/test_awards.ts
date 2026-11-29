@@ -1,7 +1,7 @@
 // Sim a season and print the awards: `node tests/test_awards.ts [team] [seed] [file to write the season to]`.
 import fs from "node:fs";
 import { start, test, run } from "./harness.ts";
-import { get, json_dumps, round } from "../engine_js/pyrt.ts";
+import { get, json_dumps, round } from "../engine/pyrt.ts";
 
 const game = await start();
 const season = game.season;

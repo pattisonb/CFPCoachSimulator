@@ -1,10 +1,10 @@
-// Recruiting actions and the week step (career_js/recruiting/): what a message, call, in-home visit, offer and official
+// Recruiting actions and the week step (career/recruiting/): what a message, call, in-home visit, offer and official
 // visit cost and earn, what each may be done how often, the conversation a call opens (present three topics, answer
 // him, pitch one), a lowball offer cooling him, the stages a recruit moves through, and what lands when the week
 // advances: points on his list, the weekly report, the stage arrows and a verbal commit firming up.
 // `node tests/test_recruit_actions.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, get, round } from "../engine_js/pyrt.ts";
+import { Random, get, round } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

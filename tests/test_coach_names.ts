@@ -1,10 +1,10 @@
-// One coach, one name, one job (career_js/coach_names.ts). The 2026 data lists a head coach who calls his own plays
+// One coach, one name, one job (career/coach_names.ts). The 2026 data lists a head coach who calls his own plays
 // twice, as head coach and as offensive coordinator, so a career there once showed the same man as your HC and your
 // OC. Now the coordinator is his own man, your coach's name is yours alone, every generated hire avoids every name in
 // use, and an older save heals when it is loaded.
 // `node tests/test_coach_names.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted, json_dumps, parse_ordered } from "../engine_js/pyrt.ts";
+import { Random, sorted, json_dumps, parse_ordered } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-coach-names-test" } });
 const { season, offseason, coaches, career } = game;

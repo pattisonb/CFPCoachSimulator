@@ -4,7 +4,7 @@
 // not flicker. Measured on two seeds with every prospect in a staffed area given a complete report by his area's scout.
 // `node tests/test_flags.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season, recruiting } = game;

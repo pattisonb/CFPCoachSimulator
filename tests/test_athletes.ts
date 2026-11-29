@@ -1,11 +1,11 @@
-// Place Your Athletes (career_js/offseason/part2.ts _sign_classes, part4.js athletes_mine and athletes_view, the
+// Place Your Athletes (career/offseason/part2.ts _sign_classes, part4.js athletes_mine and athletes_view, the
 // "athletes" stage): a signee listed as an athlete is marked when he joins; in a year you signed one the offseason
 // stops between Progress and Roster Cuts with each of them and what he would be at his best positions; you move him
 // with the offseason's own position change; and in a year you signed none the stage is never shown or stopped at.
 // `node tests/test_athletes.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random } from "../engine_js/pyrt.ts";
-import { position_fit } from "../career_js/position_fit.ts";
+import { Random } from "../engine/pyrt.ts";
+import { position_fit } from "../career/position_fit.ts";
 
 const game = await start();
 const { api, season } = game;

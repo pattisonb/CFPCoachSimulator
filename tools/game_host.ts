@@ -1,5 +1,5 @@
 // The game on Node, for the build and the dev server (tools/build_site.ts, ui/vite.config.ts): the whole game
-// (app_js/game.ts) of a project folder, reading and writing that folder's files.
+// (app/game.ts) of a project folder, reading and writing that folder's files.
 //
 //   import { host } from "./game_host.ts";
 //   const game = await host(root);                    // files under `root`
@@ -14,7 +14,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { pathToFileURL } from "node:url";
 
-/** The file reader and store of a project folder (engine_js/files.ts says what each does). */
+/** The file reader and store of a project folder (engine/files.ts says what each does). */
 export function fileStore(root, overlay = null) {
   const at = (base, p) => (path.isAbsolute(p) ? p : path.join(base, p));
   const find = (p) => (overlay && fs.existsSync(at(overlay, p)) ? at(overlay, p) : at(root, p));
@@ -36,12 +36,12 @@ export function fileStore(root, overlay = null) {
 /** The game of the project at `root`, ready to be called. */
 export async function host(root, { overlay = null, env = {} } = {}) {
   const url = (rel) => pathToFileURL(path.join(root, rel)).href;
-  const files = await import(url("engine_js/files.ts"));
+  const files = await import(url("engine/files.ts"));
   Object.assign(files.env, env);                      // before the game's modules load: they read it as they do
   const store = fileStore(root, overlay);
   files.set_reader(store.read);
   files.set_store(store);
-  const game = await import(url("app_js/game.ts"));
+  const game = await import(url("app/game.ts"));
   game.career.zip = {
     gzip: (bytes) => new Uint8Array(zlib.gzipSync(bytes)),
     gunzip: (bytes, most) => new Uint8Array(zlib.gunzipSync(bytes, { maxOutputLength: most })),

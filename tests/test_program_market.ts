@@ -1,8 +1,8 @@
-// A program's market (career_js/programs.ts, data/program_market.json): real home crowds and
+// A program's market (career/programs.ts, data/program_market.json): real home crowds and
 // TV audiences give every FBS program a market score 0-100 that the living program rating reads.
 // `node tests/test_program_market.ts`
 import { start, test, run, assert } from "./harness.ts";
-import { median } from "../engine_js/pystat.ts";
+import { median } from "../engine/pystat.ts";
 
 const game = await start();
 const { season } = game;

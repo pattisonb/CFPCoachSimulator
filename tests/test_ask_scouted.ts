@@ -1,4 +1,4 @@
-// His NIL ask is your scouts' to learn (career_js/recruiting/ ask_known, ask_view): a wide range before your staff has
+// His NIL ask is your scouts' to learn (career/recruiting/ ask_known, ask_view): a wide range before your staff has
 // looked at him, a narrower one once his report holds a look, the number at a complete report. Nothing he says tells
 // you: not a call, an in-home visit, an official visit or a money talk; a save from before this that holds a number he
 // "told" you reads from his report like any other. His number is not the middle of the range you are shown, the money
@@ -6,7 +6,7 @@
 // and the transfer portal follows the same rule.
 // `node tests/test_ask_scouted.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, get, round, sorted } from "../engine_js/pyrt.ts";
+import { Random, get, round, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, api } = game;

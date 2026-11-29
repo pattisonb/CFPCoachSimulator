@@ -1,9 +1,9 @@
-// Players keep their seasons (career_js/offseason record_seasons): when the offseason opens,
+// Players keep their seasons (career/offseason record_seasons): when the offseason opens,
 // every player's season line and honors go onto his entry in the career's league, follow him
 // through the rollover (and a transfer), and his page lists them.
 // `node tests/test_player_history.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

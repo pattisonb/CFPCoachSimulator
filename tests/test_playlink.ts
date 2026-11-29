@@ -1,4 +1,4 @@
-// Play It on the Field's roster link (sim_js/season/part3.ts playlink_team and playlink_game; the page packs them:
+// Play It on the Field's roster link (sim/season/part3.ts playlink_team and playlink_game; the page packs them:
 // ui/src/franchise.ts): each team as the sim would take it into a game, and the game itself. The roster the link has
 // always carried (depth chart, players, their 54 skills), and beside it the team's mood and each player's form and
 // factor, the injured and the redshirting, fatigue, the coaches, the tendencies, the schemes and formations, the home
@@ -31,7 +31,7 @@ test("the roster is what the link has always carried: the depth chart, and every
   // the skills are the numbers the roster file holds and the card shows (the one scale), in game_scale.keys() order
   const fs = await import("node:fs");
   const filed = JSON.parse(fs.readFileSync(new URL("../data/engine_teams.json", import.meta.url), "utf8"))["teams"][ME];
-  const keys = game.modules.game_scale ? game.modules.game_scale.keys() : (await import("../teamdata_js/game_scale.ts")).game_scale.keys();
+  const keys = game.modules.game_scale ? game.modules.game_scale.keys() : (await import("../teamdata/game_scale.ts")).game_scale.keys();
   let same = 0, all = 0;
   for (const src of [...filed["offense"], ...filed["defense"]]) {
     const p = t["players"].find((x) => x["slug"] === src["slug"]);

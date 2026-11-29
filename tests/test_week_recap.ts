@@ -1,4 +1,4 @@
-// The Weekly Recap and the Players of the Week (sim_js/news.ts week_recap and week_awards, GET
+// The Weekly Recap and the Players of the Week (sim/news.ts week_recap and week_awards, GET
 // /api/season/{id}/week_recap and /week_awards): a seeded career simmed four weeks tells each finished week (your game
 // and your standouts, the game of the week, the upsets, the biggest lines, the poll's risers and fallers, the top
 // 25's scores) and names its honors (national and a conference's Offensive, Defensive and Special Teams Player of
@@ -6,7 +6,7 @@
 // reading either never changes the season.
 // `node tests/test_week_recap.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { json_dumps } from "../engine_js/pyrt.ts";
+import { json_dumps } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-week-recap-test" } });
 const { api, season } = game;

@@ -1,4 +1,4 @@
-// What a recruit's profile shows (career_js/prospects.ts) and the school grades he reads (career_js/programs.ts).
+// What a recruit's profile shows (career/prospects.ts) and the school grades he reads (career/programs.ts).
 // - The profile's fields: his position as the game displays it, his rank at that position, height and weight as text,
 //   and a Scouting Report written from your staff's reads only, never his true grades.
 // - "OC Likes Him" / "DC Likes Him" (staff_likes): once his report is complete, your coordinator vouches for a recruit
@@ -7,7 +7,7 @@
 //   are untouched by them.
 // `node tests/test_recruit_profile.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, get, floordiv, mod } from "../engine_js/pyrt.ts";
+import { Random, get, floordiv, mod } from "../engine/pyrt.ts";
 
 const game = await start();
 const { api, season, recruiting, offseason } = game;

@@ -1,13 +1,13 @@
 // The game as one script for the browser's workers (public/worker.js, public/sim-worker.js): the whole game
-// (app_js/game.ts) and the gzip a career's save file needs, bundled by tools/build_site.ts (and by the dev server,
+// (app/game.ts) and the gzip a career's save file needs, bundled by tools/build_site.ts (and by the dev server,
 // vite.config.ts) as `game.js`, which sets the global `Game`.
 import { gzipSync, Gunzip } from "fflate";
 
-export * from "../app_js/game.ts";
+export * from "../app/game.ts";
 
 const CHUNK = 1 << 16;
 
-/** The two functions `career.zip` asks of a host (career_js/career.ts), answering at once. */
+/** The two functions `career.zip` asks of a host (career/career.ts), answering at once. */
 export const zip = {
   gzip: (bytes: Uint8Array) => gzipSync(bytes, { level: 6 }),
   // unpacked a piece at a time, so a file that would unpack past `most` bytes is refused before it has

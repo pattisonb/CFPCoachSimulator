@@ -5,7 +5,7 @@
 // team's move shows in Position Changes and Undo takes it back.
 // `node tests/test_depth_roles.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

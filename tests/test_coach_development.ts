@@ -1,11 +1,11 @@
-// Coaches develop like players (career_js/offseason `_develop_coaches`): every coach in the
+// Coaches develop like players (career/offseason `_develop_coaches`): every coach in the
 // league closes part of the gap to a hidden level each offseason (the young have room, the old are
 // over theirs), a top-third year adds points and a bottom-third year takes them, nobody climbs more
 // than COACH_CLIMB over where he started, and past 63 he only drifts down; the pass is deterministic
 // and the Staff step shows your staff's changes.
 // `node tests/test_coach_development.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted, sum, truthy, json_dumps, is_odict, odict } from "../engine_js/pyrt.ts";
+import { Random, sorted, sum, truthy, json_dumps, is_odict, odict } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

@@ -5,7 +5,7 @@
 // (`visit_weekends`) lists your home games with who has each weekend and the first free one.
 // `node tests/test_visit_weekends.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { truthy } from "../engine_js/pyrt.ts";
+import { truthy } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

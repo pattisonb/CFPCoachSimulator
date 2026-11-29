@@ -1,11 +1,11 @@
-// Your depth chart defaults to overall every season (career_js/league.ts lineup with
+// Your depth chart defaults to overall every season (career/league.ts lineup with
 // by_overall for your team, built into the season's teams file at next_season): two seasons into
 // a career every role of your chart is in overall order (ties by name), the season's overrides
 // and redshirts did not carry over, a stale override naming a departed player is ignored, and a
 // move you make still pins the player.
 // `node tests/test_depth_default.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted, cmp, get, truthy } from "../engine_js/pyrt.ts";
+import { Random, sorted, cmp, get, truthy } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

@@ -4,7 +4,7 @@
 // engine fills them from the chart (an injured starter left out).
 // `node tests/test_depth_views.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { personnel } from "../engine_js/personnel.ts";
+import { personnel } from "../engine/personnel.ts";
 
 const game = await start();
 const { season, coaches, engine } = game;

@@ -2,7 +2,7 @@
 // was once a limit of five seasons).
 // `node tests/test_api_rollover.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-api-test" } });
 const { api, season } = game;

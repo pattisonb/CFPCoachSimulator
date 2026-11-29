@@ -30,7 +30,7 @@ interface Honor {
   mine: boolean;
 }
 
-/** GET /api/season/{id}/week_awards (sim_js/news.ts week_awards): one finished week's Players of the Week. */
+/** GET /api/season/{id}/week_awards (sim/news.ts week_awards): one finished week's Players of the Week. */
 export interface WeekAwards {
   week: number | null;
   weeks: number[];

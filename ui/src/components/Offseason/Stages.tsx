@@ -918,7 +918,7 @@ function UnitPick({
   );
 }
 /**
- * The game's notes on a player's offseason (career_js/offseason.ts growth_terms and the coachability roll), sorted
+ * The game's notes on a player's offseason (career/offseason.ts growth_terms and the coachability roll), sorted
  * by what they say: what sped his growth up, what held it back, and a change to how coachable he is (which shapes the
  * years to come, not this jump).
  */

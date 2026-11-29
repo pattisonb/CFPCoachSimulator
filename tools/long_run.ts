@@ -13,8 +13,8 @@
 //     node tools/long_run.ts --report data/long_run/*.json      # the summary over finished runs
 import fs from "node:fs";
 import path from "node:path";
-import * as st from "../engine_js/pystat.ts";
-import { json_dumps, sorted, round } from "../engine_js/pyrt.ts";
+import * as st from "../engine/pystat.ts";
+import { json_dumps, sorted, round } from "../engine/pyrt.ts";
 import * as realism from "./realism.ts";
 import { ROOT, boot, is_main, f, left, right, repr, parse_args, glob } from "./pytext.ts";
 

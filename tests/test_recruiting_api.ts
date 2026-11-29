@@ -4,7 +4,7 @@
 // refusals (a bad value 400 or 422, an unknown or hidden prospect 404, no hours or a running sim 409).
 // `node tests/test_recruiting_api.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { get } from "../engine_js/pyrt.ts";
+import { get } from "../engine/pyrt.ts";
 
 const game = await start();
 const { api, season, recruiting } = game;

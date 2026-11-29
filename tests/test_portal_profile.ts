@@ -1,11 +1,11 @@
-// A transfer-portal entrant's Prospect Profile (prospects.profile through app_js/api.ts). The portal's
+// A transfer-portal entrant's Prospect Profile (prospects.profile through app/api.ts). The portal's
 // recruiting block shares its year with the class it replaces, so a cache keyed by the year alone
 // served the class's ranks to the portal and the profile failed with a KeyError on the entrant's id.
 // Also checks the next class's profile after the portal, and a former recruit (r20xx id) in the
 // second offseason's portal.
 // `node tests/test_portal_profile.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, api } = game;

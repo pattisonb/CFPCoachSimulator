@@ -5,8 +5,8 @@
 // Usage:  node tools/check_recruiting.ts            # 1 season
 //         node tools/check_recruiting.ts 3          # more seasons, steadier numbers
 import path from "node:path";
-import * as st from "../engine_js/pystat.ts";
-import { sorted, sum, round, odict } from "../engine_js/pyrt.ts";
+import * as st from "../engine/pystat.ts";
+import { sorted, sum, round, odict } from "../engine/pyrt.ts";
 import { boot, is_main, f, pct, left, right, repr } from "./pytext.ts";
 
 // (metric, low, high, real) — the tolerances tests/test_recruiting_realism.ts holds

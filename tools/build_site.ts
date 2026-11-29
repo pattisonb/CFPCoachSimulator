@@ -9,14 +9,14 @@
 // app are copied to a scratch folder, the names are swapped there, and the build reads the copy.
 //
 // What lands in `ui/dist/`: the app (`npm run build` in ui/), `worker.js` (the game's host in the browser) and
-// `sim-worker.js` (its helpers), `game.js` (the whole game, app_js/game.ts as one script: both workers load it),
+// `sim-worker.js` (its helpers), `game.js` (the whole game, app/game.ts as one script: both workers load it),
 // the data pack a career reads (`game-data.br`, brotli, for a server that says so, and the same pack as
 // `game-data.gz` for one that does not: see write_pack), `boot/` (the team picker's answers worked out ahead, so the
 // first screen shows before the game has loaded: `boot/teams.json` and one `boot/teams/<slug>.json` a team) and
 // `version.json` (the commit).
 //
 // Nothing is made from the data: the pack is the repository's data files as they are (a generic build's with the names
-// swapped). A career's first league is read from the roster file by the game as it runs (career_js/league.ts).
+// swapped). A career's first league is read from the roster file by the game as it runs (career/league.ts).
 //
 // A generic build also takes a skin (ui/public/skin.js: a file the player loads to give the game other names, in his
 // browser only): `write_names` publishes, beside game.js and the app's script, the list of the spots where a name
@@ -40,7 +40,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HOST = path.join(ROOT, "tools", "game_host.ts");      // the game on Node: the generated data and the boot answers
 
-export const JS_DIRS = ["engine_js", "sim_js", "teamdata_js", "career_js", "app_js"];     // the game
+export const GAME_DIRS = ["engine", "sim", "teamdata", "career", "app"];     // the game
 // the data a career reads through a season, its offseason and the next season's first week
 export const DATA_FILES = [
   "data/engine_teams.json", "data/player_potential.json", "data/recruiting_model.json", "data/history/polls.json",
@@ -51,7 +51,7 @@ export const DATA_FILES = [
   "data/major_cities.json", "data/base_meta.json", "data/old_saves.json",
 ];
 // What a build makes itself from other data: nothing. The rosters and the teams' identities are committed files, and
-// a career's first league is read from the roster file by the game as it runs (career_js/league.ts from_base).
+// a career's first league is read from the roster file by the game as it runs (career/league.ts from_base).
 export const GENERATED = [];
 // The rosters as the game reads them, and the one place a real player's ratings live (the player's rule: a static file
 // in the repository that he changes by hand, with nothing between a rating and the game). They are committed and
@@ -90,7 +90,7 @@ const copy_tree = (from, to, skip = new Set()) => fs.cpSync(from, to, { recursiv
  */
 export async function stage(work, generic) {
   const root = path.join(work, "project");
-  for (const d of JS_DIRS) copy_tree(path.join(ROOT, d), path.join(root, d));
+  for (const d of GAME_DIRS) copy_tree(path.join(ROOT, d), path.join(root, d));
   // the preset faces go with the rosters (the player's ask): a face file holds face parts only, keyed by player id
   // and coach name, and a generic build's scrub renames those keys and the file with everything else
   copy_tree(path.join(ROOT, "cfb_sim_data"), path.join(root, "cfb_sim_data"));
@@ -197,7 +197,7 @@ export async function write_names(tmp, out, env) {
     const skin = await import("./skin.ts");
     const { Maps } = await import("./generic/scrub.ts");
     const root = path.join(tmp, "names");
-    for (const d of JS_DIRS) copy_tree(path.join(ROOT, d), path.join(root, d));
+    for (const d of GAME_DIRS) copy_tree(path.join(ROOT, d), path.join(root, d));
     copy_tree(path.join(ROOT, "ui"), path.join(root, "ui"), UI_SKIP);
     copy_tree(path.join(ROOT, "pocket-faces"), path.join(root, "pocket-faces"), UI_SKIP);
     const ui = path.join(root, "ui");

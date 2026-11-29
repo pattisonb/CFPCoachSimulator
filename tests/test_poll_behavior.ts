@@ -6,8 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { start, test, run, assert, ROOT } from "./harness.ts";
-import { mean } from "../engine_js/pystat.ts";
-import { fmt } from "../engine_js/pyrt.ts";
+import { mean } from "../engine/pystat.ts";
+import { fmt } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season } = game;

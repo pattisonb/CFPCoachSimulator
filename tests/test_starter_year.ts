@@ -6,7 +6,7 @@
 // extra skill points can round to the same overall.
 // `node tests/test_starter_year.ts`
 import { start, test, run, assert } from "./harness.ts";
-import { Random, sum } from "../engine_js/pyrt.ts";
+import { Random, sum } from "../engine/pyrt.ts";
 
 const game = await start();
 const { offseason } = game;

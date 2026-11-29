@@ -1,5 +1,5 @@
 {
-"note": "A save from before the game kept every number as the card's is turned into card numbers once, as it loads, with these tables (teamdata_js/old_saves.js). Nothing else reads them.",
+"note": "A save from before the game kept every number as the card's is turned into card numbers once, as it loads, with these tables (teamdata/old_saves.ts). Nothing else reads them.",
 "above": 15.0,
 "below": 9.0,
 "skills": {

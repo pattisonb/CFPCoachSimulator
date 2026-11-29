@@ -4,7 +4,7 @@
 // They show only as an opponent, by their own names ("Plains Thunderheads"), and in the box score of a game they played.
 // `node tests/test_fcs_hidden.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { sorted } from "../engine_js/pyrt.ts";
+import { sorted } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-fcs-test" } });
 const { api, season } = game;

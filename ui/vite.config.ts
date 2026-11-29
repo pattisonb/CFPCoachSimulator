@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react";
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const UI_ROOT = fileURLToPath(new URL(".", import.meta.url));
 const GAME_CACHE = `${UI_ROOT}node_modules/.cache/cfp-game`; // the dev server's game script and data pack
-const GAME_DIRS = ["engine_js", "sim_js", "teamdata_js", "career_js", "app_js"]; // the game's code (tools/build_site.ts JS_DIRS)
+const GAME_DIRS = ["engine", "sim", "teamdata", "career", "app"]; // the game's code (tools/build_site.ts GAME_DIRS)
 // what lets the game share a week's games with its helper workers over shared memory (vercel.json sends the same two)
 const ISOLATION = { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp" };
 // the browser's own scripts by the name it loads them by (ui/workers/*.ts; tools/build_site.ts BROWSER_SCRIPTS)

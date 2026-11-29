@@ -10,7 +10,7 @@
 
 A college football coaching career that runs in the browser. You pick one of 138 programs, build your coach, and
 take the team through the season, recruiting, the playoff and the bowls, and the offseason, year after year. The
-whole game is TypeScript (run as JavaScript) and runs on the device: there is no server, no account and nothing to install. The first
+whole game is TypeScript and runs on the device: there is no server, no account and nothing to install. The first
 visit downloads the game and its data (about five megabytes); the browser keeps them for later visits.
 
 ## The Game
@@ -100,12 +100,12 @@ another origin has to allow that (CORS or `Cross-Origin-Resource-Policy`).
 
 ## How the Game Is Hosted
 
-The game is TypeScript modules (Node runs them as they are; esbuild bundles them for the browser) with no dependence on a browser or on Node. A host loads `app_js/game.ts` and
+The game is TypeScript modules (Node runs them as they are; esbuild bundles them for the browser) with no dependence on a browser or on Node. A host loads `app/game.ts` and
 gives it three things: a way to read files, a store to write them to, and gzip for a career's save file.
 
 - **In the browser** the host is a Web Worker (`ui/workers/worker.ts`). It loads `game.js`, downloads the data pack
   and keeps the game's files in memory. The page (`ui/src/gameClient.ts`) sends each call as a message
-  (`GET /api/season/…`, as it would ask a server) and the worker answers from `app_js/api.ts`. The folders that
+  (`GET /api/season/…`, as it would ask a server) and the worker answers from `app/api.ts`. The folders that
   hold saves (`data/seasons/`, `data/coaches/`, `data/leagues/`) are written to IndexedDB after every call that
   changed a file, and read back when the game starts. A Web Lock keeps the store to one tab.
 - **A week's games** are shared with helper workers (`ui/workers/sim-worker.ts`, the same `game.js`) over shared
@@ -113,7 +113,7 @@ gives it three things: a way to read files, a store to write them to, and gzip f
 - **On Node** the host is `tools/game_host.ts`, which reads and writes a project folder's files. The build, the dev
   server, the tools and every test use it. The tools and tests keep what the game writes in a temporary folder.
 
-A file is always a path from the repository's root (`data/schedules.json`) read through `engine_js/files.ts`, so
+A file is always a path from the repository's root (`data/schedules.json`) read through `engine/files.ts`, so
 the same code runs under either host.
 
 ## What Is Where
@@ -122,11 +122,11 @@ the same code runs under either host.
 | --- | --- |
 | `ui/` | The app: React, Vite, TypeScript. `ui/PLAN.md` is its design rules and changelog. |
 | `pocket-faces/` | The pixel-art faces, read by the app as source. |
-| `engine_js/` | The play-by-play engine of one game, and the small runtime the whole game stands on (`pyrt.ts`, `pystat.ts`, `files.ts`, `modules.ts`). `engine_js/PORTING.md` explains why the code looks the way it does. |
-| `sim_js/` | The season: schedule, the week's games, polls, awards, bowls and the playoff, news. |
-| `teamdata_js/` | The rating scale, and the builder that makes the engine's teams from the rosters. |
-| `career_js/` | The career: recruiting, the offseason, prospects, personas and scenes, the league, programs, the coaching carousel. |
-| `app_js/` | `api.ts`, every call the app makes, as plain functions; `game.js`, the whole game for a host. |
+| `engine/` | The play-by-play engine of one game, and the small runtime the whole game stands on (`pyrt.ts`, `pystat.ts`, `files.ts`, `modules.ts`). `engine/PORTING.md` explains why the code looks the way it does. |
+| `sim/` | The season: schedule, the week's games, polls, awards, bowls and the playoff, news. |
+| `teamdata/` | The rating scale, and the builder that makes the engine's teams from the rosters. |
+| `career/` | The career: recruiting, the offseason, prospects, personas and scenes, the league, programs, the coaching carousel. |
+| `app/` | `api.ts`, every call the app makes, as plain functions; `game.js`, the whole game for a host. |
 | `cfb_sim_data/` | The coaches' histories, the rating curve and the preset faces. |
 | `data/` | The data the game reads (schedules, models, history). The rosters are here, committed (`engine_teams.json`, `player_potential.json`), and so is every team's identity (`base_meta.json`). Nothing is made from them: a career's first league is read from the roster file as the game runs. The saves and built leagues the game writes here are not committed. |
 | `tools/` | The site build, the game on Node, the name swap (`tools/generic/`), skins (`make_skin.ts`, `skin.ts`, `skin_compare.ts`) and the realism tools. |
@@ -136,7 +136,7 @@ the same code runs under either host.
 
 The rosters the game reads (`data/engine_teams.json`, `data/player_potential.json`) are committed, so a fresh clone runs the tests as it is. They are the rosters themselves: nothing makes them, and a rating is changed by changing it there.
 
-In `data/engine_teams.json` a player is one line, and his ratings are on it by the names his card prints (`"ratings": {"Top Speed": 89, "Burst": 92, ... "Pocket Poise": 82, ...}`), each a card number 1-99, where the average player is about a 70. The name in the file is the name on his card and the number in the file is the number on his card. To change a rating: search the file for the player's name, find the rating as his card says it, change the number, and restart `npm run dev`. His card shows it, the sim plays it, the field link sends it, and a career carries it into every later season; it is what the published site ships. A new career takes it, and so does one still in its first season; a career past its first offseason keeps the league it has. Every player has 54 ratings, each on its own name, and a quarterback's Decision Making beside them. Every rating a card prints is one of them, under the same name with the same number: none is worked out from others. Nothing else about how good a player is is stored: the game works the rest out as it reads the file (`teamdata_js/rosters.ts`).
+In `data/engine_teams.json` a player is one line, and his ratings are on it by the names his card prints (`"ratings": {"Top Speed": 89, "Burst": 92, ... "Pocket Poise": 82, ...}`), each a card number 1-99, where the average player is about a 70. The name in the file is the name on his card and the number in the file is the number on his card. To change a rating: search the file for the player's name, find the rating as his card says it, change the number, and restart `npm run dev`. His card shows it, the sim plays it, the field link sends it, and a career carries it into every later season; it is what the published site ships. A new career takes it, and so does one still in its first season; a career past its first offseason keeps the league it has. Every player has 54 ratings, each on its own name, and a quarterback's Decision Making beside them. Every rating a card prints is one of them, under the same name with the same number: none is worked out from others. Nothing else about how good a player is is stored: the game works the rest out as it reads the file (`teamdata/rosters.ts`).
 
 Each test is a script that exits with 1 when something fails:
 

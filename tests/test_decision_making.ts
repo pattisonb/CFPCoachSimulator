@@ -3,7 +3,7 @@
 // toward its own ceiling by a draw of its own, and nothing of his Football IQ or his Pocket Poise moves it.
 // `node tests/test_decision_making.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random } from "../engine_js/pyrt.ts";
+import { Random } from "../engine/pyrt.ts";
 
 const game = await start();
 const { offseason } = game;

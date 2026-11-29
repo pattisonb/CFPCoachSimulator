@@ -1,11 +1,11 @@
-// A recruit's question on a call or in-home visit (career_js/scenes.ts `question`, recruiting `_answer`, `_promises`),
+// A recruit's question on a call or in-home visit (career/scenes.ts `question`, recruiting `_answer`, `_promises`),
 // through the API as the page asks. A recruit who cares about playing time asks about a named player: the one ahead
 // of him on your roster, or another recruit you offered at his position. You answer Straight, Promise or Deflect.
 // A promise is remembered: a hollow one costs you, one broken by a later commitment costs his firmness or cools him,
 // and a roster promise follows him onto your roster when he signs. A Package Deal recruit asks about his mate instead.
 // `node tests/test_recruit_questions.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, get, sorted } from "../engine_js/pyrt.ts";
+import { Random, get, sorted } from "../engine/pyrt.ts";
 
 const game = await start({ env: { CFP_QUESTION_RATE: "1" } });      // he always asks when he has something to ask
 const { api, season, recruiting, offseason } = game;

@@ -1,4 +1,4 @@
-// The transfer portal recap (offseason.view through app_js/api): at Development, Staff and Ready
+// The transfer portal recap (offseason.view through app/api): at Development, Staff and Ready
 // the view carries `portal_recap` (who you signed out of the portal, who you lost to it and where he
 // went, with his reason), your transfers are marked on `my_roster` and in the development report,
 // and every signed transfer is in `report.transfers` whatever the top-25 slice keeps. Your staff
@@ -8,7 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted, truthy } from "../engine_js/pyrt.ts";
+import { Random, sorted, truthy } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, api } = game;

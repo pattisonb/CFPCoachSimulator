@@ -3,7 +3,7 @@
 // still open then, not 404 "unknown prospect". And every Headquarters player row carries his slug for his player page.
 // `node tests/test_hq_profile_links.ts`
 import { start, test, run, assert } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

@@ -1,4 +1,4 @@
-// The recruiting class and what each prospect wants (career_js/recruits.ts, career_js/recruiting/part1.ts and part2.js).
+// The recruiting class and what each prospect wants (career/recruits.ts, career/recruiting/part1.ts and part2.js).
 // A generated class is the same for the same year and seed, holds the real star counts, ranks every prospect once
 // under a name no real player has, keeps ratings on the scale with potential at or above them, and develops toward
 // potential and never past it. In a career the class starts uncommitted, every prospect has three priorities drawn
@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { start, test, run, assert, equal, ROOT } from "./harness.ts";
-import { Random, round } from "../engine_js/pyrt.ts";
+import { Random, round } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;
@@ -21,7 +21,7 @@ const J = (v) => () => JSON.stringify(v);
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const NEW_TOPICS = ["facilities", "location", "stability", "game_day", "exposure"];
 
-// the real players, in the source format the seeding and the team builder read (a league's teams: career_js/league.ts)
+// the real players, in the source format the seeding and the team builder read (a league's teams: career/league.ts)
 const source_teams = game.modules.league.source_teams(game.modules.league.from_base(2027));
 const team_file = (slug) => source_teams.find((t) => t["slug"] === slug);
 const real_roster = source_teams.flatMap((t) => t["roster"]);

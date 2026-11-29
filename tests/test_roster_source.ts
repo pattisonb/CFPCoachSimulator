@@ -1,6 +1,6 @@
 // The roster file is where a real player's ratings live (the player's rule), and the only place: each player has one
 // labeled set (data/engine_teams.json `ratings`), card numbers (the average player about a 70), and
-// everything else about how good he is, is worked out from it when the file is read (teamdata_js/rosters.ts): the
+// everything else about how good he is, is worked out from it when the file is read (teamdata/rosters.ts): the
 // numbers the play engine reads, his card, his overall, what he would be at every position. So a rating changed in the
 // file by hand is his rating everywhere, and the number in the file is the number on his card: in the first season
 // (this test changes one and reads the game's teams and its pages) and, through a career's league, in every later one.
@@ -14,8 +14,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const game = await start();
 const { season } = game;
 const { league, rosters, build_teams } = game.modules;
-const game_scale = game.modules.game_scale ?? (await import("../teamdata_js/game_scale.ts")).game_scale;
-const rv2 = (await import("../teamdata_js/ratings.ts")).ratings;
+const game_scale = game.modules.game_scale ?? (await import("../teamdata/game_scale.ts")).game_scale;
+const rv2 = (await import("../teamdata/ratings.ts")).ratings;
 const file = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "engine_teams.json"), "utf8"));
 const attrs = game_scale.keys();
 const copy = (v) => JSON.parse(JSON.stringify(v));

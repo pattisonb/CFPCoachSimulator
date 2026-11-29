@@ -1,9 +1,9 @@
-// Redshirting during the season (sim_js/season.ts redshirt_toggle): any of your players with four
+// Redshirting during the season (sim/season.ts redshirt_toggle): any of your players with four
 // games or fewer and his year unused can be sat down for the rest of the season; he plays no more
 // games, his page says so, and the Departures step takes him as redshirting by default.
 // `node tests/test_redshirt_season.ts`
 import { start, test, run, assert, raises } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

@@ -5,7 +5,7 @@
 // name, and nothing in it says null, undefined or NaN, names Kent State, or carries an FCS stand-in's old name.
 // `node tests/test_league_readers.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-readers-test" } });
 const { api, season, recruiting } = game;
@@ -24,9 +24,9 @@ const FILE = { format: "cfp-league/1", name: "My League", remove: ["kent-state"]
   teams: BIG_SKY_EAST.map((s, i) => ({ slug: s, name: title(s), state: STATES[i], conference: "big-sky-east",
     ...(s === "alder-tech" ? { rivals: ["oregon-state"], prestige: 40, colors: ALDER_COLORS } : {}) })) };
 
-/** One call the way the page's worker makes it (api.call_js); a refusal is an error. */
+/** One call the way the page's worker makes it (api.call_json); a refusal is an error. */
 function api_call(method, path, body = null, body_bytes = null) {
-  const out = api.call_js(method, path, body !== null ? JSON.stringify(body) : null, body_bytes);
+  const out = api.call_json(method, path, body !== null ? JSON.stringify(body) : null, body_bytes);
   if (out instanceof Uint8Array) return out;
   const r = JSON.parse(out);
   if (!r["ok"]) throw new Error(`${method} ${path}: ${r["status"]} ${r["message"]}`);

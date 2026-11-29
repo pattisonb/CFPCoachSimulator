@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { odict } from "../../engine_js/pyrt.ts";
+import { odict } from "../../engine/pyrt.ts";
 
 // ---- text as Python sees it -----------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ export const re_escape = (s) => s.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
 
 // ---- dicts ----------------------------------------------------------------------------------------------------
 // A dict here is an object without a prototype (so any text is a safe key: "constructor", "__proto__"), and an
-// `odict` (engine_js/pyrt.ts) when one of its keys looks like a whole number, which a plain object would list first.
+// `odict` (engine/pyrt.ts) when one of its keys looks like a whole number, which a plain object would list first.
 
 const NUMBER_LIKE = /^(?:0|[1-9]\d*)$/;
 

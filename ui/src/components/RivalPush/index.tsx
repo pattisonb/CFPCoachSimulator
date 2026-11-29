@@ -6,7 +6,7 @@ import type { TeamCard } from "../../types.ts";
 import { messages as m } from "./messages.ts";
 import "./index.css";
 
-/** A school in a race with you for a recruit (career_js/recruiting/part7.ts rival_pushes). */
+/** A school in a race with you for a recruit (career/recruiting/part7.ts rival_pushes). */
 export interface Rival {
   school: string;
   name: string;

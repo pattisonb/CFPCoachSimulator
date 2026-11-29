@@ -1,9 +1,9 @@
-// Redshirts and position changes (career_js/offseason): at the Departures step you decide
+// Redshirts and position changes (career/offseason): at the Departures step you decide
 // who takes his redshirt among the players who played four games or fewer and still have it; a
 // player can move to another position, his overall recomputed for it; both apply to the league.
 // `node tests/test_roster_moves.ts`
 import { start, test, run, assert, raises } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

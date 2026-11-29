@@ -4,7 +4,7 @@
 // caller works as before. Without this, a slow page's second click advanced two stages or acted on the wrong step.
 // `node tests/test_offseason_stale.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted, json_dumps } from "../engine_js/pyrt.ts";
+import { Random, sorted, json_dumps } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-stale-test" } });
 const { api, season } = game;

@@ -2,7 +2,7 @@
 // recruit the starting job, asked or not. It helps land him and is a real promise. Two promises at one position are both
 // judged on who starts; the second may not be believed, and it strains the first.
 import { start, test, run, assert, raises } from "./harness.ts";
-import { Random, sorted, get } from "../engine_js/pyrt.ts";
+import { Random, sorted, get } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

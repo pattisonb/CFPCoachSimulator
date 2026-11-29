@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { round, pyfloat } from "../engine_js/pyrt.ts";
+import { round, pyfloat } from "../engine/pyrt.ts";
 import { host } from "./game_host.ts";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

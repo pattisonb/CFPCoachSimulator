@@ -1,5 +1,5 @@
 // Recruiting over a real season: a seeded Coach Career played week by week, every school on its own.
-// - To the selection week, every school's commitments follow each recruit's commit style (career_js/persona.ts): a
+// - To the selection week, every school's commitments follow each recruit's commit style (career/persona.ts): a
 //   Signing Day recruit never commits before the early signing period; a Hat Ceremony picks one of the finalists he
 //   named, on or after his day; a Quiet Commit is marked quiet; only Needs Attention softens; Early Birds commit
 //   sooner than the rest.

@@ -1,9 +1,9 @@
-// Staff contracts (career_js/offseason.ts, carousel.js, recruiting.make_staff): every member of
+// Staff contracts (career/offseason.ts, carousel.js, recruiting.make_staff): every member of
 // your staff is signed through a year; under contract he rarely leaves, at expiry he shops and the
 // stayers re-sign.
 // `node tests/test_staff_contracts.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted, odict, is_odict, fmt } from "../engine_js/pyrt.ts";
+import { Random, sorted, odict, is_odict, fmt } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

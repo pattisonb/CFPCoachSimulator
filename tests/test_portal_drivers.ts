@@ -1,11 +1,11 @@
-// Why players enter the transfer portal (career_js/offseason: portal_odds, _departures, _retention_entries). A
+// Why players enter the transfer portal (career/offseason: portal_odds, _departures, _retention_entries). A
 // starter paid under his market at his program's NIL tier chases a deal; a slipping program (a tier lost this year,
 // a new head coach, a weak developer after a losing year) loses starters; a rising one keeps them. The reason Keep
 // Them Home and the portal recap give is the one that really drove him, and it fits his role: a starter is never
 // "tired of waiting his turn", and a benched player behind someone is "buried" and names him.
 // `node tests/test_portal_drivers.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason, recruiting } = game;

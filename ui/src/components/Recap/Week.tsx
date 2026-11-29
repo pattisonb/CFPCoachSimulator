@@ -74,7 +74,7 @@ interface Score {
   has_box: boolean;
 }
 
-/** GET /api/season/{id}/week_recap (sim_js/news.ts week_recap): one finished week. */
+/** GET /api/season/{id}/week_recap (sim/news.ts week_recap): one finished week. */
 export interface WeekRecap {
   week: number | null;
   weeks: number[];

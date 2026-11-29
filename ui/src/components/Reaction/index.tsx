@@ -12,7 +12,7 @@ import {
 import { messages as m } from "./messages.ts";
 import "./index.css";
 
-/** How he took a pitch (career_js/recruiting/part6.ts reaction_kind, plus polite and tired): its icon. */
+/** How he took a pitch (career/recruiting/part6.ts reaction_kind, plus polite and tired): its icon. */
 export const REACTION_ICON: Record<string, Icon> = {
   sold: SealCheck,
   hit: Fire,

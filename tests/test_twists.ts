@@ -6,7 +6,7 @@
 // (academic AI schools drop him, Academics pitches x2), Wants to See You Beat X (private to the school he told).
 // Then the weekly report, the save's size, determinism and the rate over a seeded season.
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted, minBy, get, fmt, json_dumps, is_odict, odict } from "../engine_js/pyrt.ts";
+import { Random, sorted, minBy, get, fmt, json_dumps, is_odict, odict } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;
@@ -365,7 +365,7 @@ function test_determinism_and_rate() {
 }
 
 // Python's round(x) for a float (halves to even)
-import { round as pyround } from "../engine_js/pyrt.ts";
+import { round as pyround } from "../engine/pyrt.ts";
 
 const base = fresh();
 const used = new Set();

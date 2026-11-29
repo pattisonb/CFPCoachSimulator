@@ -1,5 +1,5 @@
-// School grades are letters, and a recruit weighs them against what he wants (career_js/grades.ts SCHOOL_LINES,
-// career_js/recruiting/part6.ts). One scale turns a value into a letter for the game and the page. Each recruit holds
+// School grades are letters, and a recruit weighs them against what he wants (career/grades.ts SCHOOL_LINES,
+// career/recruiting/part6.ts). One scale turns a value into a letter for the game and the page. Each recruit holds
 // standards, drawn once from his own seed, typical for his stars and leaning with his personality, and never sent to
 // the page. Your letter against his standard decides how he takes a pitch (five ways), his interest before anyone has
 // worked him, what a contact is worth, your quick actions' blanket rate, and whether he will consider you at all. A
@@ -7,7 +7,7 @@
 // portal either; one already there stays, with every action off.
 // `node tests/test_standards.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { api, season, recruiting } = game;
@@ -62,7 +62,7 @@ function plain(want: (...args: any[]) => any = () => true) {
 
 test("a school grade is a letter on one scale, A+ to F, with recruiting's two cut-offs on its lines", () => {
   equal(grades.SCHOOL_LINES.map(([l]) => l), ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"]);
-  equal(grades.SCHOOL_LINES.map(([l]) => l).reverse(), grades.ORDER, "the game's own letters, worst first (career_js/grades.ts ORDER)");
+  equal(grades.SCHOOL_LINES.map(([l]) => l).reverse(), grades.ORDER, "the game's own letters, worst first (career/grades.ts ORDER)");
   const floors = grades.SCHOOL_LINES.map(([, f]) => f);
   assert(floors.every((f, i) => i === 0 || f < floors[i - 1]) && floors.at(-1) === 0, show(floors));
   for (const [l, f] of grades.SCHOOL_LINES) {                // each line: the value on it earns the letter, a hair under it the next one down

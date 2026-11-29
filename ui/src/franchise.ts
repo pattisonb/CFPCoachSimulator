@@ -5,7 +5,7 @@ import { lookOf } from "./faces.ts";
 // Play It on the Field: a roster link to Pocket Franchise's practice field (the reader is pocket-franchise
 // lib/game/roster-link.ts: it keeps the fields it knows and drops the rest). Two teams as the sim would take them into
 // a game (depth charts, current skills, form and morale, injuries, coaches, tendencies, schemes and formations) and
-// the game itself (sim_js/season/part3.ts playlink_team and playlink_game say what each field is), as raw DEFLATE +
+// the game itself (sim/season/part3.ts playlink_team and playlink_game say what each field is), as raw DEFLATE +
 // base64url in the link's fragment, so nothing is uploaded: it opens in the player's own browser and goes nowhere else.
 
 /** *tune* Where Pocket Franchise lives; VITE_POCKET_FRANCHISE_URL points it elsewhere (http://localhost:3000). */

@@ -2,7 +2,7 @@
 // one recruit in ten has it first, and the deciders who care about it carry it.
 // `node tests/test_pro_pitch.ts`
 import { start, test, run, assert } from "./harness.ts";
-import { fmt, get, sum } from "../engine_js/pyrt.ts";
+import { fmt, get, sum } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

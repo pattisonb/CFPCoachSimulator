@@ -1,11 +1,11 @@
-// Schedules for a league from a file (sim_js/schedule_gen.ts given a league's own rules; league_file.schedule_rules
+// Schedules for a league from a file (sim/schedule_gen.ts given a league's own rules; league_file.schedule_rules
 // and divisions): a new conference plays its own slate, listed rivals meet, divisions take added teams, removed teams
 // leave the rules, whatever sizes the file check allows can be scheduled, and the built-in league's schedule is
 // exactly what it always was.
 // `node tests/test_league_schedule.ts`
 import crypto from "node:crypto";
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, json_dumps, sorted } from "../engine_js/pyrt.ts";
+import { Random, json_dumps, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season } = game;

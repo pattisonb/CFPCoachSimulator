@@ -5,7 +5,7 @@ import { start, test, run, assert } from "./harness.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season } = game;
-const { api: engine } = await import("../engine_js/api.ts");
+const { api: engine } = await import("../engine/api.ts");
 
 test("a helper plays the roster file's game", () => {
   const st = season.new_season("smu", "full", 11, undefined, undefined, true);

@@ -1,6 +1,6 @@
 /* A helper of the game's worker (worker.js): it only plays games, so a week's games run on several cores at once.
    A helper is the game's one script (game.js, the same one worker.js loads: its engine and the whole game job,
-   sim_js/game_job.ts), the league's teams and the card scale they are read against, and no other file of the game.
+   sim/game_job.ts), the league's teams and the card scale they are read against, and no other file of the game.
 
    From worker.js: {kind: "init", me, ctrl, data, game, gameText, files} once (its number, the two shared buffers, the
    game's script: where it is, or under a skin its text, with the skin's names in it, and the few game files it reads:

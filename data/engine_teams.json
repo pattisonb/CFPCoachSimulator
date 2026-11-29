@@ -1,6 +1,6 @@
 {
 "format":3,
-"note":"The rosters. A player is one line. His `ratings` are his ratings, each by the name his card prints and each the number his card shows (1-99; the average player is about a 70). Change one and it is his rating everywhere. Everything else about how good he is, is worked out from them when the game reads this file (teamdata_js/rosters.js).",
+"note":"The rosters. A player is one line. His `ratings` are his ratings, each by the name his card prints and each the number his card shows (1-99; the average player is about a 70). Change one and it is his rating everywhere. Everything else about how good he is, is worked out from them when the game reads this file (teamdata/rosters.js).",
 "team_level_top_scale":0.7,
 "tendency_means":{"pass_rate":51.4,"tempo":53.9,"fourth_down_go_rate":44.5,"blitz_rate":37.8,"oc_play_calling":48.1,"dc_play_calling":48.6,"deep_shot_rate":45.3,"play_action_rate":51.5,"man_coverage_rate":43.8,"press_rate":44,"discipline":52},
 "teams":{

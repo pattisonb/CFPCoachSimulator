@@ -3,7 +3,7 @@
 // next year. The game's own export imported back is simply the built-in career.
 // `node tests/test_league_career.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, json_dumps, sorted } from "../engine_js/pyrt.ts";
+import { Random, json_dumps, sorted } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-league-test" } });
 const { api, season, offseason, recruiting, files } = game;
@@ -28,9 +28,9 @@ class Refused extends Error {
   [key: string]: any;   // (fields set in the constructor, as the port sets them)
   constructor(status, message) { super(`${status}: ${message}`); this.status = status; this.reason = message; }
 }
-/** One call the way the page's worker makes it (api.call_js): the result, or Refused. */
+/** One call the way the page's worker makes it (api.call_json): the result, or Refused. */
 function api_call(method, path, body = null, body_bytes = null) {
-  const out = api.call_js(method, path, body !== null ? JSON.stringify(body) : null, body_bytes);
+  const out = api.call_json(method, path, body !== null ? JSON.stringify(body) : null, body_bytes);
   if (out instanceof Uint8Array) return out;
   const r = JSON.parse(out);
   if (!r["ok"]) throw new Refused(r["status"], r["message"]);

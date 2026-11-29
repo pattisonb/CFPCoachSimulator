@@ -6,8 +6,8 @@
 // learners with big rooms) gained 8-12 points in an offseason and a career's 2027 seniors had about
 // 125 players rated 91+ where the real 2026 seniors had 25. `node tests/test_progression_realism.ts`
 import { start, test, run, assert } from "./harness.ts";
-import { Random, sorted } from "../engine_js/pyrt.ts";
-import * as st from "../engine_js/pystat.ts";
+import { Random, sorted } from "../engine/pyrt.ts";
+import * as st from "../engine/pystat.ts";
 import { f, repr } from "../tools/pytext.ts";
 
 const game = await start();

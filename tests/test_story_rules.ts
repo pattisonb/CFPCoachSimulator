@@ -1,11 +1,11 @@
-// What a recruit's story changes in recruiting (career_js/persona.ts story rules, read by recruiting): a Legacy's
+// What a recruit's story changes in recruiting (career/persona.ts story rules, read by recruiting): a Legacy's
 // head start at his school and what it costs that school to let him down; a Hometown Hero's pull to his state; a
 // Package Deal committing together, and only where both hold an offer; a Two-Sport recruit's draft risk and his
 // signing-day roll; an Injury Comeback's loyalty, the AI's doubt and his clouded potential; a Late Bloomer's jump.
 // Each rule forces the story on one prospect (his persona) and compares him with the same prospect with none.
 // `node tests/test_story_rules.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random } from "../engine_js/pyrt.ts";
+import { Random } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

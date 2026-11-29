@@ -8,7 +8,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { start, test, run, assert, ROOT } from "./harness.ts";
-import { json_dumps } from "../engine_js/pyrt.ts";
+import { json_dumps } from "../engine/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });          // in this process: the pool's order does not matter, but one process is simplest
 const { season } = game;

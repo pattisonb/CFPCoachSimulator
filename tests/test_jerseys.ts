@@ -1,9 +1,9 @@
-// Jersey numbers (career_js/offseason/part2.ts JERSEYS, jersey_legal, _jersey, renumber): an offensive lineman wears 50
+// Jersey numbers (career/offseason/part2.ts JERSEYS, jersey_legal, _jersey, renumber): an offensive lineman wears 50
 // to 79 and a quarterback, back, receiver or tight end never does; a new player draws from his group's own numbers;
 // and once the rosters are settled each offseason every player has a number he may wear that no teammate on his side of the ball has.
 // `node tests/test_jerseys.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random } from "../engine_js/pyrt.ts";
+import { Random } from "../engine/pyrt.ts";
 
 const game = await start();
 const { api, season } = game;

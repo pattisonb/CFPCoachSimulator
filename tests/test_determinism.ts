@@ -3,7 +3,7 @@
 // sees the same numbers every run.
 // `node tests/test_determinism.ts`
 import { start, test, run, assert } from "./harness.ts";
-import { Random, json_dumps, sorted } from "../engine_js/pyrt.ts";
+import { Random, json_dumps, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

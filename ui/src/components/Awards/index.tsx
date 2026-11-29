@@ -35,7 +35,7 @@ type Tab = "week" | "overview" | "heisman" | "national" | "coaches" | "allAmeric
 type Group = "all" | "poy" | "offense" | "defense" | "special";
 const GROUPS: Group[] = ["all", "poy", "offense", "defense", "special"];
 
-/** Each award's kind, by group (sim_js/awards.ts NATIONAL_AWARDS kinds; anything else counts as Player of the Year). */
+/** Each award's kind, by group (sim/awards.ts NATIONAL_AWARDS kinds; anything else counts as Player of the Year). */
 const OFFENSE = new Set([
   "qb",
   "qb_upper",

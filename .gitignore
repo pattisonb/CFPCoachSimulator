@@ -35,3 +35,7 @@ dist/
 skins/
 *.skin.json
 *.skin.json.gz
+
+# no Python comes back
+__pycache__/
+*.pyc

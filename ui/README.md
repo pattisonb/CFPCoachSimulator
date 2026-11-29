@@ -1,6 +1,6 @@
 # The App (React)
 
-The game's front end. The game itself (JavaScript: `app_js/`, `engine_js/`, `sim_js/`, `career_js/`, `teamdata_js/`)
+The game's front end. The game itself (TypeScript: `app/`, `engine/`, `sim/`, `career/`, `teamdata/`)
 runs in a Web Worker beside it (`workers/worker.ts`); there is no server.
 
 Stack: React 18, Vite 5, TypeScript (strict). Routing is the app's own (`src/router.ts`); there is no state library.

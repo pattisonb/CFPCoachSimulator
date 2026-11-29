@@ -3,7 +3,7 @@
 // the matchups are set before your game.
 // `node tests/test_gameday_split.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { odict, is_odict } from "../engine_js/pyrt.ts";
+import { odict, is_odict } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season } = game;

@@ -8,7 +8,7 @@ type Size = "sm" | "md" | "lg";
 /** Whether a string is a school grade the game sends ("A+", "B", "C-", "F"). */
 export const isSchoolGrade = (s: string | null | undefined): s is string => !!s && /^[A-DF][+-]?$/.test(s);
 
-/** The school grades, worst first (career_js/grades.ts ORDER): a grade's place is how it sorts. */
+/** The school grades, worst first (career/grades.ts ORDER): a grade's place is how it sorts. */
 const ORDER = ["F", "D-", "D", "D+", "C-", "C", "C+", "B-", "B", "B+", "A-", "A", "A+"];
 export const gradePlace = (grade: string | null | undefined): number => (grade ? ORDER.indexOf(grade) : -1);
 

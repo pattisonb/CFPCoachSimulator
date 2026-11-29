@@ -1,7 +1,7 @@
 // Promises judged all season (docs/superpowers/plans/2026-11-11-promises-judged-all-season.md). Task 1: the score,
 // the bands and the chip on synthetic week lists.
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, round, sum, sorted, get, json_dumps } from "../engine_js/pyrt.ts";
+import { Random, round, sum, sorted, get, json_dumps } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

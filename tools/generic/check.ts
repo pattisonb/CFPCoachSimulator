@@ -8,7 +8,7 @@ import { PY_SPACE, PY_WORD, any_upper, dict, is_dict, is_dir, len, longest_first
 export const SOURCE = new Set([".py", ".ts", ".tsx", ".js", ".mjs", ".html", ".css"]);
 export const _NAME = new RegExp(`[A-Z][${PY_WORD}'’.\\-]*(?: [A-Z][${PY_WORD}'’.\\-]*){1,4}`, "gu");
 // the game's JavaScript: shipped as one bundled file (tools/build_site.ts)
-export const JS_DIRS = ["engine_js", "sim_js", "teamdata_js", "career_js", "app_js"];
+export const GAME_DIRS = ["engine", "sim", "teamdata", "career", "app"];
 const BLOCK_COMMENT = /\/\*[^]*?\*\//gu;
 const LINE_COMMENT = new RegExp(`(?:(?<![^\\n])|[${PY_SPACE}])//[^\\n]*`, "gu");
 
@@ -32,7 +32,7 @@ export function shipped(root, files = null) {
       && !f.path.split(/[\\/]+/).includes("node_modules") && f.parts[0] !== "ui").map((f) => f.parts.join("/"));
   }
   const out = files.map((f) => `${root}/${f}`);
-  for (const js of JS_DIRS) {
+  for (const js of GAME_DIRS) {
     if (is_dir(path.join(root, js))) {
       for (const f of rglob(path.join(root, js))) {
         if (SOURCE.has(suffix(f.name)) && !f.parts.includes("test") && !path.join(root, js).split(/[\\/]+/).includes("test")) {
@@ -104,4 +104,4 @@ export function leaks(root, terms, files = null) {
 }
 
 /** The module as one object (`check.leaks`). */
-export const check = { SOURCE, _NAME, JS_DIRS, _strings, shipped, leaks };
+export const check = { SOURCE, _NAME, GAME_DIRS, _strings, shipped, leaks };

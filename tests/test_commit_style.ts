@@ -1,4 +1,4 @@
-// Commit Style (career_js/persona.ts): how a recruit goes about committing. The draw is seeded per prospect and never
+// Commit Style (career/persona.ts): how a recruit goes about committing. The draw is seeded per prospect and never
 // stored, and each style is a fifth of the class. An Early Bird commits sooner and firmer; a Signing Day recruit waits
 // for the early signing period; a Hat Ceremony names finalists and a date and picks among them on the day; a Quiet
 // Commit is kept from the news and from other schools (and his interest in them stops climbing); Needs Attention
@@ -6,7 +6,7 @@
 // Each rule is checked with the style forced on one prospect.
 // `node tests/test_commit_style.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { get } from "../engine_js/pyrt.ts";
+import { get } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

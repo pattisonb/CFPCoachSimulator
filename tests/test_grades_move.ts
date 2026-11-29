@@ -4,7 +4,7 @@
 // with how the program's players grew and who it kept (the transfers that once moved Academics are Culture's).
 // `node tests/test_grades_move.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { Random, round, sorted } from "../engine_js/pyrt.ts";
+import { Random, round, sorted } from "../engine/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

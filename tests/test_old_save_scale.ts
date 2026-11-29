@@ -1,11 +1,11 @@
 // A save from before the game kept every number as the card's is turned into card numbers once, as it loads
-// (teamdata_js/old_saves.ts, called by season.load_season): recruits kept in the recruiting model's numbers (card numbers
+// (teamdata/old_saves.ts, called by season.load_season): recruits kept in the recruiting model's numbers (card numbers
 // already) get their ratings, overall and projected overall worked out again with each scouting read as far off the
 // truth as it was; a league kept on the earlier numbers gets every rating, room and coach as the card numbers they
 // showed as. Either is stamped as card numbers and never converted twice.
 // `node tests/test_old_save_scale.ts`
 import { start, test, run, assert, equal } from "./harness.ts";
-import { old_saves } from "../teamdata_js/old_saves.ts";
+import { old_saves } from "../teamdata/old_saves.ts";
 
 const game = await start();
 const { recruiting } = game;

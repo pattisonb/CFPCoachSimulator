@@ -1,4 +1,4 @@
-// The game's API (app_js/api.ts), the one door the page uses: routing and refusals, a career made, read, listed,
+// The game's API (app/api.ts), the one door the page uses: routing and refusals, a career made, read, listed,
 // deleted, exported and imported, coaches saved, a run of weeks played a step at a time (pause, a failure, game day),
 // and every route the page calls registered. (The offseason rolling over year after year: tests/test_api_rollover.ts.)
 // `node tests/test_api_dispatch.ts`
@@ -178,15 +178,15 @@ test("while a run is in progress an import, another season and a new season are 
 test("a reply holding NaN is a 500 with a message, and the dispatcher carries on", () => {
   api.ROUTES.push(["GET", "/api/test-nan", () => ({ x: NaN })]);
   try {
-    const r = JSON.parse(api.call_js("GET", "/api/test-nan", null));
+    const r = JSON.parse(api.call_json("GET", "/api/test-nan", null));
     assert(r["ok"] === false && r["status"] === 500 && r["message"].includes("JSON"), JSON.stringify(r));
-    assert(JSON.parse(api.call_js("GET", "/api/teams/smu", null))["ok"]);
+    assert(JSON.parse(api.call_json("GET", "/api/teams/smu", null))["ok"]);
   } finally {
     api.ROUTES.pop();
   }
-  const bad = JSON.parse(api.call_js("POST", "/api/coaches", "{not json"));
+  const bad = JSON.parse(api.call_json("POST", "/api/coaches", "{not json"));
   assert(bad["ok"] === false && bad["status"] === 400, "invalid JSON in a body is a 400");
-  const missing = JSON.parse(api.call_js("GET", "/api/nothing", null));
+  const missing = JSON.parse(api.call_json("GET", "/api/nothing", null));
   assert(missing["ok"] === false && missing["status"] === 404);
 });
 

@@ -3,8 +3,8 @@
 // five games (compare it before and after an engine change) and checks the log with `--check`.
 import crypto from "node:crypto";
 import { start, test, run, assert } from "./harness.ts";
-import { json_dumps } from "../engine_js/pyrt.ts";
-import { simulate_game } from "../engine_js/index.ts";
+import { json_dumps } from "../engine/pyrt.ts";
+import { simulate_game } from "../engine/index.ts";
 
 const game = await start();
 const { season } = game;

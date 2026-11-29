@@ -1,4 +1,4 @@
-// Rivalries (data/rivalries.json; sim_js/season rivalry_for, rivalry_series, rivalries_view): every rivalry names two
+// Rivalries (data/rivalries.json; sim/season rivalry_for, rivalry_series, rivalries_view): every rivalry names two
 // teams of the game and their series; the series moves when the game is played, and the schedule and the rivalries
 // page show it; a rivalry with no history reads "First Meeting"; the service academies' game in selection week counts.
 // `node tests/test_rivalries.ts`

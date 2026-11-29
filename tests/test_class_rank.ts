@@ -1,4 +1,4 @@
-// Class rank (career_js/prospects.ts class_table): the Recruiting tab's `class_rank` (also the Office's and
+// Class rank (career/prospects.ts class_table): the Recruiting tab's `class_rank` (also the Office's and
 // Headquarters' Class at a Glance) is your row's `rank` on the Classes tab (Headquarters' Recruiting Rankings).
 // Both rank the classes as you see them: another school's Quiet Commit is left out, your own counts. Checked
 // through the API on an Ohio State career, seed 9, six weeks in with Auto-recruit on. Saves go to a temporary
