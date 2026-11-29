@@ -1,7 +1,7 @@
 // Sim a few weeks and print the injury list, personnel usage and line rotation.
 // `node tests/test_injuries.mjs [weeks]`
 import { start, test, run } from "./harness.mjs";
-import { cmp, fmt, get } from "../engine_js/pyrt.js";
+import { cmp, fmt, get } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season } = game;

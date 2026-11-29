@@ -4,7 +4,7 @@
 // advances: points on his list, the weekly report, the stage arrows and a verbal commit firming up.
 // `node tests/test_recruit_actions.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, round } from "../engine_js/pyrt.js";
+import { Random, get, round } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

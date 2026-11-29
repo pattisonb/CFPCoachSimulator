@@ -4,7 +4,7 @@
 // your non-conference games, and the new season plays exactly what was drawn and traded.
 // `node tests/test_offseason_conferences.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted, parse_ordered } from "../engine_js/pyrt.js";
+import { Random, sorted, parse_ordered } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season, offseason } = game;

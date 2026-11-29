@@ -1,11 +1,11 @@
-// The yearly meeting with your athletic director (career_js/offseason.js review): at the
+// The yearly meeting with your athletic director (career_js/offseason.ts review): at the
 // Departures step the AD gives his verdict on your season; on the hot seat you can make your case,
 // offer a change on your staff or ask for one more year, and the firing (only at the end of a
 // season) is decided there. Fired, you walk the offseason on Auto and pick your next job at the
 // Staff step.
 // `node tests/test_ad_review.mjs`
 import { start, test, run, assert, raises } from "./harness.mjs";
-import { Random, sorted, floordiv } from "../engine_js/pyrt.js";
+import { Random, sorted, floordiv } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

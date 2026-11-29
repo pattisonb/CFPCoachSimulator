@@ -1,12 +1,12 @@
-// A career's offseason, step by step on one career (career_js/offseason.js, league.js): who leaves and how, the draft
+// A career's offseason, step by step on one career (career_js/offseason.ts, league.js): who leaves and how, the draft
 // by position, the signed classes arriving, the transfer portal as four weeks of recruiting, development, your staff,
 // the coaching carousel, and the next season on the career's own league. The finished season is made up (scores and
 // signed classes) so the test runs in under a minute; the tests are one offseason in order, each from where the last
 // left it.
 // `node tests/test_offseason.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted, round } from "../engine_js/pyrt.js";
-import { mean, pstdev } from "../engine_js/pystat.js";
+import { Random, sorted, round } from "../engine_js/pyrt.ts";
+import { mean, pstdev } from "../engine_js/pystat.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-offseason-test" } });
 const { season, offseason, recruiting, files } = game;

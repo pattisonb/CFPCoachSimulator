@@ -1,4 +1,4 @@
-// Headquarters' server side (career_js/headquarters.js and its three routes in app_js/api): the widget layout saved
+// Headquarters' server side (career_js/headquarters.ts and its three routes in app_js/api): the widget layout saved
 // in the career and read back, an old save reading as an empty layout, bad layouts and plans refused with nothing
 // stored, widget ids the server does not know kept, and the reads no other view has: your commits by week, this
 // week's movers, last contacts, the roster outlook with replacements, next year's depth chart, What-If, goals, tasks

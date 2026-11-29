@@ -1,7 +1,7 @@
 // Quick check of season-long stats: sim a few weeks and print team and player leaders.
 // `node tests/test_stats.mjs [team] [weeks]`
 import { start, test, run } from "./harness.mjs";
-import { fmt, json_dumps } from "../engine_js/pyrt.js";
+import { fmt, json_dumps } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const season = game.season;

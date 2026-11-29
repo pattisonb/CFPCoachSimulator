@@ -1,10 +1,10 @@
 // Program ratings' starting values (data/program_history.json,
-// read by career_js/programs.js): every FBS program's history, winning, market, NIL, conference
+// read by career_js/programs.ts): every FBS program's history, winning, market, NIL, conference
 // and coach scores (0-100), the mixed rating and its tier, with the top of the list recognizable.
 // `node tests/test_program_history.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { fmt, get, sum, sorted } from "../engine_js/pyrt.js";
-import { median } from "../engine_js/pystat.js";
+import { fmt, get, sum, sorted } from "../engine_js/pyrt.ts";
+import { median } from "../engine_js/pystat.ts";
 
 const game = await start();
 const { season } = game;

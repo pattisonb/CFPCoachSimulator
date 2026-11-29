@@ -4,7 +4,7 @@
 // receiving votes that wins enters ahead of it.
 // `node tests/test_poll_entries.mjs`
 import { start, test, run, assert } from "./harness.mjs";
-import { sorted } from "../engine_js/pyrt.js";
+import { sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const polls = game.modules.polls;

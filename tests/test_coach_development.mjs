@@ -5,7 +5,7 @@
 // and the Staff step shows your staff's changes.
 // `node tests/test_coach_development.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted, sum, truthy, json_dumps, is_odict, odict } from "../engine_js/pyrt.js";
+import { Random, sorted, sum, truthy, json_dumps, is_odict, odict } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

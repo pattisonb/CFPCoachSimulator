@@ -40,7 +40,7 @@ test("nothing makes them: no build step, no host command, and the files that fed
     assert(!fs.existsSync(path.join(ROOT, f)), `${f} is back`);
     assert(!build.DATA_FILES.some((d) => d.startsWith(f)), `${f} is packed`);
   }
-  assert(!/base_team|write_base_files|cfb_sim_data\/teams/.test(read("career_js/league.js")), "the league reads source rosters");
+  assert(!/base_team|write_base_files|cfb_sim_data\/teams/.test(read("career_js/league.ts")), "the league reads source rosters");
 });
 
 test("every player in them has one set of ratings by the names his card prints, an id and a name, and nothing worked out", async () => {

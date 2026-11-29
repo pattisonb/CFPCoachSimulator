@@ -1,10 +1,10 @@
-// The living program rating (career_js/programs.js). Every team in a career's league carries its program; each
+// The living program rating (career_js/programs.ts). Every team in a career's league carries its program; each
 // offseason the rating moves with results, slowly for prestige and the market, by the AD's hand for NIL; a decade of
 // winning lifts a program about a tier and no more. Everything that asks how good a program is reads it: the AD's
 // goal, the NIL budget, recruiting's prestige pull, development, and which jobs a sitting head coach will leave for.
 // `node tests/test_programs.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, round, sorted } from "../engine_js/pyrt.js";
+import { Random, round, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason, recruiting } = game;

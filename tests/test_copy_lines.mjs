@@ -2,7 +2,7 @@
 // "with an ankle sprain", "with back spasms").
 // `node tests/test_copy_lines.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { cfg } from "../engine_js/game_config.js";
+import { cfg } from "../engine_js/game_config.ts";
 
 const game = await start();
 const news = game.modules.news;

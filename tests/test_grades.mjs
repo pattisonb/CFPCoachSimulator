@@ -1,4 +1,4 @@
-// Letter grades for overall potential (career_js/grades.js): the bands, the plus and minus, how reads sort.
+// Letter grades for overall potential (career_js/grades.ts): the bands, the plus and minus, how reads sort.
 // `node tests/test_grades.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
 

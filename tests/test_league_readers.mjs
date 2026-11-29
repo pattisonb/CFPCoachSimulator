@@ -5,7 +5,7 @@
 // name, and nothing in it says null, undefined or NaN, names Kent State, or carries an FCS stand-in's old name.
 // `node tests/test_league_readers.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-readers-test" } });
 const { api, season, recruiting } = game;

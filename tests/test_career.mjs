@@ -3,7 +3,7 @@
 // `node tests/test_career.mjs`
 import zlib from "node:zlib";
 import { start, test, run, assert, equal, raises } from "./harness.mjs";
-import { json_dumps } from "../engine_js/pyrt.js";
+import { json_dumps } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { career, season, files } = game;
@@ -35,7 +35,7 @@ test("career", () => {
     season.new_season("ohio-state", "remaining", undefined, undefined, undefined, true);
     started = true;
   } catch (e) {
-    // a ValueError, or a plain Error with the same message (sim_js/season/part1.js new_season)
+    // a ValueError, or a plain Error with the same message (sim_js/season/part1.ts new_season)
     if (!(e instanceof ValueError || e.message === "a season starts from week 1")) throw e;
   }
   assert(!started, "a career started from today");

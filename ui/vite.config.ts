@@ -32,10 +32,10 @@ function gameFiles(): Plugin {
       // (forward slashes throughout: on Windows REPO_ROOT has backslashes, and a changed file is compared with these
       // after its own are turned, so a game file's change was never seen and the page kept the old game)
       const dirs = GAME_DIRS.map((d) => `${REPO_ROOT}${d}/`.replaceAll("\\", "/"));
-      server.watcher.add([...dirs, `${UI_ROOT}game.entry.js`]);
+      server.watcher.add([...dirs, `${UI_ROOT}game.entry.ts`]);
       server.watcher.on("all", (_event, file) => {
         const f = file.replaceAll("\\", "/");
-        if (!f.endsWith(".js") || !(f.endsWith("ui/game.entry.js") || dirs.some((d) => f.startsWith(d)))) return;
+        if (!f.endsWith(".js") || !(f.endsWith("ui/game.entry.ts") || dirs.some((d) => f.startsWith(d)))) return;
         stale = true;
         server.ws.send({ type: "full-reload" });
       });

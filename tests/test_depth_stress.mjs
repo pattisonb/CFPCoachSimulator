@@ -5,8 +5,8 @@
 // role starting the formation's number with nobody missing, the formations filled with no one twice, and a game played.
 // `node tests/test_depth_stress.mjs [moves] [team]`
 import { start, test, run, assert as hard } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
-import { api as engine } from "../engine_js/api.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
+import { api as engine } from "../engine_js/api.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { api, season } = game;

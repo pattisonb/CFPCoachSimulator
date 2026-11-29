@@ -4,7 +4,7 @@
 // comes off the pool.
 // `node tests/test_retention.mjs`
 import { start, test, run, assert, equal, raises } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season, offseason, recruiting } = game;

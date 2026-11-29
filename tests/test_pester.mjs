@@ -5,7 +5,7 @@
 // calls it. A pitch mark is what he said about each topic you pitched him: He Lit Up, Weak Case, Not His Thing, No Read.
 // `node tests/test_pester.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { get } from "../engine_js/pyrt.js";
+import { get } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { api, recruiting } = game;

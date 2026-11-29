@@ -1,11 +1,11 @@
-// The NIL economy (career_js/recruiting/part2.js, career_js/offseason/): the portal runs on this season's money. Each
+// The NIL economy (career_js/recruiting/part2.ts, career_js/offseason/): the portal runs on this season's money. Each
 // school's portal pool is what it had left of the year's budget plus a reward for the season it had, never less than
 // the collective's portal fund (PORTAL_FLOOR of the budget); keeping players home spends from that pool; what is
 // unspent after the portal carries into next year's budget, capped by the program's tier, and is applied once. Saves
 // from before the pool open the offseason and the portal all the same.
 // `node tests/test_nil_economy.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, sorted, floordiv } from "../engine_js/pyrt.js";
+import { Random, get, sorted, floordiv } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

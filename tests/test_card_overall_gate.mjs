@@ -1,4 +1,4 @@
-// The card's overall never reaches an engine rating (teamdata_js/build_teams.js, teamdata_js/game_scale.js): the real
+// The card's overall never reaches an engine rating (teamdata_js/build_teams.ts, teamdata_js/game_scale.ts): the real
 // 2026 build with every card-overall constant moved (data/game_scale.json `card_overall`) differs from the build as it
 // stands in the players' "ovr" and nowhere else, so refitting how an overall is shown can never change how a game plays.
 // And every built player's card is scored at the position his skills were made for (game_scale.card_position).
@@ -11,7 +11,7 @@ const game = await start();
 const { build_teams, game_scale } = game.modules;
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
-// every team in the source format the build reads (a league's teams: career_js/league.js), each player's overall
+// every team in the source format the build reads (a league's teams: career_js/league.ts), each player's overall
 // left for the build to score
 const sources = game.modules.league.source_teams(game.modules.league.from_base(2027));
 for (const t of sources) for (const p of t["roster"]) { delete p["ovr"]; delete p["overall"]; }

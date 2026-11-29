@@ -22,7 +22,7 @@ interface Props {
   onTeam?: (slug: string) => void;
 }
 
-/** One program (GET /programs → rows[], career_js/programs.js): where it stands and what it is built on. */
+/** One program (GET /programs → rows[], career_js/programs.ts): where it stands and what it is built on. */
 interface Program {
   team: string;
   name: string;
@@ -138,7 +138,7 @@ const proLetter = (p: Program, g: string): string | null => {
 /**
  * Programs: Your Program (its standing, its three headline readings, its twelve school grades as letters on a bar, the
  * positions it sends to the pros, and your AD's goal), then Every Program on the same measures. Every grade is a
- * letter, A+ to F (the game's own: career_js/grades.js), drawn as a patch in the program's colors, never a number; a
+ * letter, A+ to F (the game's own: career_js/grades.ts), drawn as a patch in the program's colors, never a number; a
  * grade that moved this offseason carries an arrow.
  */
 export default function Programs({ season, teams, onTeam }: Props) {

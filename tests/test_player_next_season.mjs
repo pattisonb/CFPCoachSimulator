@@ -3,7 +3,7 @@
 // Home, that he wants to leave), so a link to a player never lands on last season's page with nothing about him.
 // `node tests/test_player_next_season.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-next-test" } });
 const { api, season, offseason } = game;

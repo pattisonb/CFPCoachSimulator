@@ -11,7 +11,7 @@
 // - an old save with a call left open, or marks from a frozen week, heals on load.
 // `node tests/test_contact_limits.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, sorted } from "../engine_js/pyrt.js";
+import { Random, get, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { api, season, recruiting } = game;

@@ -9,14 +9,14 @@
 // app are copied to a scratch folder, the names are swapped there, and the build reads the copy.
 //
 // What lands in `ui/dist/`: the app (`npm run build` in ui/), `worker.js` (the game's host in the browser) and
-// `sim-worker.js` (its helpers), `game.js` (the whole game, app_js/game.js as one script: both workers load it),
+// `sim-worker.js` (its helpers), `game.js` (the whole game, app_js/game.ts as one script: both workers load it),
 // the data pack a career reads (`game-data.br`, brotli, for a server that says so, and the same pack as
 // `game-data.gz` for one that does not: see write_pack), `boot/` (the team picker's answers worked out ahead, so the
 // first screen shows before the game has loaded: `boot/teams.json` and one `boot/teams/<slug>.json` a team) and
 // `version.json` (the commit).
 //
 // Nothing is made from the data: the pack is the repository's data files as they are (a generic build's with the names
-// swapped). A career's first league is read from the roster file by the game as it runs (career_js/league.js).
+// swapped). A career's first league is read from the roster file by the game as it runs (career_js/league.ts).
 //
 // A generic build also takes a skin (ui/public/skin.js: a file the player loads to give the game other names, in his
 // browser only): `write_names` publishes, beside game.js and the app's script, the list of the spots where a name
@@ -51,7 +51,7 @@ export const DATA_FILES = [
   "data/major_cities.json", "data/base_meta.json", "data/old_saves.json",
 ];
 // What a build makes itself from other data: nothing. The rosters and the teams' identities are committed files, and
-// a career's first league is read from the roster file by the game as it runs (career_js/league.js from_base).
+// a career's first league is read from the roster file by the game as it runs (career_js/league.ts from_base).
 export const GENERATED = [];
 // The rosters as the game reads them, and the one place a real player's ratings live (the player's rule: a static file
 // in the repository that he changes by hand, with nothing between a rating and the game). They are committed and
@@ -153,13 +153,13 @@ export function write_pack(root, out) {
 }
 
 /**
- * The whole game as one plain script that sets the global `Game` (ui/game.entry.js), for worker.js and sim-worker.js.
+ * The whole game as one plain script that sets the global `Game` (ui/game.entry.ts), for worker.js and sim-worker.js.
  * `ui`: the app's folder (its node_modules has esbuild and the gzip library). Minified, it has no comments: they are
  * the only place the code names a school.
  */
 export function bundle_game(ui, outfile, minify = true) {
   const esbuild = createRequire(path.join(ui, "package.json"))("esbuild");
-  esbuild.buildSync({ entryPoints: [path.join(ui, "game.entry.js")], bundle: true, format: "iife", globalName: "Game", minify,
+  esbuild.buildSync({ entryPoints: [path.join(ui, "game.entry.ts")], bundle: true, format: "iife", globalName: "Game", minify,
     logLevel: "warning", outfile, absWorkingDir: ui });
 }
 

@@ -3,7 +3,7 @@
 // and keeps his offer; a signee's profile shows his full ratings to the school he signed with.
 // `node tests/test_commits.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { sorted, floordiv } from "../engine_js/pyrt.js";
+import { sorted, floordiv } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

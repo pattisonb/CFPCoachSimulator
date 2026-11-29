@@ -64,7 +64,7 @@ function triageLevel(roster: number, have: number, of: number): number {
 }
 
 /** The roster groups in order (the keys a need is counted under). */
-// the line, linebackers and safeties as their positions (career_js/recruiting.js SPOTS), in depth-chart order
+// the line, linebackers and safeties as their positions (career_js/recruiting.ts SPOTS), in depth-chart order
 const GROUP_ORDER = [
   "QB",
   "RB",

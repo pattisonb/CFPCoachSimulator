@@ -4,8 +4,8 @@
 // `node tests/test_morale.mjs`
 import crypto from "node:crypto";
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { get, json_dumps, round, sorted, sum } from "../engine_js/pyrt.js";
-import { simulate_game } from "../engine_js/index.js";
+import { get, json_dumps, round, sorted, sum } from "../engine_js/pyrt.ts";
+import { simulate_game } from "../engine_js/index.ts";
 
 const game = await start();
 const season = game.season;

@@ -3,7 +3,7 @@
 // through the rollover (and a transfer), and his page lists them.
 // `node tests/test_player_history.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

@@ -16,12 +16,12 @@ Two things depend on the rules below:
 
 ## Why the Code Looks Like Python
 
-- **One file per Python file, with the Python's names.** `sim_js/polls.js` was `sim/polls.py`. Functions, dict keys
+- **One file per Python file, with the Python's names.** `sim_js/polls.ts` was `sim/polls.py`. Functions, dict keys
   and locals are snake_case, in the original order. Comments that cite a `.py` file or "the Python" are from the
   move; the JavaScript file of the same name is what they mean now.
-- **Python's behavior comes from `engine_js/pyrt.js`.** It has Python's `random` (the Mersenne Twister, seeded from a
+- **Python's behavior comes from `engine_js/pyrt.ts`.** It has Python's `random` (the Mersenne Twister, seeded from a
   number or from text as Python seeds it), `round`, `sum`, `sorted`, and the built-ins whose JavaScript namesakes
-  differ. `engine_js/pystat.js` has the `statistics` module's exact `mean`, `fmean`, `median` and `pstdev`.
+  differ. `engine_js/pystat.ts` has the `statistics` module's exact `mean`, `fmean`, `median` and `pstdev`.
 - **Data is plain JSON shapes.** Lists and tuples are arrays, dicts are plain objects (or an `odict`, below), sets
   are `Set`, `None` is `null`. A function that returned a tuple returns an array. Keyword arguments became
   positional ones; a caller that skips one passes `undefined`.
@@ -37,7 +37,7 @@ result or a save.
   result after it. A draw inside `&&`/`||`, a `?:`, a `.map` or a `.some` happens only when that code runs: write the
   loop out when the order is not obvious.
 - **New randomness gets its own stream**, seeded from text that names it (`_rng(state, "<name>")` in
-  `sim_js/awards.js`, or ``new Random(`<name>-${seed}-...`)``), so it moves nothing that exists.
+  `sim_js/awards.ts`, or ``new Random(`<name>-${seed}-...`)``), so it moves nothing that exists.
   `random.choices(pop, { weights: w })[0]` takes `weights`, `cumWeights` and `k`.
 - Seed text is built with the same characters every time. A value inside it is written the way the file already writes it (the local
   `pystr` helpers write a missing value as `None`, as the seeds always have).
@@ -53,7 +53,7 @@ result or a save.
 - Averages and deviations that reach a result use `pystat.js`, not a hand-written mean.
 - `Math.pow`, `Math.exp`, `Math.log`, `Math.sin` and `Math.cos` are the JavaScript engine's own and can differ from
   another machine's in the sixteenth digit. Do not store such a value where its last digit is compared exactly:
-  round it, or compare with a margin. A whole-number power can be made exact (`pypow` in `career_js/recruits.js`).
+  round it, or compare with a margin. A whole-number power can be made exact (`pypow` in `career_js/recruits.ts`).
 
 ## Sorting, Lookups and Truth
 
@@ -76,7 +76,7 @@ order they were added in. Where such a dict is only looked up by key, a plain ob
 - `state["games"]` (keyed by event id) and `state["my_boxes"]` are odicts, and so is any dict built from them and
   then walked.
 - A season read from its text is read with `parse_ordered(text, [["games"], ["my_boxes"]])`
-  (`sim_js/season/part3.js`, `career_js/career.js`), never a bare `JSON.parse`.
+  (`sim_js/season/part3.ts`, `career_js/career.ts`), never a bare `JSON.parse`.
 - `get`, `in`, `Object.keys/values/entries`, `for...in`, `delete` and `JSON.stringify` work on an odict as on a
   plain object. `structuredClone` and `postMessage` do not: send its JSON text.
 
@@ -89,15 +89,15 @@ A new dict keyed by ids, weeks or years that will be walked needs the same care.
   Constants and state live only on that object and are read through it, inside the file too (`cfg.MOMENTUM`,
   `season.FINAL_WEEK`), because a caller, a test or a tool may replace one.
 - **Other files are reached through their namespace**, never by importing a function by name: the files depend on
-  each other in circles. Import the namespace (`import { polls } from "./polls.js";`) where that does not make a
-  cycle at load, and otherwise go through `modules` from `engine_js/modules.js` (`modules.season.load_teams()`),
+  each other in circles. Import the namespace (`import { polls } from "./polls.ts";`) where that does not make a
+  cycle at load, and otherwise go through `modules` from `engine_js/modules.ts` (`modules.season.load_teams()`),
   which is looked up when the call runs.
-- **Every file registers itself** as its last line (`modules.polls = polls;`), and `app_js/game.js` imports every
+- **Every file registers itself** as its last line (`modules.polls = polls;`), and `app_js/game.ts` imports every
   file so that all of them are registered before a host makes a call. A new file needs both.
 
 ## Big Files in Parts
 
-`sim_js/season.js`, `career_js/recruiting.js`, `career_js/offseason.js` and `app_js/api.js` each load a folder of
+`sim_js/season.ts`, `career_js/recruiting.ts`, `career_js/offseason.ts` and `app_js/api.ts` each load a folder of
 parts (`season/part1.js` to `part6.js`) in order. Every part imports the one namespace object from `<name>_ns.js` and:
 
 - defines its functions as local `function name(...)` and puts them on the namespace at the end of the part
@@ -109,7 +109,7 @@ parts (`season/part1.js` to `part6.js`) in order. Every part imports the one nam
 
 ## Files
 
-The game never touches `fs`, `fetch` or `localStorage`. It reads and writes through `engine_js/files.js`, and the
+The game never touches `fs`, `fetch` or `localStorage`. It reads and writes through `engine_js/files.ts`, and the
 host says how (`set_reader`, `set_store`): the browser's worker keeps files in memory and saves in IndexedDB
 (`ui/public/worker.js`), Node uses a folder (`tools/game_host.mjs`).
 
@@ -125,7 +125,7 @@ host says how (`set_reader`, `set_store`): the browser's worker keeps files in m
 ## Hosts, Time and Ids
 
 - There are no processes or threads in the game. A week's games go through `season.play_jobs(jobs, on_result)`,
-  which plays each with `_sim_one` from `sim_js/game_job.js`, in order; the browser's worker replaces it to share
+  which plays each with `_sim_one` from `sim_js/game_job.ts`, in order; the browser's worker replaces it to share
   the games with its helpers, and a helper's result must be the same as the game's own.
 - The clock and random ids (`new Date()`, `crypto.randomUUID()`) are used only for a save's id and its timestamps,
   never for anything a result depends on.

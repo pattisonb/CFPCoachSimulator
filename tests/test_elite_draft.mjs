@@ -5,7 +5,7 @@
 // to declare and stayed a senior.
 // `node tests/test_elite_draft.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season, offseason } = game;

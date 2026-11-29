@@ -1,10 +1,10 @@
-// The coaching market (career_js/carousel.js): the league keeps a pool of named coaches for hire
+// The coaching market (career_js/carousel.ts): the league keeps a pool of named coaches for hire
 // (fired and let-go coaches, plus a generated supply), every opening around the league is filled from
 // it or from sitting coaches, nobody holds two jobs, a coach fired this offseason sits in the pool,
 // and your own openings offer the market's coaches with why each is available.
 // `node tests/test_coach_market.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, sorted, truthy } from "../engine_js/pyrt.js";
+import { Random, get, sorted, truthy } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

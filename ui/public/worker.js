@@ -1,4 +1,4 @@
-/* The game in a Web Worker: the whole game is JavaScript (game.js, one script: app_js/game.js bundled by
+/* The game in a Web Worker: the whole game is JavaScript (game.js, one script: app_js/game.ts bundled by
    tools/build_site.mjs or the dev server), with its files in memory. The game's own data (the teams, the base league,
    the faces) is one download, the data pack; the seasons, coaches and leagues folders are kept in IndexedDB, written
    after every call that changed a file. A career's box scores and its own league are in memory only while it is the one
@@ -20,7 +20,7 @@
    the skin off and starts again without it. */
 "use strict";
 
-const GAME = "game.js";              // the game, one script (ui/game.entry.js): the global `Game`
+const GAME = "game.js";              // the game, one script (ui/game.entry.ts): the global `Game`
 // The data pack (tools/build_site.mjs write_pack): the brotli one where the server says so (Content-Encoding: br,
 // vercel.json: the browser has unpacked it by the time it is read here), else the gzip one, unpacked here.
 const PACK = "game-data.br", PACK_GZIP = "game-data.gz";
@@ -33,7 +33,7 @@ let dbName = DB_NAME;      // a skin's careers are a store of their own (`${DB_N
 
 const queue = [];          // messages from the page, served in order
 let wake = null;           // resolves the pump's wait for a message
-let api = null;            // the game's dispatcher (app_js/api.js)
+let api = null;            // the game's dispatcher (app_js/api.ts)
 let breakStorage = false;  // a test hook: every persist fails
 let breakRestore = false;  // a test hook: reading the saves at start fails
 let breakStep = false;     // a test hook: the next sim step throws (a failure after ready)
@@ -70,7 +70,7 @@ function loading(stage, loaded, total, blocked) { postMessage({ kind: "loading",
 
 // ---- the game's files -------------------------------------------------------------------------------------------
 // Every file the game reads or writes, by its path from the project's root: the data pack's (never written back) and
-// the kept folders' (KEPT), which are also in IndexedDB. The game reads and writes at once (engine_js/files.js), so
+// the kept folders' (KEPT), which are also in IndexedDB. The game reads and writes at once (engine_js/files.ts), so
 // everything is in memory; `changes` is what the store has not been told yet.
 const mem = new Map();          // path -> text
 // A career's heavy files (its box scores, some 70 MB a season, and its own league, some 20 MB) are in memory only

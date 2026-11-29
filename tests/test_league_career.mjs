@@ -3,7 +3,7 @@
 // next year. The game's own export imported back is simply the built-in career.
 // `node tests/test_league_career.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, json_dumps, sorted } from "../engine_js/pyrt.js";
+import { Random, json_dumps, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-league-test" } });
 const { api, season, offseason, recruiting, files } = game;

@@ -15,8 +15,8 @@
 // |sim/real - 1| over the ranks shown) to tune against.
 import fs from "node:fs";
 import path from "node:path";
-import * as st from "../engine_js/pystat.js";
-import { json_dumps, sorted } from "../engine_js/pyrt.js";
+import * as st from "../engine_js/pystat.ts";
+import { json_dumps, sorted } from "../engine_js/pyrt.ts";
 import { ROOT, boot, is_main, f, left, parse_args } from "./pytext.mjs";
 
 // the real seasons' files (an object, so a caller can point one elsewhere)

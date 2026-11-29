@@ -5,7 +5,7 @@
 // a save from before this simply shows what it did.
 // `node tests/test_game_log_seasons.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-gamelog-test" } });
 const { api, season, offseason } = game;

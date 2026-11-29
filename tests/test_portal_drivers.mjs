@@ -5,7 +5,7 @@
 // "tired of waiting his turn", and a benched player behind someone is "buried" and names him.
 // `node tests/test_portal_drivers.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason, recruiting } = game;

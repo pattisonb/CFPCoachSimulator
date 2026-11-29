@@ -1,4 +1,4 @@
-// The game's API (app_js/api.js), the one door the page uses: routing and refusals, a career made, read, listed,
+// The game's API (app_js/api.ts), the one door the page uses: routing and refusals, a career made, read, listed,
 // deleted, exported and imported, coaches saved, a run of weeks played a step at a time (pause, a failure, game day),
 // and every route the page calls registered. (The offseason rolling over year after year: tests/test_api_rollover.mjs.)
 // `node tests/test_api_dispatch.mjs`

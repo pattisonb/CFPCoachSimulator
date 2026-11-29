@@ -3,7 +3,7 @@
 // how many signed from high school, how many return, and the transfer commits.
 // `node tests/test_portal_needs.mjs`
 import { start, test, run, assert } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { api, season, recruiting } = game;

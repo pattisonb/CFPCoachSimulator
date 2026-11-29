@@ -1,11 +1,11 @@
-// Scouting (career_js/recruiting/part5.js, career_js/prospects.js): your staff and their areas, reads that narrow
+// Scouting (career_js/recruiting/part5.ts, career_js/prospects.ts): your staff and their areas, reads that narrow
 // with looks but can be wrong, looks kept in thirds of a report (a full report is three and never more; how many of
 // HIS looks that takes is 2, 3 or 4 by your staff's blend for him), a Send paid in energy (5, wherever he is), your
 // recruiters' own week (half a look each to ten prospects in their areas, your board first, never past one look),
 // and the badges that wait for a complete report (a gem, a bust risk, your staff's own comp).
 // `node tests/test_scouting.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get } from "../engine_js/pyrt.js";
+import { Random, get } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

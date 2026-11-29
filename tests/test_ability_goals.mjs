@@ -1,4 +1,4 @@
-// Ability goals (career_js/ability_goals.js): every player works toward an ability that suits his position; reaching
+// Ability goals (career_js/ability_goals.ts): every player works toward an ability that suits his position; reaching
 // it in games earns it (or its next tier) mid-season, your program's news says so, his page shows the goal and his
 // progress, and the offseason writes what he earned into the league's rosters. Recruits arrive with abilities by
 // their stars.

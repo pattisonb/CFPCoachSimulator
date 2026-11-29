@@ -1,4 +1,4 @@
-// A call or an in-home visit is a short, plain conversation (career_js/scenes.js; its lifecycle and points are
+// A call or an in-home visit is a short, plain conversation (career_js/scenes.ts; its lifecycle and points are
 // recruiting.act's). A note opens it; you present three things and he answers each with a Yes (one of his priorities,
 // and now you know it) or a No, with your case on each Yes; he may have a question; you lead with one pitch and get
 // a Yes or No to it. The points are the call's or the visit's. Nothing to read between the lines, and nothing on the

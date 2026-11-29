@@ -1,10 +1,10 @@
-// The scouting desk (GET /api/season/{id}/scouting, career_js/prospects.js scouting_view), through the API as the page
+// The scouting desk (GET /api/season/{id}/scouting, career_js/prospects.ts scouting_view), through the API as the page
 // calls it: the look log `rc["looks"]` (the looks that changed a grade word or gained a flag) and the tally
 // `rc["look_counts"]` that a look keeps for this week and last, the scouts' cards and their yield, the queue with its
 // paging, filters and the reason a row takes no Send, this week's reports, the flags, and the desk in the portal.
 // `node tests/test_scouting_desk.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, sorted } from "../engine_js/pyrt.js";
+import { Random, get, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { api, season, recruiting } = game;

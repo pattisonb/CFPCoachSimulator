@@ -1,10 +1,10 @@
-// League news while simming (sim_js/news.js, GET /api/season/{id}/news): a seeded career simmed four weeks answers
+// League news while simming (sim_js/news.ts, GET /api/season/{id}/news): a seeded career simmed four weeks answers
 // with items of the known kinds, at most six a week, oldest week first, FBS teams only, each a sentence that links
 // something real; an upset of a top-10 team and a change in the top 5 make their items; your own team shows only in
 // upsets (the rest of your news is on your own pages); reading the news never changes the season.
 // `node tests/test_news.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { json_dumps, parse_ordered } from "../engine_js/pyrt.js";
+import { json_dumps, parse_ordered } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1", CFP_SEASONS_DIR: "data/seasons-news-test" } });
 const { api, season } = game;

@@ -1,10 +1,10 @@
-// What a player would be at another position (career_js/position_fit.js). A 197-pound free safety must not project
+// What a player would be at another position (career_js/position_fit.ts). A 197-pound free safety must not project
 // as a fair guard: his ratings stay his own, the skills he has never used are discounted, his build is charged
 // against the spot's, and his own position stays exact. Both places a position changes (in season and in the
 // offseason) use it: the change writes the transferred ratings, and moving back the same season restores them.
 // `node tests/test_position_fit.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season, offseason, files } = game;

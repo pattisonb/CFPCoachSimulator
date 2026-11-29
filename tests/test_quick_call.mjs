@@ -3,7 +3,7 @@
 // opens no conversation (the menu offers only this call after the first). Your head coach visits a recruit once.
 // `node tests/test_quick_call.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { get } from "../engine_js/pyrt.js";
+import { get } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { api, recruiting } = game;

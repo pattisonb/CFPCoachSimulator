@@ -6,7 +6,7 @@
 // where and why. A transfer's call and visit are the same plain conversation a recruit's are.
 // Through the API, as the page calls it. `node tests/test_portal_outcome.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, api } = game;

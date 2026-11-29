@@ -8,7 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted, truthy } from "../engine_js/pyrt.js";
+import { Random, sorted, truthy } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, api } = game;

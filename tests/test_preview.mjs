@@ -3,7 +3,7 @@
 // has no game.
 // `node tests/test_preview.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { round } from "../engine_js/pyrt.js";
+import { round } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season } = game;

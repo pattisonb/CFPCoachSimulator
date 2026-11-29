@@ -1,0 +1,18 @@
+{
+  // The game (engine_js, sim_js, teamdata_js, career_js, app_js) as TypeScript: Node runs these files as they are
+  // (types stripped), esbuild bundles them for the browser, and `npx --prefix ui tsc -p .` checks them.
+  "compilerOptions": {
+    "noEmit": true,
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["engine_js/globals.d.ts", "engine_js/**/*.ts", "sim_js/**/*.ts", "teamdata_js/**/*.ts", "career_js/**/*.ts", "app_js/**/*.ts"]
+}

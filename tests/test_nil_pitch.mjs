@@ -6,7 +6,7 @@
 // yours to win.
 // `node tests/test_nil_pitch.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, round } from "../engine_js/pyrt.js";
+import { Random, get, round } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

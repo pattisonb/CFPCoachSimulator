@@ -4,7 +4,7 @@ import { messages as m } from "./messages.ts";
 import "./index.css";
 
 interface Props {
-  /** 0.5 to 5, by halves (career_js/programs.js stars_of) */
+  /** 0.5 to 5, by halves (career_js/programs.ts stars_of) */
   stars: number;
   size?: number;
   /** say what the stars mean on hover */

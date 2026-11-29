@@ -1,4 +1,4 @@
-// Who a recruit is, and how your staff finds out (career_js/persona.js). His personality, who decides and the
+// Who a recruit is, and how your staff finds out (career_js/persona.ts). His personality, who decides and the
 // decider's topic are a fixed draw from the class's seed, never written into the save; a transfer's decider is never
 // his high school coach or his grandmother. All of it starts Not Known Yet: two looks of his report tell who decides,
 // your first call (a Guarded recruit: your first in-home visit) tells his personality, a complete report tells
@@ -6,7 +6,7 @@
 // out the same way: a Hometown Hero and an Injury Comeback are public, the rest wait on the report or a call.
 // `node tests/test_persona_discovery.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random } from "../engine_js/pyrt.js";
+import { Random } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

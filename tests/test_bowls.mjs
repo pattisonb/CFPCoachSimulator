@@ -1,7 +1,7 @@
 // Quick check of the bowl season: run one full season and print the bowls and playoff sites.
 // `node tests/test_bowls.mjs [team]`
 import { start, test, run, assert } from "./harness.mjs";
-import { Random, range, sorted } from "../engine_js/pyrt.js";
+import { Random, range, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season } = game;

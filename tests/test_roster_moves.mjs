@@ -3,7 +3,7 @@
 // player can move to another position, his overall recomputed for it; both apply to the league.
 // `node tests/test_roster_moves.mjs`
 import { start, test, run, assert, raises } from "./harness.mjs";
-import { Random, sorted } from "../engine_js/pyrt.js";
+import { Random, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;

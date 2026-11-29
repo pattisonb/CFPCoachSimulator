@@ -1,10 +1,10 @@
-// The league as a file (career_js/league_file.js): the game's own league exported reads back as exactly the league
+// The league as a file (career_js/league_file.ts): the game's own league exported reads back as exactly the league
 // the game builds; a custom file is checked field by field and every problem is a plain sentence (never a crash,
 // never a stand-in's name); a file is merged over the built-in league, and what it changes decides whether the
 // schedule is rebuilt.
 // `node tests/test_league_file.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { json_dumps, sorted } from "../engine_js/pyrt.js";
+import { json_dumps, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const league = game.modules.league, league_file = game.modules.league_file, league_fill = game.modules.league_fill;

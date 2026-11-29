@@ -1,9 +1,9 @@
-// Other schools answer your recruiting (career_js/recruiting/part7.js): only on recruits you offered by hand, from
+// Other schools answer your recruiting (career_js/recruiting/part7.ts): only on recruits you offered by hand, from
 // their own hours and NIL through the game's own action path, seeded, and never on a quiet, hard or signed commit;
 // and the unpaid offer (a recruit does not commit to you on a standing lowball while another school pays him).
 // `node tests/test_rival_reactions.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { sorted, json_dumps, parse_ordered } from "../engine_js/pyrt.js";
+import { sorted, json_dumps, parse_ordered } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

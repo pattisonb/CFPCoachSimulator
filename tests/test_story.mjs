@@ -5,7 +5,7 @@
 // order 1..N by the shown composite; a save from before stories has none.
 // `node tests/test_story.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { get, truthy, fmt } from "../engine_js/pyrt.js";
+import { get, truthy, fmt } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting } = game;

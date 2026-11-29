@@ -1,11 +1,11 @@
-// Filling a league file's teams (career_js/league_fill.js): a team of names lands on its target strength, ratings the
+// Filling a league file's teams (career_js/league_fill.ts): a team of names lands on its target strength, ratings the
 // file gives are kept exactly, empty and short rosters are filled the way real rosters look, a new team gets coaches,
 // a program, a recruiting model and an identity, a built-in team keeps all the file does not change, and the same
 // file and seed always give the same league. Then the league carries a career from season one.
 // `node tests/test_league_fill.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, json_dumps, sorted, round } from "../engine_js/pyrt.js";
-import { mean, median } from "../engine_js/pystat.js";
+import { Random, json_dumps, sorted, round } from "../engine_js/pyrt.ts";
+import { mean, median } from "../engine_js/pystat.ts";
 
 const game = await start();
 const { season, offseason, recruiting, files } = game;

@@ -1,12 +1,12 @@
-// Roster Cuts and the fixed class (career_js/offseason/part3.js _fill_rosters and _release, part4.js cuts_view, cut_mark,
-// cuts_auto and _finish_cuts; career_js/recruiting/part2.js open_spots and portal_room), through the API as the page
+// Roster Cuts and the fixed class (career_js/offseason/part3.ts _fill_rosters and _release, part4.js cuts_view, cut_mark,
+// cuts_auto and _finish_cuts; career_js/recruiting/part2.ts open_spots and portal_room), through the API as the page
 // calls it: your class is 25 signees and 20 transfers every year whatever room the roster has, and after Progress the
 // roster comes down to the limit by your own hand. This year's signees and transfers cannot be cut; a cut is free
 // but for a player you promised a starting job; a cut player walks on at a school short at his position, or is out
 // of football; and the page is told where each went.
 // `node tests/test_roster_cuts.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random } from "../engine_js/pyrt.js";
+import { Random } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { api, season, recruiting } = game;

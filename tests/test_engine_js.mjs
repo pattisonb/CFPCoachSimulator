@@ -1,4 +1,4 @@
-// Python's `random`, `round` and `statistics` as the JavaScript engine has them (engine_js/pyrt.js, pystat.js), against
+// Python's `random`, `round` and `statistics` as the JavaScript engine has them (engine_js/pyrt.ts, pystat.js), against
 // Python's own answers. The game was written in Python and draws its numbers the way Python does, so the same seed
 // goes on giving the same game (tests/test_sim_golden.mjs and tests/test_play_log.mjs hold its games to recorded
 // results); this holds the things underneath: the same random numbers from the same seed (a number or text), shuffle
@@ -14,8 +14,8 @@
 // rounding cases, every text seed, each kind's first statistics) say what a wrong one should have been.
 import crypto from "node:crypto";
 import { test, run, assert, equal } from "./harness.mjs";
-import { Random, round } from "../engine_js/pyrt.js";
-import { mean, pstdev, median, fmean } from "../engine_js/pystat.js";
+import { Random, round } from "../engine_js/pyrt.ts";
+import { mean, pstdev, median, fmean } from "../engine_js/pystat.ts";
 
 const EXPECTED = {
   // per seed: its first nine draws; a digest of each kind of draw (every ninth of the 400), but the gauss and gammavariate draws in full

@@ -2,7 +2,7 @@
 // match the games, strength of schedule ranks run 1..N, the best win is a win.
 // `node tests/test_resume.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { get, truthy, fmt } from "../engine_js/pyrt.js";
+import { get, truthy, fmt } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season } = game;

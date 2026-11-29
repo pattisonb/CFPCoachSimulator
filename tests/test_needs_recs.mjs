@@ -4,7 +4,7 @@
 // would put on your board, ranked, with why, to build a board from.
 // `node tests/test_needs_recs.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { get, truthy } from "../engine_js/pyrt.js";
+import { get, truthy } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

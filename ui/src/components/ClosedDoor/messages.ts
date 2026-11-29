@@ -1,6 +1,6 @@
 export const messages = {
   kicker: "Closed Door",
-  /** the door's name, by why it is shut (career_js/recruiting/part6.js blocked) */
+  /** the door's name, by why it is shut (career_js/recruiting/part6.ts blocked) */
   titles: {
     locked: "He Won't Consider You",
     finalists: "You Missed His Cut",

@@ -3,7 +3,7 @@
 // Dream; a struggling starter who lost his job can slip a level; a seed gives the same answers.
 // `node tests/test_coachability_growth.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random } from "../engine_js/pyrt.js";
+import { Random } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const o = game.offseason;

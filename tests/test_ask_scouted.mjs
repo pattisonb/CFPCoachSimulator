@@ -6,7 +6,7 @@
 // and the transfer portal follows the same rule.
 // `node tests/test_ask_scouted.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, round, sorted } from "../engine_js/pyrt.js";
+import { Random, get, round, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, api } = game;

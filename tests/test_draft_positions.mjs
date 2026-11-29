@@ -5,7 +5,7 @@
 // by projected pick, so linemen and defensive backs with the grades go too.
 // `node tests/test_draft_positions.mjs`
 import { start, test, run, assert } from "./harness.mjs";
-import { Random, sorted, round } from "../engine_js/pyrt.js";
+import { Random, sorted, round } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season, offseason } = game;

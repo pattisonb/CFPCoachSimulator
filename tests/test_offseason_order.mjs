@@ -4,7 +4,7 @@
 // from the older order (Departures first, the draft already shown) still loads and carries on.
 // `node tests/test_offseason_order.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, sorted, round, json_dumps, parse_ordered } from "../engine_js/pyrt.js";
+import { Random, sorted, round, json_dumps, parse_ordered } from "../engine_js/pyrt.ts";
 
 const game = await start({ env: { SIM_WORKERS: "1" } });
 const { season, offseason } = game;

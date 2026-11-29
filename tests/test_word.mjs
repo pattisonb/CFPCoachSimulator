@@ -1,10 +1,10 @@
-// Keeps His Word (career_js/word.js): your reputation for keeping promises. It is kept on the coach, moved by kept
+// Keeps His Word (career_js/word.ts): your reputation for keeping promises. It is kept on the coach, moved by kept
 // and broken promises (most at the broken player's position), recovers a little each offseason and follows you to the
 // next season, and recruits read it when you promise: a strong word makes a promise worth more, and under the floor
 // he does not believe you at all.
 // `node tests/test_word.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { Random, get, sorted } from "../engine_js/pyrt.js";
+import { Random, get, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, recruiting, offseason } = game;

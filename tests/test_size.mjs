@@ -3,11 +3,11 @@
 // Each is read against the man across from him and moves the play the way size should: the same snaps, with one
 // side bigger. Nothing here touches a rating. `node tests/test_size.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { random } from "../engine_js/pyrt.js";
-import { cfg } from "../engine_js/game_config.js";
-import { roster } from "../engine_js/roster.js";
-import { get_run_yards, get_pass_yards } from "../engine_js/play_functions.js";
-import { _tired } from "../engine_js/game_functions.js";
+import { random } from "../engine_js/pyrt.ts";
+import { cfg } from "../engine_js/game_config.ts";
+import { roster } from "../engine_js/roster.ts";
+import { get_run_yards, get_pass_yards } from "../engine_js/play_functions.ts";
+import { _tired } from "../engine_js/game_functions.ts";
 
 const game = await start();
 const { season } = game;

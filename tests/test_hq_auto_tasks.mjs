@@ -1,4 +1,4 @@
-// Recruiting tasks that tick themselves off (career_js/headquarters.js: tasks, set_plan). A task added from a
+// Recruiting tasks that tick themselves off (career_js/headquarters.ts: tasks, set_plan). A task added from a
 // suggestion carries what it asks (`do`); Headquarters checks it against what you did since and ticks it done
 // (`auto`). One that no longer applies (he committed elsewhere) keeps its place with a note. A task never drops off
 // your list, and a tick you took off yourself stays off.

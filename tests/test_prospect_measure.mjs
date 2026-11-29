@@ -1,4 +1,4 @@
-// Ranking the Prospects table by one scouted rating (career_js/prospects.js search's `measure`, career_js/clear.js
+// Ranking the Prospects table by one scouted rating (career_js/prospects.ts search's `measure`, career_js/clear.ts
 // measures and measure; GET /api/season/{id}/prospects?measure=top_speed&sort=measure): the menu offers the physical
 // traits always and one position's own ratings once the list is one position; each row carries your staff's read of
 // the rating (a best guess inside a range) or nothing before a look; the sort puts the best guess first (or last, the

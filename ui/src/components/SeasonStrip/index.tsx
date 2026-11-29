@@ -21,11 +21,11 @@ interface Props {
   conferenceTitleGame?: TitleGame | null;
 }
 
-/** *tune* The season's last week (sim_js/season.js: the national championship). */
+/** *tune* The season's last week (sim_js/season.ts: the national championship). */
 const LAST_WEEK = 20;
 /** *tune* The first week after the regular season: the weeks from here get a placeholder until a game is set. */
 const FIRST_POST_WEEK = 15;
-/** *tune* Championship Week (sim_js/season.js: the conference championship games). */
+/** *tune* Championship Week (sim_js/season.ts: the conference championship games). */
 const CCG_WEEK = 15;
 
 /** *tune* How long a tile that has just got its result stays marked, in ms (index.css strip-flash). */

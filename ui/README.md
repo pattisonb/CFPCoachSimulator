@@ -27,7 +27,7 @@ seconds). There is no other process to start.
 - `src/types.ts`: the shapes the game's API returns.
 - `src/globals.css`: the design tokens and global styles.
 - `public/worker.js`, `public/sim-worker.js`: the game's host in the browser and its helper workers.
-- `game.entry.js`: what is bundled into `game.js`, the whole game as one script for the workers.
+- `game.entry.ts`: what is bundled into `game.js`, the whole game as one script for the workers.
 - `PLAN.md`: the design rules and the changelog. Add a row with every change.
 
 ## Formatting and Linting

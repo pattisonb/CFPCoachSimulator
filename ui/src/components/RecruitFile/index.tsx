@@ -803,7 +803,7 @@ const TIMELINE_KINDS = new Set([
   "leaning_fcs",
 ]);
 
-/** A rival's moves that are milestones (career_js/recruiting/part7.js _push_line): an offer, a raise, a visit, and
+/** A rival's moves that are milestones (career_js/recruiting/part7.ts _push_line): an offer, a raise, a visit, and
  *  giving up on him (its offer goes with it). */
 const RIVAL_MOVES = new Set(["offer", "raise_nil", "hc_visit", "visit", "gave_up"]);
 

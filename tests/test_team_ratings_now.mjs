@@ -2,7 +2,7 @@
 // the ratings built with the team; sit the starting quarterback, by injury or on the chart, and the offense drops.
 // `node tests/test_team_ratings_now.mjs`
 import { start, test, run, assert, equal } from "./harness.mjs";
-import { get, truthy } from "../engine_js/pyrt.js";
+import { get, truthy } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season } = game;

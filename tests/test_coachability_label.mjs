@@ -6,7 +6,7 @@
 // at the levels' shares.
 // `node tests/test_coachability_label.mjs`
 import { start, test, run, assert } from "./harness.mjs";
-import { Random, get, sorted } from "../engine_js/pyrt.js";
+import { Random, get, sorted } from "../engine_js/pyrt.ts";
 
 const game = await start();
 const { season, offseason } = game;
