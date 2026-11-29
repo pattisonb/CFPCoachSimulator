@@ -716,3 +716,9 @@
   color: var(--paper-hi);
   border-color: var(--team-pop, var(--ink));
 }
+
+/* (a plate on a card in your color, your own among them, keeps its edge: a frame of its second color) */
+:root[data-theme="school"] .office__game .team-plate {
+  outline: 2px solid var(--c2);
+  outline-offset: -2px;
+}
