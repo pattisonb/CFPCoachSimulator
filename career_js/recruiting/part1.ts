@@ -14,7 +14,7 @@
 // A prospect's interest in a school = his priorities' weights on the school's pulls (each 0-1)
 // plus the points that school's actions have earned with him.
 //
-// Values marked *tune* are set by tools/check_recruiting.mjs against the real classes.
+// Values marked *tune* are set by tools/check_recruiting.ts against the real classes.
 //
 // Every name of recruiting is reached through the `recruiting` namespace, whichever part defines it
 // (engine_js/PORTING.md, "Big Files in Parts").
@@ -160,7 +160,7 @@ recruiting.BACKFIRE = 0.25;                            // a priority pitched at 
 recruiting.BACKFIRE_COST = 0.5;                        // ... and costs this much of the action's base points
 recruiting.PRESENT_HIT = 0.25;                         // your opening on a call or visit (scenes.present): each of the three things that is one of his
 //                                                        priorities earns this share of the action's base times (1 + your strength); a weak one costs
-//                                                        BACKFIRE_COST of that share; the total caps at the base *tune: tools/check_recruiting.mjs*
+//                                                        BACKFIRE_COST of that share; the total caps at the base *tune: tools/check_recruiting.ts*
 recruiting.COLD_OFFER = 0.5;                           // an offer before any contact counts this much
 recruiting.STAGES = ["cold", "contact", "top", "visited", "committed"];
 recruiting.DIMINISH = 0.2;                             // each earlier contact from the school cuts a new one's worth *tune*
@@ -211,7 +211,7 @@ recruiting.ASK_MULT_MAX = 2.0;
 // Only your own hand pesters. AI schools (_auto_week acting for them) are exempt, and Auto-recruit acting
 // for your school never does it: it skips a contact that would pester and spends the hours elsewhere (and
 // _act's `auto` flag keeps the penalty off its contacts regardless). The AI's targeting does not spam, and
-// tests/test_sim_golden.mjs stays byte-identical.
+// tests/test_sim_golden.ts stays byte-identical.
 recruiting.AI_OVER_ASK = 1.1;                          // an AI school offers up to this times his ask from it
 // generational prospects: a public tag on a few top four- and five-stars, drawn once per class *tune*
 recruiting.GENERATIONAL_FROM = 98;                     // true projected overall at least this (about two a class, some years none)

@@ -1,6 +1,6 @@
 # Every pull request to main is tested as it would land: the current main is merged into the PR
 # first and that merged tree is what gets tested, in four parallel parts (shard). Everything is Node:
-# the game and its tests are JavaScript (tests/run_all.mjs), and the app's gate (types, CSS lint,
+# the game and its tests are JavaScript (tests/run_all.ts), and the app's gate (types, CSS lint,
 # formatting) runs in the first part.
 # PR Auto-merge (pr-automerge.yml) merges the PR
 # when this passes, and asks for a fresh run (workflow_dispatch) when main moved in between.
@@ -92,7 +92,7 @@ jobs:
           path: ${{ runner.temp }}/tested/tested.json
           retention-days: 7
 
-  # the suite in four parallel parts (tests/run_all.mjs --shard, balanced by tests/durations.json)
+  # the suite in four parallel parts (tests/run_all.ts --shard, balanced by tests/durations.json)
   shard:
     needs: prepare
     runs-on: ubuntu-latest
@@ -135,10 +135,10 @@ jobs:
 
       # data/engine_teams.json is not committed: the game makes it from the rosters
       - name: Build the team data
-        run: node tools/game_host.mjs . teams
+        run: node tools/game_host.ts . teams
 
       - name: Tests, part ${{ matrix.part }} of 4 (one retry for a flaky test)
-        run: node tests/run_all.mjs --retry 1 --shard ${{ matrix.part }}/4 2>&1 | tee "$RUNNER_TEMP/tests.log"; exit "${PIPESTATUS[0]}"
+        run: node tests/run_all.ts --retry 1 --shard ${{ matrix.part }}/4 2>&1 | tee "$RUNNER_TEMP/tests.log"; exit "${PIPESTATUS[0]}"
 
       - name: Keep the test log
         if: always()

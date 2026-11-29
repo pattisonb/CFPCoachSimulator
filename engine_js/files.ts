@@ -1,6 +1,6 @@
 // The game's data files, for the JavaScript that reads them: a path from the project's root ("data/game_scale.json")
 // to its text or its parsed JSON. Whoever hosts the code says how a file is read (set_reader): Node's fs on a
-// computer (tools/game_host.mjs), files held in memory in the browser's game worker (ui/public/worker.js). A host without the file
+// computer (tools/game_host.ts), files held in memory in the browser's game worker (ui/public/worker.js). A host without the file
 // throws, and the caller that can do without it catches that.
 let reader = null;
 const parsed = new Map();

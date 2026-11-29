@@ -40,7 +40,7 @@ function format(template, fields) {
   });
 }
 
-// how often a playing-time recruit asks about a named player on a call or visit *tune: tools/check_recruiting.mjs*
+// how often a playing-time recruit asks about a named player on a call or visit *tune: tools/check_recruiting.ts*
 // (CFP_QUESTION_RATE: the sweep forces it through the dev server's environment)
 scenes.QUESTION_RATE = Number(env.CFP_QUESTION_RATE ?? "0.6");
 

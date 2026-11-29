@@ -12,7 +12,7 @@
 // (season.load_season, season.load_box, career.read_save, coaches.load).
 //
 // The first set of old strings is kept here rot13-encoded so that none of them appears anywhere in the
-// repository as written (tests/test_no_standin_names.mjs checks every tracked file).
+// repository as written (tests/test_no_standin_names.ts checks every tracked file).
 //
 // Python's `json.loads` and `json.dumps` are written out here (_loads, _dumps): a rewritten save is the text
 // Python would write (as the saves were first written), number for number and key for key,
@@ -45,7 +45,7 @@ export function _r(s) {
 }
 
 // The stand-ins as every page shows them, by region. The teams' identity file and the roster file (data/base_meta.json, data/engine_teams.json) say the
-// same (tests/test_no_standin_names.mjs holds them to it); season.stand_in_names puts these on a league's
+// same (tests/test_no_standin_names.ts holds them to it); season.stand_in_names puts these on a league's
 // teams whatever its file says, so a league cached by an older save shows them too. A name is its region and
 // its mascot, but for the Mountain West's: that is a real conference's name, so its team is the Rocky Mountain
 // Jackalopes. *tune* names and colors

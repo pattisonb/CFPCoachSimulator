@@ -73,9 +73,9 @@ rosters, not the lookalike names, and its saves are kept by the browser like any
 
 ```
 cd ui && npm ci && cd ..
-node tools/build_site.mjs --generic      # the published site, to ui/dist/
-node tools/build_site.mjs                # the same with the repository's own names
-node tools/build_site.mjs --out DIR      # ... to another folder
+node tools/build_site.ts --generic      # the published site, to ui/dist/
+node tools/build_site.ts                # the same with the repository's own names
+node tools/build_site.ts --out DIR      # ... to another folder
 ```
 
 The build copies the game and the app to a scratch folder (the repository is not changed), swaps the names there
@@ -94,7 +94,7 @@ Packing the data is most of the build's time; `CFP_PACK_QUALITY=5` in the enviro
 larger download.
 
 [Vercel](https://vercel.com/) publishes `main`: `vercel.json` runs `cd ui && npm ci`, then
-`node tools/build_site.mjs --generic`, and serves `ui/dist/`. The site is files only. `vercel.json` also sends the
+`node tools/build_site.ts --generic`, and serves `ui/dist/`. The site is files only. `vercel.json` also sends the
 two cross-origin isolation headers the game's helper workers need to share memory, so anything the page loads from
 another origin has to allow that (CORS or `Cross-Origin-Resource-Policy`).
 
@@ -110,7 +110,7 @@ gives it three things: a way to read files, a store to write them to, and gzip f
   changed a file, and read back when the game starts. A Web Lock keeps the store to one tab.
 - **A week's games** are shared with helper workers (`ui/public/sim-worker.js`, the same `game.js`) over shared
   memory, so they run on several cores. Without cross-origin isolation the worker plays them itself.
-- **On Node** the host is `tools/game_host.mjs`, which reads and writes a project folder's files. The build, the dev
+- **On Node** the host is `tools/game_host.ts`, which reads and writes a project folder's files. The build, the dev
   server, the tools and every test use it. The tools and tests keep what the game writes in a temporary folder.
 
 A file is always a path from the repository's root (`data/schedules.json`) read through `engine_js/files.ts`, so
@@ -129,7 +129,7 @@ the same code runs under either host.
 | `app_js/` | `api.js`, every call the app makes, as plain functions; `game.js`, the whole game for a host. |
 | `cfb_sim_data/` | The coaches' histories, the rating curve and the preset faces. |
 | `data/` | The data the game reads (schedules, models, history). The rosters are here, committed (`engine_teams.json`, `player_potential.json`), and so is every team's identity (`base_meta.json`). Nothing is made from them: a career's first league is read from the roster file as the game runs. The saves and built leagues the game writes here are not committed. |
-| `tools/` | The site build, the game on Node, the name swap (`tools/generic/`), skins (`make_skin.mjs`, `skin.mjs`, `skin_compare.mjs`) and the realism tools. |
+| `tools/` | The site build, the game on Node, the name swap (`tools/generic/`), skins (`make_skin.ts`, `skin.ts`, `skin_compare.ts`) and the realism tools. |
 | `tests/` | The tests, plain Node scripts. |
 
 ## Tests
@@ -141,16 +141,16 @@ In `data/engine_teams.json` a player is one line, and his ratings are on it by t
 Each test is a script that exits with 1 when something fails:
 
 ```
-node tests/test_career.mjs               # one test
-node tests/run_all.mjs                   # every test, one at a time
-node tests/run_all.mjs career stats      # the ones named
-node tests/run_all.mjs --jobs 4          # four at a time
-node tests/run_all.mjs --retry 1 --shard 2/4     # as the pull request check runs it, in four parts
+node tests/test_career.ts               # one test
+node tests/run_all.ts                   # every test, one at a time
+node tests/run_all.ts career stats      # the ones named
+node tests/run_all.ts --jobs 4          # four at a time
+node tests/run_all.ts --retry 1 --shard 2/4     # as the pull request check runs it, in four parts
 ```
 
-`tests/harness.mjs` is what a test starts from: the whole game on Node, writing to a temporary folder.
-`tests/test_sim_golden.mjs` holds two weeks of a seeded career to a recorded result, score for score and stat for
-stat; `tests/test_generic_names.mjs` checks that a generic build holds no real name. `tests/run_all.mjs` lists two
+`tests/harness.ts` is what a test starts from: the whole game on Node, writing to a temporary folder.
+`tests/test_sim_golden.ts` holds two weeks of a seeded career to a recorded result, score for score and stat for
+stat; `tests/test_generic_names.ts` checks that a generic build holds no real name. `tests/run_all.ts` lists two
 tests that are known to fail (`test_scale`, `test_recruiting_realism`); it reports them without failing the run.
 
 The app has no browser tests. Its gate, in `ui/`:
@@ -170,13 +170,13 @@ These play whole seasons and print how the results compare with real ones. A sea
 minute and a half, depending on the tool.
 
 ```
-node tools/realism.mjs --seeds 2         # a season's stats against real FBS seasons; --check exits 1 outside the margins
-node tools/check_recruiting.mjs 1        # a season's recruiting against the real classes it was learned from
-node tools/long_run.mjs --seasons 30 --seed 1 --out data/long_run/seed1.json     # many seasons on Auto
-node tools/long_run.mjs --report data/long_run/*.json                            # the summary over finished runs
+node tools/realism.ts --seeds 2         # a season's stats against real FBS seasons; --check exits 1 outside the margins
+node tools/check_recruiting.ts 1        # a season's recruiting against the real classes it was learned from
+node tools/long_run.ts --seasons 30 --seed 1 --out data/long_run/seed1.json     # many seasons on Auto
+node tools/long_run.ts --report data/long_run/*.json                            # the summary over finished runs
 ```
 
-`tools/speed_sweep.js` times every page of a built site with an automated browser; it needs Playwright, which is not
+`tools/speed_sweep.ts` times every page of a built site with an automated browser; it needs Playwright, which is not
 among the repository's dependencies.
 
 ## Names on the Published Site
@@ -186,12 +186,12 @@ mascot, stadium, bowl, conference, trophy, award, player and coach for a lookali
 is one exception: a school named for its state or city goes by that place (Alabama, Texas, Houston), with its
 mascot, stadium and full name still swapped.
 
-- `tools/generic/tables.mjs` holds the hand-written lookalikes; `PLACES` there is the list of place-named schools.
-- `tools/generic/scrub.mjs` applies them and draws a name with the same initials for every player and coach, the
+- `tools/generic/tables.ts` holds the hand-written lookalikes; `PLACES` there is the list of place-named schools.
+- `tools/generic/scrub.ts` applies them and draws a name with the same initials for every player and coach, the
   same one in every build.
 - The preset faces are published. Only who a face belongs to is a name, so the swap renames those keys and leaves
   the face parts alone.
-- `node tests/test_generic_names.mjs` is the gate: a new real name in the data or in the game's words needs a
+- `node tests/test_generic_names.ts` is the gate: a new real name in the data or in the game's words needs a
   lookalike before it passes.
 
 ## Skins
@@ -202,18 +202,18 @@ the game. It stays in that browser (IndexedDB) and is there on the next visit; *
 its own names. The site reads `.json` and `.json.gz`.
 
 ```
-node tools/make_skin.mjs                       # skins/real-names.skin.json and .json.gz (some 90 MB and 8 MB)
-node tools/make_skin.mjs --out FILE --name "Real Names" --id real-names
+node tools/make_skin.ts                       # skins/real-names.skin.json and .json.gz (some 90 MB and 8 MB)
+node tools/make_skin.ts --out FILE --name "Real Names" --id real-names
 ```
 
-`make_skin.mjs` makes the skin that gives the published game the repository's own names and rosters: the game is
+`make_skin.ts` makes the skin that gives the published game the repository's own names and rosters: the game is
 staged with the swap and without, and the skin is what differs.
 
 **A skin is never published and never committed.** It holds exactly the names the published site must not carry.
 It is written to a git-ignored place (`skins/`, `*.skin.json*`) and goes from there to the player. No build
-contains one, and `tests/test_skin.mjs` holds the build to that.
+contains one, and `tests/test_skin.ts` holds the build to that.
 
-How it works (`ui/public/skin.js` is the part the page and the game's worker share; `tools/skin.mjs` is the build's):
+How it works (`ui/public/skin.js` is the part the page and the game's worker share; `tools/skin.ts` is the build's):
 
 - **Data.** The skin holds the data files that differ from the published ones: its rosters and its teams'
   identities among them. Nothing is made from them in the browser: the game reads them as it reads the site's own.
@@ -232,8 +232,8 @@ How it works (`ui/public/skin.js` is the part the page and the game's worker sha
   `skin.js`: raise it when a skin made before a change can no longer be read), is refused with a sentence.
 - `npm run dev` and a build without `--generic` already show the source names: there the control is not shown.
 
-`node tests/test_skin.mjs` proves the round trip on Node (the skin applied to the generic build's data and script
-gives the source build's data, file for file, and the same career). `node tools/skin_compare.mjs` asks the same of
+`node tests/test_skin.ts` proves the round trip on Node (the skin applied to the generic build's data and script
+gives the source build's data, file for file, and the same career). `node tools/skin_compare.ts` asks the same of
 two built sites in a browser: every answer of a seeded career and every page's text.
 
 ## Branches

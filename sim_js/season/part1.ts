@@ -67,7 +67,7 @@ season.TEAMS_FILE = "data/engine_teams.json";
 season.SCHEDULES_FILE = "data/schedules.json";
 season.FCS_MAP_FILE = "data/fcs_map.json";
 season.HISTORY_POLLS = "data/history/polls.json";
-season.SEASONS_DIR = env.CFP_SEASONS_DIR || "data/seasons";   // CFP_SEASONS_DIR: tests/run_all.mjs gives its tests a folder of their own
+season.SEASONS_DIR = env.CFP_SEASONS_DIR || "data/seasons";   // CFP_SEASONS_DIR: tests/run_all.ts gives its tests a folder of their own
 
 season.LAST_REGULAR_WEEK = 14;   // Aug 29 through Nov 28, 2026: fourteen Saturdays, so every team has a bye or two
 season.CCG_WEEK = 15;            // Dec 4-5

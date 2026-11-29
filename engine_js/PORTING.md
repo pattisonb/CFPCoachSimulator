@@ -8,9 +8,9 @@ matter. (It keeps its name because the game's files cite it.)
 
 Two things depend on the rules below:
 
-- **The same seed gives the same game.** `tests/test_sim_golden.mjs` holds two weeks of a career to a recorded
-  result, `tests/test_play_log.mjs` prints five games' fingerprint, `tests/test_determinism.mjs` holds an offseason
-  to its seed, and `tests/test_engine_js.mjs` checks the random numbers and the rounding underneath.
+- **The same seed gives the same game.** `tests/test_sim_golden.ts` holds two weeks of a career to a recorded
+  result, `tests/test_play_log.ts` prints five games' fingerprint, `tests/test_determinism.ts` holds an offseason
+  to its seed, and `tests/test_engine_js.ts` checks the random numbers and the rounding underneath.
 - **A saved career still loads and plays on.** A save is the season's state as JSON, written and read with the key
   order and number forms the code expects.
 
@@ -111,7 +111,7 @@ parts (`season/part1.js` to `part6.js`) in order. Every part imports the one nam
 
 The game never touches `fs`, `fetch` or `localStorage`. It reads and writes through `engine_js/files.ts`, and the
 host says how (`set_reader`, `set_store`): the browser's worker keeps files in memory and saves in IndexedDB
-(`ui/public/worker.js`), Node uses a folder (`tools/game_host.mjs`).
+(`ui/public/worker.js`), Node uses a folder (`tools/game_host.ts`).
 
 - A path is text from the repository's root, joined with "/" (`data/schedules.json`,
   `${season.SEASONS_DIR}/${id}.json`). An environment setting is `env.NAME` from `files.js`.
@@ -120,7 +120,7 @@ host says how (`set_reader`, `set_store`): the browser's worker keeps files in m
 - A save is written with `JSON.stringify(state)`. Where the text itself is used (a cache key cut from it, its
   length, a hash, a recorded test result), it is `json_dumps` from `pyrt.js`, which writes separators and numbers
   as the saves and recorded results already have them.
-- A new data file the game reads has to be in the data pack: add it to `DATA_FILES` in `tools/build_site.mjs`.
+- A new data file the game reads has to be in the data pack: add it to `DATA_FILES` in `tools/build_site.ts`.
 
 ## Hosts, Time and Ids
 

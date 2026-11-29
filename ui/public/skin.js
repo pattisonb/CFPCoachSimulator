@@ -1,5 +1,5 @@
 /* Skins: a file the player loads to give the published game other names (ui/src/skin.ts loads one, worker.js and the
-   page's own start use it). The published site carries lookalike names (tools/generic); a skin (tools/make_skin.mjs
+   page's own start use it). The published site carries lookalike names (tools/generic); a skin (tools/make_skin.ts
    makes one) holds the names and the rosters to show instead, and lives in this browser only (IndexedDB).
 
    This file is the part every side shares, as a plain script that sets `Skin`: the page (index.html, before the app),

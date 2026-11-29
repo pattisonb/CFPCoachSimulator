@@ -5,9 +5,9 @@ import { current as currentSkin, fail as failSkin, type SkinReport } from "./ski
 // The page's way to the game. There is no server: the game runs in this browser, in a Web Worker (public/worker.js,
 // the whole game as one script), and every call is a message to it, answered as a Response so api.ts reads it the way
 // it would read a server's. Saves live in the browser (IndexedDB). It is the same on the published site (built by
-// tools/build_site.mjs) and under `npm run dev` (vite.config.ts serves the worker its game and its data).
+// tools/build_site.ts) and under `npm run dev` (vite.config.ts serves the worker its game and its data).
 // The worker takes a moment to start (the game's data is downloaded and unpacked), so it starts with the page, and
-// until it is up the team picker's reads are answered from plain files the build wrote (boot/, tools/build_site.mjs):
+// until it is up the team picker's reads are answered from plain files the build wrote (boot/, tools/build_site.ts):
 // the first screen shows at once and the game loads behind it.
 // With a skin on (skin.ts) those files are not read: they hold the site's own names, and the game answers with the
 // skin's once it is up.

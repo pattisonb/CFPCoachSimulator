@@ -373,7 +373,7 @@ export function _as_source(p) {
 
 export function _filed_player(p, attrs, home, o = null) {
   // One roster-file player in the league's form: what compact(_as_source(p), attrs, home, his stored skills) gives
-  // (tests/test_roster_source.mjs holds the two together), worked out directly: a league is 12,000 of them, read the
+  // (tests/test_roster_source.ts holds the two together), worked out directly: a league is 12,000 of them, read the
   // first time a career needs it. `o`: his overall when it is already known.
   const pos = p["source_position"], cls = get(p, "class") || "FR";
   const filed = modules.rosters.skills_of(p);            // his ratings by skill, as the file's names give them

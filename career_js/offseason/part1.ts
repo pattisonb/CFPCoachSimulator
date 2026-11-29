@@ -150,7 +150,7 @@ offseason.YEAR_CURVE = [0.45, 0.7, 1.35, 1.35, 1.0];
 offseason.STARTER_YEAR = 1.0;
 // the best get better slowest: above DEV_TOP (overall) a player's pace is divided by 1 + his points over
 // it / DEV_TOP_SPAN, so the real rosters' top juniors (fast learners with big rooms and big seasons) do not
-// all become 85+ seniors: a career's senior classes keep the real 2026 seniors' top end (tests/test_progression_realism.mjs),
+// all become 85+ seniors: a career's senior classes keep the real 2026 seniors' top end (tests/test_progression_realism.ts),
 // and the league keeps about as many 90+ players as the roster file has, season after season *tune*
 offseason.DEV_TOP = 84;
 offseason.DEV_TOP_SPAN = 4;
@@ -158,13 +158,13 @@ offseason.DEV_TOP_SPAN = 4;
 // production, his position, his third year) compound to 2-4 for a few players a year, a rate past 1,
 // and a real junior rated 49 with a 1,300-point room became a 99 in one offseason (a career's first
 // senior class had 10-12 linebackers rated 85+ where the real 2026 seniors have 2). Half his room a
-// year keeps the real seniors' top end (tests/test_progression_realism.mjs) and leaves the medians by
+// year keeps the real seniors' top end (tests/test_progression_realism.ts) and leaves the medians by
 // stars and years where they were *tune*
 offseason.DEV_YEAR_CAP = 0.5;
 // a position group's pace against the league's: the real rosters' backs, quarterbacks and receivers peak
 // early and their senior classes sit lowest, linemen come on late (the real 2026 seniors by position),
 // where one pace for everyone left a career's skill-position seniors 2-5 points high and its linemen low.
-// Fitted with faked seasons (tests/test_progression_realism.mjs checks a played one) *tune*
+// Fitted with faked seasons (tests/test_progression_realism.ts checks a played one) *tune*
 offseason.DEV_PACE = { "QB": 0.75, "RB": 0.5, "WR": 0.75, "TE": 1.28, "OT": 1.32, "IOL": 1.07, "EDGE": 1.16, "DL": 0.9, "LB": 1.19, "CB": 1.1,
   "S": 0.94, "K": 0.51, "P": 0.84 };
 offseason.PROGRAM_DEV = 0.35;                                 // development rate per point of the program's recruiting baseline (the blue bloods' facilities and staffs: the top stays the top)

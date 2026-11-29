@@ -1,5 +1,5 @@
 /* The game in a Web Worker: the whole game is JavaScript (game.js, one script: app_js/game.ts bundled by
-   tools/build_site.mjs or the dev server), with its files in memory. The game's own data (the teams, the base league,
+   tools/build_site.ts or the dev server), with its files in memory. The game's own data (the teams, the base league,
    the faces) is one download, the data pack; the seasons, coaches and leagues folders are kept in IndexedDB, written
    after every call that changed a file. A career's box scores and its own league are in memory only while it is the one
    being played (see "the game's files").
@@ -21,7 +21,7 @@
 "use strict";
 
 const GAME = "game.js";              // the game, one script (ui/game.entry.ts): the global `Game`
-// The data pack (tools/build_site.mjs write_pack): the brotli one where the server says so (Content-Encoding: br,
+// The data pack (tools/build_site.ts write_pack): the brotli one where the server says so (Content-Encoding: br,
 // vercel.json: the browser has unpacked it by the time it is read here), else the gzip one, unpacked here.
 const PACK = "game-data.br", PACK_GZIP = "game-data.gz";
 const PACK_MAGIC = [0x43, 0x46, 0x50, 0x4b];      // "CFPK"
@@ -347,7 +347,7 @@ function unpack(bytes) {
 }
 
 // ---- a skin -------------------------------------------------------------------------------------------------------
-// What a skin (skin.js; tools/make_skin.mjs makes one) changes here:
+// What a skin (skin.js; tools/make_skin.ts makes one) changes here:
 //   - the game's script: game.js with the skin's names written into the spots the site lists (game.names.json);
 //   - the game's data: every path the skin lists (`pack`) and no other. The skin's own files (`files`) take the place
 //     of the site's: its rosters and its teams' identities among them. Nothing is made from them (`generated` is
@@ -677,7 +677,7 @@ async function start(init) {
 // The save reaches IndexedDB before the page hears the answer: the page may reload on it (the
 // offseason's last step), and a reload ends this worker mid-write.
 // Every answer says where its time went (`ms`: the game's own work and the save), for
-// tools/speed_sweep.js and for anyone reading the worker's messages in the browser's tools.
+// tools/speed_sweep.ts and for anyone reading the worker's messages in the browser's tools.
 const OK_HEAD = '{"ok":true,"result":';
 async function handle(msg) {
   let reply, transfer = [];

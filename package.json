@@ -1,0 +1,7 @@
+{
+  "name": "cfp-coach-simulator",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "description": "The game (engine_js, sim_js, teamdata_js, career_js, app_js), its tests and tools: TypeScript that Node 22 runs as it is. The app is ui/."
+}

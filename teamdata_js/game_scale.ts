@@ -41,7 +41,7 @@ export function from_draw(ratings) {
 }
 
 // How far a generated player grows, by position group: his drawn room to potential (card points) times this. Set
-// so a career's starters settle, season after season, where the real 2026 starters were (tools/long_run.mjs). *tune*
+// so a career's starters settle, season after season, where the real 2026 starters were (tools/long_run.ts). *tune*
 const ROOM = { QB: 1.33, RB: 1.0, WR: 1.11, TE: 1.21, OL: 1.24, DL: 1.35, LB: 1.45, CB: 1.48, S: 1.63, K: 1.25, P: 0.85 };
 
 export function potential_from_draw(potential, card, pos) {

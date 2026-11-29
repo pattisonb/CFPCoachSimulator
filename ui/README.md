@@ -51,4 +51,4 @@ Editors with the Prettier and Stylelint extensions pick up `.prettierrc.json` an
 ## Build
 
 `npm run build` type-checks, then writes the app to `ui/dist/` with relative URLs. The built app still needs the game
-beside it: `node tools/build_site.mjs` (from the repository's root) builds the whole site, the app and the game.
+beside it: `node tools/build_site.ts` (from the repository's root) builds the whole site, the app and the game.

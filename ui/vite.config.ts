@@ -6,14 +6,14 @@ import react from "@vitejs/plugin-react";
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const UI_ROOT = fileURLToPath(new URL(".", import.meta.url));
 const GAME_CACHE = `${UI_ROOT}node_modules/.cache/cfp-game`; // the dev server's game script and data pack
-const GAME_DIRS = ["engine_js", "sim_js", "teamdata_js", "career_js", "app_js"]; // the game's code (tools/build_site.mjs JS_DIRS)
+const GAME_DIRS = ["engine_js", "sim_js", "teamdata_js", "career_js", "app_js"]; // the game's code (tools/build_site.ts JS_DIRS)
 // what lets the game share a week's games with its helper workers over shared memory (vercel.json sends the same two)
 const ISOLATION = { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp" };
 
 // `npm run dev` serves the game the worker loads (public/worker.js), as the published site has it but with the real
 // rosters: `game.js`, the whole game as one script, made again when a file of the game changes (the page reloads),
 // and the data pack, the repository's data files put in one file when one has changed since the last time
-// (tools/build_site.mjs dev_pack: nothing is made from them). Nothing is written outside node_modules/.cache.
+// (tools/build_site.ts dev_pack: nothing is made from them). Nothing is written outside node_modules/.cache.
 function gameFiles(): Plugin {
   type Tools = {
     bundle_game: (ui: string, outfile: string, minify?: boolean) => void;
@@ -26,7 +26,7 @@ function gameFiles(): Plugin {
     apply: "serve",
     async configureServer(server) {
       // (read here, not at the top: the published site's build runs this file from a copy with no tools/ beside it)
-      const build: Tools = await import(pathToFileURL(`${REPO_ROOT}tools/build_site.mjs`).href);
+      const build: Tools = await import(pathToFileURL(`${REPO_ROOT}tools/build_site.ts`).href);
       mkdirSync(GAME_CACHE, { recursive: true });
       const pack = build.dev_pack(GAME_CACHE); // before the first page asks, so its load does not wait on it
       // (forward slashes throughout: on Windows REPO_ROOT has backslashes, and a changed file is compared with these
@@ -35,7 +35,7 @@ function gameFiles(): Plugin {
       server.watcher.add([...dirs, `${UI_ROOT}game.entry.ts`]);
       server.watcher.on("all", (_event, file) => {
         const f = file.replaceAll("\\", "/");
-        if (!f.endsWith(".js") || !(f.endsWith("ui/game.entry.ts") || dirs.some((d) => f.startsWith(d)))) return;
+        if (!f.endsWith(".ts") || !(f.endsWith("ui/game.entry.ts") || dirs.some((d) => f.startsWith(d)))) return;
         stale = true;
         server.ws.send({ type: "full-reload" });
       });

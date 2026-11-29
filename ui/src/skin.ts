@@ -1,6 +1,6 @@
 // Skins, the page's side: load one from a file, say which one is on, take it off. A skin gives the game other names
 // and rosters, in this browser only (public/skin.js says what one is and holds the part the game's worker shares;
-// tools/make_skin.mjs makes one). Only the published site takes a skin: `npm run dev` already shows the source
+// tools/make_skin.ts makes one). Only the published site takes a skin: `npm run dev` already shows the source
 // rosters, and there the control is not shown (`available`).
 
 interface SkinRuntime {

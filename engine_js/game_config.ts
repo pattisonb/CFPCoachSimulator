@@ -37,7 +37,7 @@ cfg.FLEXBONE_FB_CARRY_WEIGHT = 1.5;   // ... in a Flexbone Triple Option, where 
 cfg.INJURIES = true;
 cfg.INJURY_PER_SNAP = 0.00085;        // per player on the field per snap: about 1.3 injuries a game per team
 // Quarterbacks and backs take the most hits: real teams start more than one passer and lead back
-// over a season (tools/realism.mjs: the 100th passer's yards, the 1,000-yard rushers).
+// over a season (tools/realism.ts: the 100th passer's yards, the 1,000-yard rushers).
 cfg.INJURY_POSITION_MULT = {"QB": 2.2, "RB": 1.7};
 // cumulative probability, weeks out (0 = rest of this game only)
 cfg.INJURY_SEVERITY = [[0.55, 0], [0.72, 1], [0.84, 2], [0.91, 3], [0.95, 5], [0.98, 8], [1.0, 20]];
@@ -327,7 +327,7 @@ cfg.QB_SIGHT_EFFECT = 0.0025;         // *tune* short and intermediate completio
 cfg.QB_SIGHT_GAP = 0.9;               // the usual gap (inches): the rushers' height less the quarterback's
 cfg.PASS_YARDS_RB = [5.0, 4.0];       // gauss mean, sd for completions to running backs (receivers and tight ends: by depth above)
 cfg.PASS_SPEED_EFFECT = 0.00875;       // *tune* yards multiplier per point of receiver speed minus DB speed (0.007 ran the top
-// receivers' yards a catch over the real leaders': tools/realism.mjs)
+// receivers' yards a catch over the real leaders': tools/realism.ts)
 cfg.PASS_TACKLE_EFFECT = 0.015;       // yards multiplier per point of the coverage players' tackling below their average (yards after the catch)
 cfg.PASS_BIG_PLAY_YARDS = [22, 65];   // a short or intermediate catch broken for a long gain (PASS_BREAKAWAY_CHANCE)
 cfg.PASS_MIN_YARDS = -2;
@@ -365,7 +365,7 @@ cfg.RUSH_GUESSED = -0.9;
 cfg.RUSH_NOT_GUESSED = 0.5;
 cfg.RUSH_BIG_PLAY_CHANCE = 0.045;     // per carry (scaled by carrier speed)
 cfg.RUSH_BIG_PLAY_SPEED_POWER = 0.5;  // *tune* ... as (speed read against the average: _rel) ** this; at 1 a fast back's long runs put the top ten rushers
-// about 10% over real seasons' (tools/realism.mjs)
+// about 10% over real seasons' (tools/realism.ts)
 cfg.RUSH_BIG_PLAY_YARDS = [15, 45];
 cfg.RUSH_SHORT_YARDAGE_CONVERT = 0.62;    // on 3rd/4th and 1-2, chance the carry reaches the line
 cfg.RUSH_MIN_YARDS = -6;
@@ -435,11 +435,11 @@ cfg.KICKOFF_RETURN_TD_CHANCE = 0.004;
 // ----- Usage shares (calibrated against 2026 box scores) -----
 cfg.TARGET_WEIGHT_POWER = 3.3;        // *tune* receiver target weight = rating ** power (steeper = more concentrated; 4.0 put the
 // full-season receiving leaders 17% over 2023-2025, 3.5 15% over, 2.5 8% once pass-heavy
-// teams threw as much as they really do: tools/realism.mjs)
+// teams threw as much as they really do: tools/realism.ts)
 cfg.TARGET_MULT_MAX = 1.3;            // *tune* cap on a receiver's real-usage target weight (his `target_mult` in the roster file); 2.0 fed the
 // top receivers too much (the leader had 2,100 yards where real leaders have 1,500)
 
-// ----- Who gets the defensive stats (tools/realism.mjs: season leaders against real seasons) -----
+// ----- Who gets the defensive stats (tools/realism.ts: season leaders against real seasons) -----
 // Tackle weight per player on the field: (dl, lb, olb, s, cb) for runs of 2 yards or less,
 // 3-7 yards, and longer plays, times (skill read against the average: _rel) ** TACKLE_SKILL_POWER.
 cfg.TACKLE_WEIGHTS_SHORT = [0.22, 0.29, 0.30, 0.11, 0.045];   // *tune* real 2026 (cfbstats, every FBS team): linemen and edge
